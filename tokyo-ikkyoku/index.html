@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<title>東京一極集中 3Dツアー</title>
+<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。集まる東京、なぜ集まる、どうするの3区間を、駅をたどる路線図のように進む。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a guided lesson for 2nd-year junior high students, projected or on tablets
+   IDEA a Tokyo railway map: the tour runs as three coloured lines of stations along the bottom
+   PICTURE a full-bleed 3D model: Japan with prefectures raised by population, and central Tokyo as a city model
+   COLOUR daylight model: pale sky, sea blue, warm white land; line red #e60012, blue #0079c2, orange #f39700
+   TYPE BIZ UDPGothic (a universal-design face made for school materials) for everything
+   LAYOUT laptop: 3D fills the screen, text panel left, station line along the bottom. Phone: 3D, line, then panel */
+:root {
+  color-scheme: light;
+  --sky: #dfe7ec;
+  --paper: #ffffff;
+  --ink: #1b2430;
+  --soft: #4f5b69;
+  --rule: rgba(27, 36, 48, .15);
+  --l1: #e60012;
+  --l2: #0079c2;
+  --l3: #e08a00;
+  --font: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--sky); color: var(--ink); font: 400 16.5px/1.7 var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--l2); outline-offset: 2px; }
+
+#app { position: relative; height: 100%; overflow: hidden; }
+#view { position: absolute; inset: 0; }
+#gl { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#gl.drag { cursor: grabbing; }
+#labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#wipe { position: absolute; inset: 0; background: var(--sky); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+#wipe.on { opacity: 1; }
+#nogl { position: absolute; right: 24px; top: 80px; max-width: 320px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; }
+#tip { position: absolute; left: 0; top: 0; padding: 8px 12px; background: var(--ink); color: #fff; border-radius: 6px; font-size: 14px; line-height: 1.45; pointer-events: none; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
+#tip b { display: block; font-size: 15px; }
+
+.lab { position: absolute; left: 0; top: 0; display: none; }
+.lab svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.lab line { stroke: var(--ink); stroke-width: 1.2; opacity: .65; }
+.lab i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+.lab span { position: absolute; white-space: nowrap; font: 700 13px/1.3 var(--font); padding: 4px 9px; background: rgba(255, 255, 255, .95); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 1px 6px rgba(27, 36, 48, .14); }
+.lab.hot span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lab.big span { font-size: 15px; padding: 5px 11px; }
+
+#panel { position: absolute; left: 20px; top: 20px; bottom: 112px; width: 430px; display: flex; flex-direction: column; background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 40px rgba(27, 36, 48, .16); }
+.plate { display: flex; align-items: center; gap: 10px; padding: 12px 22px; border-bottom: 1px solid var(--rule); font-weight: 700; font-size: 15px; }
+.plate .mk { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 4px solid var(--c, var(--l1)); font-size: 13px; line-height: 1; }
+.plate small { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--soft); }
+#stop { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 8px; }
+.kicker { margin: 0 0 6px; font-weight: 700; font-size: 14px; color: var(--c); }
+.kicker span { margin-left: 8px; color: var(--soft); font-weight: 400; }
+h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
+#stop p { margin: 0 0 12px; }
+#stop p.hint { color: var(--soft); font-size: 14px; }
+#stop b.k { color: var(--c); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 10px; border-top: 1px solid var(--rule); }
+.stats div { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); }
+.stats dt { font-weight: 700; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats dd { margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: var(--soft); }
+.legend { list-style: none; margin: 4px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 700; }
+.sw { display: inline-block; width: 22px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+.ctl { margin: 4px 0 14px; padding: 12px; background: #f5f7f9; border: 1px solid var(--rule); border-radius: 8px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.seg button { padding: 10px 4px; min-height: 44px; background: #fff; border: 0; border-right: 2px solid var(--ink); font-weight: 700; font-size: 15px; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.meters b { display: block; font-size: 24px; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meters span { font-size: 13px; color: var(--soft); }
+.clock { display: flex; align-items: center; gap: 12px; }
+.clock output { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 5.4em; white-space: nowrap; }
+.clock button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 700; white-space: nowrap; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 8px 0 0; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #233a5e 0 8%, #f7c948 30% 70%, #233a5e 92%); }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #233a5e 0 8%, #f7c948 30% 70%, #233a5e 92%); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+.ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); }
+
+.bars { margin: 4px 0 12px; display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 8px; font-size: 14px; padding: 4px 6px; border-radius: 6px; background: none; border: 0; text-align: left; }
+button.bar { min-height: 44px; border: 2px solid transparent; }
+button.bar[aria-pressed="true"] { border-color: var(--ink); background: #fff; }
+.bar .tr { position: relative; height: 14px; background: #e6eaee; border-radius: 3px; }
+.bar .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--c); }
+.bar .pp { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.bar b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tog { display: grid; gap: 8px; }
+.tog button { display: block; text-align: left; padding: 10px 12px 10px 44px; position: relative; background: #fff; border: 2px solid var(--rule); border-radius: 8px; }
+.tog button::before { content: ""; position: absolute; left: 13px; top: 13px; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+.tog button[aria-pressed="true"] { border-color: var(--pc); }
+.tog button[aria-pressed="true"]::before { background: var(--pc); border-color: var(--pc); box-shadow: inset 0 0 0 3px #fff; }
+.tog b { display: block; font-size: 16px; }
+.tog .ex { display: block; font-size: 13px; color: var(--soft); line-height: 1.5; }
+.tog .pc { display: none; margin-top: 8px; font-size: 14px; line-height: 1.55; }
+.tog button[aria-pressed="true"] .pc { display: block; font-weight: 700; }
+.pc span { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+.ask { margin: 8px 0 14px; padding: 12px 14px; border-left: 5px solid var(--c); background: #f5f7f9; font-weight: 700; }
+.qq { margin: 6px 0 14px !important; font-size: 21px; line-height: 1.5; font-weight: 700; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.choices button { min-height: 56px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 17px; line-height: 1.35; text-align: center; }
+.choices button:hover:not(:disabled) { background: #f0f3f6; }
+.choices button:disabled { cursor: default; opacity: .45; }
+.choices button.ok { opacity: 1; background: #1f8a4c; border-color: #1f8a4c; color: #fff; }
+.choices button.ng { opacity: 1; background: #fff; border-color: #c0392b; color: #c0392b; text-decoration: line-through; }
+.linkb { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--soft); text-decoration: underline; font-size: 14px; }
+.verdict { margin: 4px 0 4px !important; font-weight: 700; font-size: 20px; }
+.verdict.ok { color: #1f8a4c; }
+.verdict.ng { color: #c0392b; }
+.yusa { margin: 12px 0 14px; padding: 12px 14px; background: #fff7e8; border: 2px solid var(--l3); border-radius: 8px; }
+.yusa .yt { margin: 0 0 6px !important; font-weight: 700; color: #a35f00; font-size: 14px; }
+.yusa p { margin: 0 0 8px !important; font-weight: 700; line-height: 1.6; }
+.yusa p:last-child { margin-bottom: 0 !important; }
+@media (max-width: 420px) { .choices { grid-template-columns: 1fr; } .qq { font-size: 18px; } }
+rt { font-size: .55em; font-weight: 400; }
+body:not(.furi) rt { display: none; }
+body.big #stop { font-size: 19.5px; }
+body.big #stop h1 { font-size: 30px; }
+body.big .qq { font-size: 24px; }
+body.big .choices button { font-size: 20px; }
+body.big #stop p.hint, body.big .stats dd, body.big .bar, body.big .tog .ex, body.big .vc p { font-size: 16.5px; }
+.tools { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 480px); }
+.tools button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tm { display: none; margin: 16px 0 8px; padding: 10px 14px; background: #eef2f6; border-left: 5px solid #5b6470; border-radius: 4px; font-size: 14px; }
+body.teacher .tm { display: block; }
+.tm ul { margin: 0; padding-left: 1.2em; }
+.tm .yt { margin: 0 0 4px !important; font-weight: 700; font-size: 13px; color: #5b6470; }
+.qhint { padding: 10px 12px; background: #fffbe6; border: 1px dashed #b38600; border-radius: 6px; font-weight: 700; }
+.plan { margin: 0 0 12px; padding-left: 1.4em; }
+.plan li { margin-bottom: 4px; }
+.op { margin: 12px 0; padding: 12px; background: #f5f7f9; border: 1px solid var(--rule); border-radius: 8px; }
+.opq { margin: 0 0 8px !important; font-weight: 700; }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.scale button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 76px; padding: 6px 2px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; }
+.scale button b { font-size: 18px; }
+.scale button span { font-size: 11.5px; line-height: 1.3; text-align: center; }
+.scale button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fl2 { display: block; margin: 8px 0 4px; font-size: 14px; font-weight: 700; }
+#stop input[type=text], #stop textarea { width: 100%; padding: 8px 10px; font: inherit; font-size: 16px; border: 2px solid #9aa4af; border-radius: 6px; background: #fff; resize: vertical; }
+#stop input[type=text]:focus, #stop textarea:focus { border-color: var(--ink); }
+.chg { font-weight: 700; padding: 8px 12px; background: #fff7e8; border-radius: 6px; }
+.vt { margin: 12px 0 6px !important; font-size: 14px; font-weight: 700; color: var(--soft); }
+.voices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.vc { padding: 10px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
+.vc b { display: block; font-size: 13px; color: var(--soft); }
+.vc p { margin: 4px 0 0 !important; font-size: 14.5px; line-height: 1.6; }
+.essay { margin: 12px 0; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 8px; }
+.essay .yt { margin: 0 0 4px !important; font-weight: 700; }
+.copyb { margin-top: 10px; min-height: 44px; width: 100%; border: 2px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; }
+.linkb + .linkb { margin-left: 14px; }
+@media (max-width: 860px) { .tools { max-width: calc(100% - 20px); } .voices { grid-template-columns: 1fr; } .scale span { display: none; } .scale button { min-height: 48px; } }
+.src { margin: 6px 0 12px; font-size: 13px; }
+.src summary { cursor: pointer; font-weight: 700; }
+.src ul { margin: 8px 0 0; padding-left: 18px; }
+.src a { color: var(--l2); overflow-wrap: anywhere; }
+
+.pager { display: flex; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid var(--rule); }
+.pager button { min-height: 46px; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 700; font-size: 15px; }
+.pager #next { flex: 1; background: var(--ink); color: #fff; text-align: left; }
+.pager button:disabled { opacity: .35; cursor: default; }
+
+.tools { position: absolute; right: 20px; top: 20px; display: flex; gap: 8px; }
+.tools button { min-height: 40px; padding: 7px 14px; font-size: 14px; font-weight: 700; background: rgba(255, 255, 255, .94); border: 1px solid var(--rule); border-radius: 6px; }
+
+#line { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; padding: 0 max(20px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(20px, env(safe-area-inset-left, 0px)); background: var(--paper); border-top: 1px solid var(--rule); }
+#strip { display: flex; gap: 30px; height: 100%; align-items: stretch; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+#strip::-webkit-scrollbar { display: none; }
+.segm { position: relative; padding-top: 11px; flex: 0 0 auto; }
+.segm .cap { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; line-height: 1; color: var(--c); margin-bottom: 8px; }
+.segm .cap em { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; }
+.segm ol { list-style: none; display: flex; margin: 0; padding: 0; position: relative; }
+.segm ol::before { content: ""; position: absolute; left: 36px; right: 36px; top: 9px; height: 6px; background: var(--c); border-radius: 3px; }
+.segm li { width: 72px; flex: 0 0 72px; }
+.segm button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 2px; background: none; border: 0; }
+.segm button i { width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: #fff; border: 4px solid var(--c); transition: transform .15s; }
+.segm button.done i { background: var(--c); }
+.segm button span { font-size: 12.5px; line-height: 1.2; color: var(--soft); text-align: center; white-space: nowrap; }
+.segm button:hover span { color: var(--ink); }
+.segm button[aria-current="step"] i { transform: scale(1.4); background: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px var(--c); }
+.segm button[aria-current="step"] span { color: var(--ink); font-weight: 700; }
+
+@media (max-width: 1240px) {
+  .segm li { width: 50px; flex-basis: 50px; }
+  .segm ol::before { left: 25px; right: 25px; }
+  .segm button span { display: none; }
+  .segm button[aria-current="step"] span { display: block; }
+  #strip { gap: 20px; }
+}
+@media (max-width: 860px) {
+  #app { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 46% auto minmax(0, 1fr); }
+  #view { position: relative; inset: auto; min-height: 0; }
+  #line { position: relative; height: 66px; padding: 0 12px; border-bottom: 1px solid var(--rule); }
+  #strip { justify-content: flex-start; gap: 14px; }
+  .segm { padding-top: 8px; }
+  .segm .cap { margin-bottom: 6px; }
+  .segm li { width: 32px; flex-basis: 32px; }
+  .segm ol::before { left: 16px; right: 16px; }
+  .segm button[aria-current="step"] span { display: none; }
+  #panel { position: relative; left: auto; top: auto; bottom: auto; width: auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--paper); }
+  .plate { padding: 9px 16px; }
+  #stop { padding: 14px 16px 6px; }
+  .pager { padding: 10px 16px 12px; }
+  h1 { font-size: 22px; }
+  .tools { right: 10px; top: 10px; }
+  .tools button { padding: 5px 10px; font-size: 13px; min-height: 36px; }
+  .lab span { font-size: 11.5px; padding: 2px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { #wipe, .segm button i { transition: none; } }
+</style>
+
+<div id="app">
+  <div id="view">
+    <canvas id="gl" aria-label="3Dの地図。ドラッグで回転、ホイールやピンチで拡大・縮小できます。"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" hidden></div>
+    <div id="wipe"></div>
+    <p id="nogl" hidden></p>
+    <div class="tools">
+      <button type="button" id="tFuri" aria-pressed="false">ふりがな</button>
+      <button type="button" id="tBig" aria-pressed="false">文字を大きく</button>
+      <button type="button" id="tLite" aria-pressed="false">動きを軽く</button>
+      <button type="button" id="tTeach" aria-pressed="false">先生メモ</button>
+      <button type="button" id="pause" aria-pressed="false">一時停止</button>
+      <button type="button" id="reset">視点をもどす</button>
+    </div>
+  </div>
+  <nav id="line" aria-label="ツアーの駅"><div id="strip"></div></nav>
+  <aside id="panel">
+    <div class="plate"><span class="mk" id="mk">1</span>東京一極集中 3Dツアー<small>中学2年 地理</small></div>
+    <div id="stop"></div>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="前の駅へ">←</button>
+      <button type="button" id="next">次へ →</button>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="geo.js"></script>
+<script src="city.js"></script>
+<script>
+{
+'use strict';
+const T = window.THREE;
+const $ = (s) => document.querySelector(s);
+const view = $('#view'), canvas = $('#gl'), panelBody = $('#stop'), strip = $('#strip'), wipe = $('#wipe'), tip = $('#tip');
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- helpers ---------- */
+const lin = (hex) => new T.Color(hex).convertSRGBToLinear();
+const mat = (hex, o) => { const m = new T.MeshStandardMaterial(Object.assign({ roughness: 0.8, metalness: 0 }, o || {})); m.color.copy(lin(hex)); return m; };
+const basic = (hex, o) => { const m = new T.MeshBasicMaterial(o || {}); m.color.copy(lin(hex)); return m; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const approach = (c, t, r, dt) => c + (t - c) * Math.min(1, r * dt);
+const rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const man = (n) => Math.round(n / 1e4).toLocaleString('ja-JP') + '万';
+const pct = (v, d) => (v * 100).toFixed(d === undefined ? 1 : d) + '%';
+const inPoly = (ring, x, y) => { let c = false; for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) { const xa = ring[a][0], ya = ring[a][1], xb = ring[b][0], yb = ring[b][1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) c = !c; } return c; };
+const inPolys = (polys, x, y) => polys.some((p) => inPoly(p[0], x, y) && !p.slice(1).some((h) => inPoly(h, x, y)));
+
+/* ---------- data ---------- */
+// 国勢調査（1990年・2020年）。1960年の沖縄は琉球政府の調査の値
+const POP = {
+  1960: [5039206,1426606,1448517,1743195,1335580,1320664,2051137,2047024,1513624,1578476,2430871,2306010,9683802,3443176,2442037,1032614,973418,752696,782062,1981433,1638399,2756271,4206313,1485054,842695,1993403,5504746,3906487,781058,1002191,599135,888886,1670454,2184043,1602207,847274,918867,1500687,854595,4006679,942874,1760421,1856192,1239655,1134590,1963104,883122],
+  1990: [5643647,1482873,1416928,2248558,1227478,1258390,2104058,2845382,1935168,1966265,6405319,5555429,11855563,7980391,2474583,1120161,1164628,823585,852966,2156627,2066569,3670840,6690603,1792514,1222411,2602460,8734516,5405040,1375481,1074325,615722,781021,1925877,2849847,1572616,831598,1023412,1515025,825034,4811050,877851,1562959,1840326,1236942,1168907,1797824,1222398],
+  2020: [5224614,1237984,1210534,2301996,959502,1068027,1833152,2867009,1933146,1939110,7344765,6284480,14047594,9237337,2201272,1034814,1132526,766863,809974,2048011,1978742,3633202,7542415,1770254,1413610,2578087,8837685,5465002,1324473,922584,553407,671126,1888432,2799702,1342059,719559,950244,1334841,691527,5135214,811442,1312317,1738301,1123852,1069576,1588256,1467480]
+};
+const YEARS = [1960, 1990, 2020];
+const KEN = [10, 11, 12, 13];              // 埼玉・千葉・東京・神奈川（0から数えた番号）
+const TOKYO = 12;
+const total = (y) => POP[y].reduce((a, b) => a + b, 0);
+const kenSum = (y) => KEN.reduce((a, i) => a + POP[y][i], 0);
+const popAt = (i, yr) => { if (yr <= 1990) return lerp(POP[1960][i], POP[1990][i], (yr - 1960) / 30); return lerp(POP[1990][i], POP[2020][i], (yr - 1990) / 30); };
+const change = (i) => POP[2020][i] / POP[1960][i] - 1;
+const DOWN = POP[2020].filter((v, i) => v < POP[1960][i]).length;
+
+/* ---------- the tour ---------- */
+const LINES = { s: { name: 'スタート', c: '#5b6470', hex: '#5b6470' }, a: { name: '集まる東京', c: 'var(--l1)', hex: '#e60012' }, b: { name: 'なぜ集まる？', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'どうする？', c: 'var(--l3)', hex: '#e08a00' } };
+const sw = (c, t) => '<li><span class="sw" style="background:' + c + '"></span>' + t + '</li>';
+const SHARES = [
+  { k: 'pop', t: '人口', v: 0.111, src: '2020年 国勢調査' },
+  { k: 'stu', t: '大学の学生', v: 0.258, src: '2021年 学校基本調査（学部の学生）' },
+  { k: 'sales', t: '会社の売り上げ', v: 0.286, src: '2021年 経済センサス（2020年の1年間）' },
+  { k: 'hq', t: '上場企業の本社', v: 0.546, src: '2026年6月 Compalyze社の集計（3865社のうち2112社）' },
+  { k: 'ict', t: '情報通信業の売り上げ', v: 0.661, src: '2021年 経済センサス' }
+];
+
+const STOPS = [
+  {
+    id: 'start', line: 's', short: 'スタート', scene: 'japan', title: '今日の問い',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
+    japan: { mode: 'low', color: 'none' },
+    body: '<div class="ask">なぜ、東京に人や会社が集まるのだろう。<br>このままでいいのだろうか。</div><p>このツアーは、3つの区間を進みます。</p><ol class="plan"><li><b style="color:#e60012">集まる東京</b>　クイズで、どれだけ集まっているかを確かめる</li><li><b style="color:#0079c2">なぜ集まる？</b>　クイズで、集まる理由を確かめる</li><li><b style="color:#a35f00">どうする？</b>　答えのない問いを考える</li></ol>',
+    opinion: 'pre',
+    after: '<p class="hint">右上のボタンで、ふりがな・文字の大きさを切りかえられます。地図が重いときは「動きを軽く」をおそう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（次のクラスで使う前に）</button></p>',
+    tm: ['時間：3分', '発問：東京に行ったことはある？ そのとき、どんなものがあった？', '事前の考えを5段階でえらばせる。理由は一言でよい。えらべない生徒は「3」でよいと伝える', '研究テーマとの関連：ふりがな・文字の大きさ・ヒント・○×の表示は、支援が必要な生徒のための手だてを、全員がえらんで使える形にしている']
+  },
+  {
+    id: 'jinko', line: 'a', short: '人口', scene: 'japan', title: '答え：約3割。10人に3人が東京圏に住んでいる',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'], preLabels: ['jtop'],
+    quiz: { q: '東京都・神奈川県・埼玉県・千葉県の1都3県（東京圏）に住んでいる人は、日本の人口のどれくらい？', ch: ['約1割', '約2割', '約3割', '約5割'], a: 2 , hint: '日本の人口は約1億2600万人。東京圏は約3700万人。' },
+    tm: ['①集まる東京は4駅で10分', '予想を先に挙手でとってから、えらばせる', '想定される反応：「約1割」が多い（平らな地図で面積の小ささにつられる）', '支援：答える前に、赤い部分の広さを指でなぞらせる'],
+    pre: { mode: 'low', color: 'ken' },
+    japan: { mode: 'pop', yr: 2020, color: 'ken' },
+    body: '<p>地図の<b class="k">高さが人口の多さ</b>です。赤いのが東京圏。東京圏の面積は日本全体のわずか約3.6%なのに、日本に住む人の<b class="k">約29%</b>がここに住んでいます。</p><p>このように、人や会社などが一か所に集まることを<b class="k">一極集中</b>といいます。</p><p class="hint">地図はドラッグで回せます。都道府県をクリック（タップ）すると人口が出ます。</p>',
+    stats: () => [[man(POP[2020][TOKYO]) + '人', '東京都の人口（2020年）'], [man(kenSum(2020)) + '人', '東京圏（1都3県）の人口'], [pct(kenSum(2020) / total(2020)), '東京圏が日本の人口にしめる割合'], ['約3.6%', '東京圏が日本の面積にしめる割合']]
+  },
+  {
+    id: 'nenkan', line: 'a', short: '60年', scene: 'japan', title: '答え：約2倍。60年で東京圏の人口は2倍に',
+    cam: { t: [1.2, 0, 0.6], r: 25, th: 1.3, ph: 0.82 }, labels: ['jtop'], preLabels: ['jtop'], controls: 'year',
+    quiz: { q: 'いまの地図は1960年の人口です。2020年までの60年で、東京圏の人口はどうなった？', ch: ['ほとんど同じ', '約1.5倍', '約2倍', '約5倍'], a: 2 , hint: '1960年の東京圏は約1786万人、2020年は約3691万人。' },
+    tm: ['想定される反応：「約1.5倍」', '答え合わせのあと、年ボタンを生徒におさせる。「どの県がいちばんのびた？」→埼玉・千葉・神奈川', '東京都よりとなりの県ののびが大きいことに気づかせる'],
+    pre: { mode: 'pop', yr: 1960, color: 'ken' },
+    japan: { mode: 'pop', yr: 1960, color: 'ken' },
+    onReveal() { state.yr = 2020; updateYear(); if (japan) japan.set({ yr: 2020 }); },
+    body: '<p>東京圏の人口は、1960年の約1786万人から2020年の約3691万人へ。ボタンで年を切りかえて、どの県が大きくのびたか見てみよう。</p>',
+    after: '<p>1960年ごろから、仕事を求めて地方から多くの人が東京圏へ移ってきました。東京都のとなりの県では住宅地が広がり、人口が大きく増えました。</p><p class="hint">1960年の沖縄県はアメリカに統治されていたため、琉球政府の調査の数を使っています。</p>'
+  },
+  {
+    id: 'hikkoshi', line: 'a', short: '引っこし', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
+    cam: { t: [1.6, 0, 0.2], r: 24, th: 1.55, ph: 0.72 }, labels: ['tokyoTop'], preLabels: [],
+    quiz: { q: '2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2 , hint: '「一極集中」が続いているなら、どちらが多いはず？' },
+    tm: ['発問：引っこしてくるのは、何才くらいの人だと思う？（②「大学」の伏線。ここでは答えを言わない）'],
+    pre: { mode: 'pop', yr: 2020, color: 'ken' },
+    japan: { mode: 'pop', yr: 2020, color: 'ken', flows: 'migrate' },
+    body: '<p>入ってきた人から出ていった人を引いた数（<b class="k">転入超過数</b>）は、2025年に<b class="k">12万3534人</b>。日本人だけで見ると、東京圏は<b class="k">30年連続</b>で「入ってくる人のほうが多い」状態です。</p><p class="hint">光の点は、東京へ向かう人の流れのイメージです。点の数は正確な人数ではありません。</p>',
+    stats: () => [['12万3534人', '東京圏の転入超過数（2025年）'], ['6万5219人', '東京都の転入超過数（2025年）'], ['30年連続', '東京圏の転入超過（日本人）'], ['7都府県', '転入超過だった都道府県の数。残りの40道県は出ていく人のほうが多い']]
+  },
+  {
+    id: 'tsukin', line: 'a', short: '通勤', scene: 'city', title: '答え：約17倍。毎朝、都心へ人が流れこむ',
+    cam: { t: [-1.5, 0, 1.5], r: 30, th: 1.48, ph: 0.82 }, labels: ['edge', 'term'], preLabels: ['term'], controls: 'clock',
+    quiz: { q: 'ここからは東京23区の模型です。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2 , hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
+    tm: ['時計を8時と13時で止めて比べる', '発問：藤沢から東京へ通っている人を知っている？（家族の仕事にはふれすぎない。挙手は任意）', '支援：光の点が動かないときは「動きを軽く」をおす'],
+    pre: {},
+    city: { commute: true },
+    body: '<p>千代田区に住む人は少ないのに、昼は<b class="k">夜の約17.5倍</b>の人がいます。となりの県からも、毎日たくさんの人が電車で<b class="k">通勤・通学</b>してきます。時計を動かして、朝と夜の人の動きを見てみよう。</p>',
+    after: '<p>ほかの県から東京都へ通う人は<b class="k">約336万人</b>。神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人です。藤沢から小田急線や東海道線で通う人もいます。</p>',
+    stats: () => [['約17.5倍', '千代田区の昼の人口は夜の人口の約17.5倍'], ['119', '東京都の昼夜間人口比率。夜の人口を100としたときの昼の人口'], ['約336万人', 'ほかの県から東京都へ通う人'], ['2020年', '国勢調査の年']]
+  },
+  {
+    id: 'kotsu', line: 'b', short: '交通', scene: 'japan', title: '答え：東京。新幹線も飛行機も東京から広がる',
+    cam: { t: [0.3, 0, 1.6], r: 30, th: 1.44, ph: 0.62 }, labels: ['rail'], preLabels: [],
+    quiz: { q: '新幹線の線と、飛行機の路線。どこを中心に広がっている？', ch: ['大阪', '名古屋', '東京', '福岡'], a: 2 , hint: '東京駅と羽田空港に注目。' },
+    tm: ['②なぜ集まる？は4駅で12分', '発問：交通の中心にあると、会社にとって何が便利？', '想定される反応：出張しやすい、全国にものを送りやすい、人が集まりやすい'],
+    pre: { mode: 'low', color: 'none' },
+    japan: { mode: 'low', color: 'tokyo', rails: true },
+    body: '<p>東海道・東北・上越・北陸の4つの新幹線は、どれも<b class="k">東京駅</b>から出発します。飛行機も<b class="k">羽田空港</b>から全国へ飛んでいます。高速道路も東京から放射状にのびています。</p><p>全国から東京へ行きやすく、東京から全国へも行きやすい。だから、会社は東京に本社や拠点を置こうとします。</p>',
+    legend: sw('#0079c2', '新幹線') + sw('#8a5cc2', '飛行機（羽田空港から）'),
+    stats: () => [['4路線', '東京駅から出発する新幹線（東海道・東北・上越・北陸）'], ['1位', '羽田空港は、日本で利用する人がいちばん多い空港']]
+  },
+  {
+    id: 'kaisha', line: 'b', short: '会社', scene: 'japan', title: '答え：約5割。会社と情報は、人口以上に東京に集まる',
+    cam: { t: [1.75, 2.8, 0.3], r: 16, th: 1.5, ph: 1.05 }, labels: ['vessel'], preLabels: ['vessel'], controls: 'share',
+    quiz: { q: '株を証券取引所で売り買いできる大きな会社（上場企業）。本社が東京都にある会社は、全体のどれくらい？', ch: ['約1割', '約3割', '約5割', '約8割'], a: 2 , hint: '人口の割合（約11%）より多い？ 少ない？' },
+    tm: ['想定される反応：「約3割」', 'メスシリンダーの黒い線（人口11%）との差に注目させる。「人口以上に集まっている」がキーワード', '棒をおして、情報通信業66%も見せる'],
+    pre: { mode: 'low', color: 'tokyo', vessel: 'empty' },
+    japan: { mode: 'low', color: 'tokyo', vessel: 'hq' },
+    body: '<p>東京都に住む人は日本の約11%（メスシリンダーの黒い線）。でも上場企業の本社は<b class="k">54.6%</b>が東京都です。ほかの数字も、棒をおして比べてみよう。</p>',
+    after: '<p><b class="k">情報通信業</b>は、テレビ・新聞・インターネット・ソフトウェアなどの仕事です。その売り上げの3分の2が東京都に集まっています。</p>'
+  },
+  {
+    id: 'toshin', line: 'b', short: '都心', scene: 'city', title: '答え：文化庁の本部。ほかはすべて都心にある',
+    cam: { t: [-0.4, 0, -0.4], r: 13.5, th: 1.38, ph: 0.86 }, labels: ['toshin'], preLabels: [],
+    quiz: { q: '次のうち、いま東京の都心に「ない」ものはどれ？', ch: ['国会議事堂', '最高裁判所', '日本銀行の本店', '文化庁の本部（長官がいるところ）'], a: 3 , hint: '4つのうち1つは、2023年に東京からうつった。' },
+    tm: ['想定される反応：最高裁判所・日本銀行をえらぶ生徒が多い', '文化庁の京都移転は③「対策」の伏線。ここでは理由を説明しすぎない'],
+    pre: {},
+    city: { toshin: true },
+    body: '<p>東京は日本の<b class="k">首都</b>です。国会議事堂、霞が関の国の役所（省庁）、最高裁判所、皇居が、半径2kmほどの中に集まっています。そのすぐ東の<b class="k">大手町・丸の内</b>には大きな会社の本社がならび、テレビ局も都心に集まっています。</p><p>文化庁だけは、2023年に本部を<b class="k">京都</b>へうつしました。これについては③で考えます。</p>',
+    legend: sw('#e8b4b8', '千代田区・中央区・港区（都心3区）') + sw('#80c241', '山手線')
+  },
+  {
+    id: 'daigaku', line: 'b', short: '大学', scene: 'japan', title: '答え：20〜24歳。進学や就職をきっかけに東京へ',
+    cam: { t: [1.75, 2.8, 0.3], r: 17, th: 1.62, ph: 1.0 }, labels: ['vessel'], preLabels: [],
+    quiz: { q: '2025年、東京都へ引っこしてきた人（転入超過）。いちばん多い年れいは？', ch: ['15〜19歳', '20〜24歳', '30〜39歳', '65歳以上'], a: 1 , hint: '大学に入る年れいや、就職する年れいは？' },
+    tm: ['「集まるから、さらに集まる」の流れを、ノートに矢印の図でかかせる', 'ここまでで①②の復習は終わり。クイズの正解数は最後の駅に出る'],
+    pre: { mode: 'low', color: 'tokyo' },
+    japan: { mode: 'low', color: 'tokyo', vessel: 'stu', flows: 'migrate' },
+    body: '<p>東京都の転入超過数6万5219人のうち、<b class="k">20〜24歳がおよそ9割</b>。日本の大学生（学部の学生）の<b class="k">約4人に1人</b>が、東京都の大学に通っています。</p>',
+    bars: 'age',
+    after: '<p><b>集まるから、さらに集まる。</b>会社が多い→仕事が多い→若い人が集まる→お店やサービスが増える→さらに会社が集まる。このくり返しで、東京への集中が進んできました。</p>'
+  },
+  {
+    id: 'jishin', line: 'c', short: '地震', scene: 'city', title: 'もし、首都直下地震が起きたら？',
+    tm: ['③どうする？は4駅で20分', '問いの答えは言わない。メモ欄には単語だけでもよいと伝える', '想定される反応：「東京の問題」→ ニュース・会社・物流が止まるとどうなる？ と問い返す', '藤沢は東京圏の中であることを思い出させる'],
+    cam: { t: [0.5, 0, 0], r: 22, th: 1.2, ph: 0.9 }, labels: ['quake'],
+    city: { quake: true },
+    body: '<p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
+    yusaburi: ['国会も、省庁も、大きな会社の本社も、テレビ局も、この地図の中にある。ここが大きな被害を受けたら、藤沢に住むわたしたちの生活では何が起きるだろう？', 'それは「東京の問題」？ それとも「日本全体の問題」？'],
+    after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>',
+    stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']]
+  },
+  {
+    id: 'chiho', line: 'c', short: '地方', scene: 'japan', title: '人口が減った県、増えた県',
+    tm: ['想定される反応：「東京のせい」', '問い返し：少子化、産業の変化、交通の発達など、ほかの理由はないか（教師から答えは出さない）', '「若い人が出ていくのは悪いこと？」は、本人の自由とふるさとの立場の対立として扱う'],
+    cam: { t: [0, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jchange'],
+    japan: { mode: 'pop', yr: 2020, color: 'change' },
+    body: '<p>色は、1960年から2020年までの人口の変化です。47都道府県のうち、' + DOWN + 'の県で人口が減っています。</p>',
+    legend: sw('#d7263d', '人口が増えた') + sw('#2f6fb3', '人口が減った'),
+    yusaburi: ['青い県の人口が減ったのは、東京に人が集まったせい？ ほかの理由はない？', '若い人が東京へ出ていくのは、悪いこと？ 本人にとっては？ ふるさとにとっては？'],
+    stats: () => [['+' + pct(change(10), 0), '埼玉県（1960年→2020年）'], [pct(change(4), 0), '秋田県（1960年→2020年）']]
+  },
+  {
+    id: 'taisaku', line: 'c', short: '対策', scene: 'japan', title: '集中をやわらげる対策、うまくいく？',
+    tm: ['班で1つずつ担当してもよい（ジグソー）', '想定される反応：「全部やればいい」→ お金・時間・本人の意思で揺さぶる', '文化庁の例は②「都心」のクイズとつなげる'],
+    cam: { t: [0.4, 0, 1.0], r: 29, th: 1.44, ph: 0.7 }, labels: ['policy'], controls: 'policy',
+    japan: { mode: 'low', color: 'tokyo', flows: 'policy' },
+    body: '<p>国や会社が実際に取り組んでいる対策です。ボタンをおすと、地図の上で人や仕事が動きます。それぞれに、考えてほしい問いがついています。</p>'
+  },
+  {
+    id: 'kangae', line: 'c', short: '考える', scene: 'city', title: '東京一極集中、このままでいい？',
+    tm: ['まとめは8分', '4人の声は例として作った架空の人物。読み合わせてから書かせる', '評価（思考・判断・表現）：資料を2つ以上、根拠として使っているか。反対の立場にふれているか', '事前→事後の考えの変化を、振り返りに使う'],
+    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
+    city: { overview: true },
+    body: '<div class="ask">東京一極集中は、このまま進んでもよいでしょうか。それとも、やわらげるべきでしょうか。このツアーの資料を2つ以上使って、あなたの考えと理由を書こう。</div>',
+    voices: true,
+    yusaburi: ['藤沢市は神奈川県、つまり東京圏の中にある。わたしたちは、一極集中で「得をしている側」？ それとも「困っている側」？', '4人の声のうち、あなたの考えといちばんちがうのはだれ？ その人に、あなたは何と答える？'],
+    opinion: 'post', essay: true,
+    after: '<details class="src"><summary>資料の出典</summary><ul>' +
+      '<li><a href="https://www.stat.go.jp/data/kokusei/2020/">総務省「令和2年国勢調査」</a>（都道府県の人口は各回の国勢調査。1960年の沖縄は琉球政府の調査）</li>' +
+      '<li><a href="https://www.stat.go.jp/data/idou/2025np/jissu/youyaku/index.html">総務省「住民基本台帳人口移動報告 2025年結果」</a></li>' +
+      '<li><a href="https://www.toukei.metro.tokyo.lg.jp/jidou/2025/ji-point.pdf">東京都「住民基本台帳人口移動報告 2025年 結果の要点」</a></li>' +
+      '<li><a href="https://www.toukei.metro.tokyo.lg.jp/tyukanj/2020/tj20gaiyou.pdf">東京都「東京都の昼間人口（令和2年）」</a></li>' +
+      '<li><a href="https://www.toukei.metro.tokyo.lg.jp/ecensus/kzsensuska/2021/ka21tfpress.pdf">東京都「令和3年経済センサス-活動調査 結果」</a></li>' +
+      '<li><a href="https://prtimes.jp/main/html/rd/p/000000014.000165558.html">Compalyze「上場企業の本社はどこにあるか」（2026年7月）</a></li>' +
+      '<li><a href="https://www.chisou.go.jp/sousei/meeting/chiiki_daigaku_yushikishakaigi/dai1/pdf/r04-09-12_shiryo2.pdf">内閣官房 地域大学有識者会議 資料（学校基本調査より）</a></li>' +
+      '<li><a href="https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/t1_2s_02_02.html">内閣府「令和8年版 防災白書」首都直下地震の被害想定</a></li>' +
+      '<li><a href="https://www.bousai.go.jp/jishin/syuto/higaisotei/pdf/r7sankou.pdf">内閣府 首都直下地震の被害想定 参考資料（30年以内70%程度：地震調査研究推進本部の評価）</a></li>' +
+      '<li><a href="https://www.mext.go.jp/b_menu/activity/detail/2023/20230327.html">文部科学省「文化庁が京都での業務開始」</a></li>' +
+      '<li>地図：dataofjapan/land（国土数値情報をもとにした都道府県・区の形）。ビルの高さや駅・川の位置はおおよそです。</li></ul></details>'
+  }
+];
+
+const AGES = [['15〜19歳', 12944], ['20〜24歳', 57263], ['25〜29歳', 20642]];
+const POLICIES = [
+  { k: 'gov', c: '#0f8f8a', t: '国の役所を地方へうつす', ex: '実例：文化庁が2023年に京都へうつりました。', q: 'では、国会やほかの省庁もうつすべき？ うつしたら、何がよくなって、何が困る？' },
+  { k: 'hq', c: '#e05a1a', t: '会社の本社を地方へうつす', ex: '実例：本社を地方へうつした会社の税金を軽くするしくみがあります。', q: '税金が安くなっても、本社をうつす会社は多くない。なぜだろう？' },
+  { k: 'uni', c: '#2e9a48', t: '地方の大学を元気にする', ex: '実例：2018年から、東京23区の大学は学生の定員を増やせない決まりになりました。', q: '地元の大学を卒業しても、働きたい仕事が東京にしかなかったら？' },
+  { k: 'tele', c: '#7b55c7', t: 'テレワーク（はなれた場所で働く）', ex: '実例：コロナの時期（2020〜21年）には、東京圏へ引っこす人が大きく減りました。', q: 'あなたの家族の仕事は、テレワークでできる？ できない仕事は、どんな仕事？' }
+];
+
+const VOICES = [
+  ['東京の会社につとめる人', '取引先も、ほかの会社も近くにある。すぐに会って話せるから、新しい仕事が生まれやすい。'],
+  ['秋田県の町に住む人', '高校を卒業すると、若い人はほとんど町を出ていく。バスの本数も、お店も減った。'],
+  ['東京で一人ぐらしをする大学生', 'アルバイトも就職先もえらべる。でも家賃が高くて、部屋はせまい。'],
+  ['藤沢から東京へ通う人', '電車1本で東京の会社へ通える。でも、満員電車は毎日つらい。']
+];
+const OPS = ['このままでいい', 'どちらかといえば このままでいい', 'どちらともいえない', 'どちらかといえば やわらげるべき', 'やわらげるべき'];
+const RUBY = { 一極集中: 'いっきょくしゅうちゅう', 東京圏: 'とうきょうけん', 転入超過数: 'てんにゅうちょうかすう', 転入超過: 'てんにゅうちょうか', 統治: 'とうち', 琉球政府: 'りゅうきゅうせいふ', 昼夜間人口比率: 'ちゅうやかんじんこうひりつ', 千代田区: 'ちよだく', 通勤: 'つうきん', 放射状: 'ほうしゃじょう', 拠点: 'きょてん', 上場企業: 'じょうじょうきぎょう', 証券取引所: 'しょうけんとりひきじょ', 情報通信業: 'じょうほうつうしんぎょう', 首都直下地震: 'しゅとちょっかじしん', 首都: 'しゅと', 国会議事堂: 'こっかいぎじどう', 霞が関: 'かすみがせき', 省庁: 'しょうちょう', 最高裁判所: 'さいこうさいばんしょ', 皇居: 'こうきょ', 大手町: 'おおてまち', 丸の内: 'まるのうち', 文化庁: 'ぶんかちょう', 想定: 'そうてい', 全壊: 'ぜんかい', 焼失: 'しょうしつ', 経済: 'けいざい', 被害: 'ひがい', 確率: 'かくりつ', 対策: 'たいさく', 税金: 'ぜいきん', 定員: 'ていいん', 都道府県: 'とどうふけん', 羽田空港: 'はねだくうこう', 新幹線: 'しんかんせん', 本社: 'ほんしゃ', 長官: 'ちょうかん', 立場: 'たちば', 面積: 'めんせき', 割合: 'わりあい', 埼玉県: 'さいたまけん', 神奈川県: 'かながわけん', 移転: 'いてん', 根拠: 'こんきょ', 取引先: 'とりひきさき', 家賃: 'やちん' };
+const RUBY_RE = new RegExp(Object.keys(RUBY).sort((a, b) => b.length - a.length).join('|'), 'g');
+const rubyfy = (html) => html.split(/(<[^>]+>)/).map((part, i) => (i % 2 ? part : part.replace(RUBY_RE, (m) => '<ruby>' + m + '<rt>' + RUBY[m] + '</rt></ruby>'))).join('');
+const KEY = 'tokyo-tour-v2';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+saved.op = saved.op || {}; saved.memo = saved.memo || {}; saved.essay = saved.essay || {}; saved.ui = saved.ui || {};
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* this browser keeps nothing; the page still works */ } };
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ESSAY = [['claim', 'わたしの考え（このままでいい／やわらげるべき など）'], ['r1', '理由と、使う資料①（どの駅の、どの数字？）'], ['r2', '理由と、使う資料②'], ['other', '反対の考えの人へ、わたしならこう答える']];
+function opinionUI(key) {
+  const o = saved.op[key] || {};
+  let h = '<div class="op"><p class="opq">' + (key === 'pre' ? 'いまのあなたの考えは？（スタート時）' : 'ツアーを終えた、いまのあなたの考えは？') + '</p><div class="scale" role="group" aria-label="考え">' +
+    OPS.map((t, i) => '<button type="button" data-op="' + key + '" data-v="' + (i + 1) + '" aria-pressed="' + (o.v === i + 1) + '"><b>' + (i + 1) + '</b><span>' + t + '</span></button>').join('') + '</div>' +
+    '<label class="fl2" for="why-' + key + '">そう思う理由（ひとことでよい）</label><input type="text" id="why-' + key + '" data-why="' + key + '" value="' + esc(o.why) + '" autocomplete="off"></div>';
+  if (key === 'post' && saved.op.pre && saved.op.pre.v) h += '<p class="chg" id="chg"></p>';
+  return h;
+}
+function updateChange() {
+  const el = $('#chg'); if (!el) return;
+  const a = saved.op.pre && saved.op.pre.v, b = saved.op.post && saved.op.post.v;
+  el.textContent = b ? 'スタート時「' + OPS[a - 1] + '」→ いま「' + OPS[b - 1] + '」' + (a === b ? '（変わらなかった。理由は深まった？）' : '（考えが動いた。何がきっかけ？）') : 'スタート時は「' + OPS[a - 1] + '」でした。';
+}
+function quizScore() { const qs = STOPS.filter((x) => x.quiz); const done = qs.filter((x) => state.rev[x.id] && state.rev[x.id].pick >= 0); return { n: qs.length, ok: done.filter((x) => state.rev[x.id].pick === x.quiz.a).length, done: done.length }; }
+const state = { yr: 2020, share: 'hq', clock: 5, clockPlay: true, pol: { gov: false, hq: false, uni: false, tele: false }, rev: {} };
+const isOpen = (s) => !s.quiz || !!state.rev[s.id];
+let cur = 0, paused = reduce;
+
+/* ---------- panel ---------- */
+function barsShare() {
+  return '<div class="bars" role="group" aria-label="東京都が全国にしめる割合">' + SHARES.map((s) => {
+    const btn = s.k !== 'pop';
+    return '<' + (btn ? 'button type="button" data-share="' + s.k + '" aria-pressed="' + (state.share === s.k) + '"' : 'div') + ' class="bar" title="' + s.src + '"><span>' + s.t + '</span><span class="tr"><span class="fl" style="width:' + (s.v * 100) + '%;' + (s.k === 'pop' ? 'background:#1b2430' : '') + '"></span><span class="pp" style="left:11.1%"></span></span><b>' + pct(s.v) + '</b></' + (btn ? 'button' : 'div') + '>';
+  }).join('') + '</div><p class="hint">東京都が全国にしめる割合。棒をおすと、メスシリンダーが切りかわります。資料：' + SHARES.find((s) => s.k === state.share).src + '</p>';
+}
+function renderPanel() {
+  const s = STOPS[cur], L = LINES[s.line];
+  const n = STOPS.filter((x) => x.line === s.line), k = n.indexOf(s) + 1;
+  $('#panel').style.setProperty('--c', L.c);
+  $('#mk').textContent = cur + 1;
+  let h = '<p class="kicker">' + L.name + '<span>' + k + ' / ' + n.length + (s.quiz ? '　クイズ' : '') + '</span></p>';
+  if (s.quiz) {
+    const r = state.rev[s.id];
+    h += '<p class="qq">Q. ' + s.quiz.q + '</p><div class="choices" role="group" aria-label="答えをえらぶ">' + s.quiz.ch.map((c, i) => { const cl = r ? (i === s.quiz.a ? 'ok' : (i === r.pick ? 'ng' : '')) : ''; return '<button type="button" data-ans="' + i + '"' + (r ? ' disabled class="' + cl + '"' : '') + '>' + (cl === 'ok' ? '○ ' : cl === 'ng' ? '× ' : '') + c + '</button>'; }).join('') + '</div>';
+    if (!r) { h += '<p class="hint">えらぶと、地図が動いて答えがわかります。<button type="button" class="linkb" data-hint="1">ヒント</button><button type="button" class="linkb" data-ans="-1">答えだけ見る</button></p><p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
+    if (r.pick >= 0) h += '<p class="verdict ' + (r.pick === s.quiz.a ? 'ok' : 'ng') + '">' + (r.pick === s.quiz.a ? '正解！' : 'ざんねん！') + '</p>';
+  }
+  h += '<h1>' + s.title + '</h1>' + s.body;
+  if (s.controls === 'year') {
+    h += '<div class="ctl"><div class="seg" role="group" aria-label="年">' + YEARS.map((y) => '<button type="button" data-yr="' + y + '" aria-pressed="' + (state.yr === y) + '">' + y + '年</button>').join('') + '</div><div class="meters"><div><b id="mPop"></b><span>東京圏の人口</span></div><div><b id="mShare"></b><span>日本の人口にしめる割合</span></div></div></div>';
+  }
+  if (s.controls === 'clock') {
+    h += '<div class="ctl"><div class="clock"><output id="clk"></output><button type="button" id="clkPlay"></button></div><input type="range" id="clkR" min="4" max="24" step="0.05" aria-label="時刻"><div class="ticks"><span>4時</span><span>8時</span><span>12時</span><span>16時</span><span>20時</span><span>24時</span></div><div class="meters"><div><b id="mWard"></b><span>いま23区にいる人（目安）</span></div><div><b id="mMove"></b><span>いまの様子</span></div></div></div><p class="hint">23区の人口は夜 約973万人、昼 約1287万人（2020年）。その間を時刻に合わせてえがいた目安です。光の点は人の動きのイメージです。</p>';
+  }
+  if (s.controls === 'share') h += barsShare();
+  if (s.bars === 'age') {
+    const mx = 57263;
+    h += '<p class="hint" style="margin-bottom:4px">東京都の転入超過数（2025年、年れい別）</p><div class="bars">' + AGES.map((a) => '<div class="bar"><span>' + a[0] + '</span><span class="tr"><span class="fl" style="width:' + (a[1] / mx * 100) + '%"></span></span><b>' + (a[1] / 1e4).toFixed(1) + '万人</b></div>').join('') + '</div>';
+  }
+  if (s.controls === 'policy') {
+    h += '<div class="tog">' + POLICIES.map((p) => '<button type="button" data-pol="' + p.k + '" aria-pressed="' + state.pol[p.k] + '" style="--pc:' + p.c + '"><b>' + p.t + '</b><span class="ex">' + p.ex + '</span><span class="pc">？ ' + p.q + '</span></button>').join('') + '</div><p id="polSum" class="ask" style="margin-top:12px"></p>';
+  }
+  if (s.legend) h += '<ul class="legend">' + s.legend + '</ul>';
+  if (s.stats) h += '<dl class="stats">' + s.stats().map((x) => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
+  if (s.voices) h += '<p class="vt">4人の声（例として作った架空の人物です）</p><div class="voices">' + VOICES.map((v) => '<div class="vc"><b>' + v[0] + '</b><p>「' + v[1] + '」</p></div>').join('') + '</div>';
+  if (s.yusaburi) h += '<div class="yusa"><p class="yt">考えてみよう</p>' + s.yusaburi.map((q) => '<p>' + q + '</p>').join('') + '<label class="fl2" for="memo-' + s.id + '">メモ（単語だけでもよい）</label><textarea id="memo-' + s.id + '" data-memo="' + s.id + '" rows="2"></textarea></div>';
+  if (s.opinion) h += opinionUI(s.opinion);
+  if (s.essay) {
+    const sc = quizScore();
+    h += '<div class="essay"><p class="yt">意見文のメモ</p>' + ESSAY.map((e) => '<label class="fl2" for="es-' + e[0] + '">' + e[1] + '</label><textarea id="es-' + e[0] + '" data-essay="' + e[0] + '" rows="2"></textarea>').join('') + '<button type="button" class="copyb" id="copyEssay">まとめてコピー（フォームなどにはりつける）</button><p class="hint" id="copyMsg" aria-live="polite"></p><textarea id="copyBox" rows="6" hidden readonly></textarea></div>';
+    if (sc.done) h += '<p class="hint">①②のクイズの正解：' + sc.ok + ' / ' + sc.n + '問</p>';
+  }
+  if (s.after) h += s.after;
+  h += tmHTML(s);
+  panelBody.innerHTML = rubyfy(h);
+  panelBody.querySelectorAll('[data-memo]').forEach((t) => { t.value = saved.memo[t.dataset.memo] || ''; });
+  panelBody.querySelectorAll('[data-essay]').forEach((t) => { t.value = saved.essay[t.dataset.essay] || ''; });
+  updateChange();
+  finishPanel(s);
+}
+function finishPanel(s) {
+  panelBody.scrollTop = 0;
+  updateYear(); updateClockUI(); polSum();
+  const clkR = $('#clkR'); if (clkR) clkR.value = state.clock;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === STOPS.length - 1;
+  $('#next').textContent = cur === STOPS.length - 1 ? '終点' : '次へ：' + STOPS[cur + 1].short + ' →';
+  strip.querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-current', i === cur ? 'step' : 'false'); b.classList.toggle('done', i < cur); });
+  const cb = strip.querySelectorAll('button')[cur];
+  if (cb && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cb.offsetLeft - strip.clientWidth / 2;
+}
+function updateYear() {
+  const p = $('#mPop'); if (!p) return;
+  p.textContent = man(kenSum(state.yr)) + '人'; $('#mShare').textContent = pct(kenSum(state.yr) / total(state.yr));
+  panelBody.querySelectorAll('[data-yr]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.yr === state.yr)));
+}
+function clockText(h) { const hh = Math.floor(h) % 24, mm = Math.floor((h - Math.floor(h)) * 60 / 5) * 5; return (hh < 12 ? '午前 ' : '午後 ') + (hh % 12 === 0 && hh >= 12 ? 12 : hh % 12) + ':' + String(mm).padStart(2, '0'); }
+function updateClockUI() {
+  const o = $('#clk'); if (!o) return;
+  o.textContent = clockText(state.clock);
+  $('#clkPlay').textContent = state.clockPlay ? '止める' : '動かす';
+  const f = city ? city.atWork : 0, mv = city ? city.moving : 0;
+  $('#mWard').textContent = man(9733276 + (12870173 - 9733276) * f) + '人';
+  $('#mMove').textContent = mv > 0.08 ? (state.clock < 13 ? '通勤ラッシュ' : '帰宅ラッシュ') : (f > 0.5 ? '都心で仕事中' : '家にいる時間');
+}
+function tmHTML(s) { return s.tm ? '<div class="tm"><p class="yt">先生メモ</p><ul>' + s.tm.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>' : ''; }
+function polSum() {
+  const el = $('#polSum'); if (!el) return;
+  const on = POLICIES.filter((p) => state.pol[p.k]);
+  el.textContent = on.length ? '選んだ対策：' + on.length + 'つ。これで、東京への集中は本当にやわらぐ？ 集中がやわらいだら、東京の便利さやにぎわいはどうなる？ それでもやる？' : 'ボタンをおして、対策をためしてみよう。';
+}
+panelBody.addEventListener('click', (e) => {
+  const y = e.target.closest('[data-yr]'), sh = e.target.closest('[data-share]'), po = e.target.closest('[data-pol]'), an = e.target.closest('[data-ans]');
+  if (an && !an.disabled) { const s = STOPS[cur]; state.rev[s.id] = { pick: +an.dataset.ans }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); return; }
+  if (y) { state.yr = +y.dataset.yr; updateYear(); if (japan) japan.set({ yr: state.yr }); }
+  if (sh) { state.share = sh.dataset.share; const old = panelBody.querySelector('.bars'); const tmp = document.createElement('div'); tmp.innerHTML = barsShare(); old.nextElementSibling.remove(); old.replaceWith(...tmp.childNodes); if (japan) japan.set({ vessel: state.share }); }
+  if (po) { const k = po.dataset.pol; state.pol[k] = !state.pol[k]; po.setAttribute('aria-pressed', String(state.pol[k])); polSum(); if (japan) japan.set({ pol: state.pol }); }
+  if (e.target.id === 'clkPlay') { state.clockPlay = !state.clockPlay; updateClockUI(); }
+  if (e.target.closest('[data-hint]')) { const q = $('#qhint'); if (q) q.hidden = false; }
+  const op = e.target.closest('[data-op]');
+  if (op) { const k = op.dataset.op; saved.op[k] = Object.assign({}, saved.op[k], { v: +op.dataset.v }); persist(); panelBody.querySelectorAll('[data-op="' + k + '"]').forEach((b) => b.setAttribute('aria-pressed', String(b === op))); updateChange(); }
+  if (e.target.closest('[data-clear]')) { saved = { op: {}, memo: {}, essay: {}, ui: saved.ui }; state.rev = {}; persist(); renderPanel(); }
+  if (e.target.id === 'copyEssay') {
+    const o = saved.op.post || {};
+    const txt = ESSAY.map((x) => '【' + x[1] + '】\n' + (saved.essay[x[0]] || '')).join('\n\n') + (o.v ? '\n\n【ツアー後の考え】' + OPS[o.v - 1] + (o.why ? '（' + o.why + '）' : '') : '');
+    const box = $('#copyBox'), msg = $('#copyMsg');
+    const fallback = () => { box.hidden = false; box.value = txt; box.focus(); box.select(); msg.textContent = 'コピーできなかったので、下の文を選んでコピーしてください。'; };
+    try { navigator.clipboard.writeText(txt).then(() => { msg.textContent = 'コピーしました。'; }, fallback); } catch (err) { fallback(); }
+  }
+});
+panelBody.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.memo) { saved.memo[t.dataset.memo] = t.value; persist(); }
+  if (t.dataset.essay) { saved.essay[t.dataset.essay] = t.value; persist(); }
+  if (t.dataset.why) { saved.op[t.dataset.why] = Object.assign({}, saved.op[t.dataset.why], { why: t.value }); persist(); }
+});
+panelBody.addEventListener('input', (e) => { if (e.target.id === 'clkR') { state.clock = +e.target.value; state.clockPlay = false; updateClockUI(); } });
+
+/* ---------- station strip ---------- */
+(function buildStrip() {
+  let h = '';
+  ['s', 'a', 'b', 'c'].forEach((ln, li) => {
+    h += '<div class="segm" style="--c:' + LINES[ln].c + '"><span class="cap">' + (li ? '<em>' + li + '</em>' : '') + LINES[ln].name + '</span><ol>';
+    STOPS.forEach((s, i) => { if (s.line === ln) h += '<li><button type="button" data-i="' + i + '" title="' + s.title + '"><i></i><span>' + s.short + '</span></button></li>'; });
+    h += '</ol></div>';
+  });
+  strip.innerHTML = h;
+  strip.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
+})();
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+window.addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+window.addEventListener('hashchange', () => { const i = STOPS.findIndex((s) => '#' + s.id === location.hash); if (i >= 0 && i !== cur) go(i, true); });
+function togglePause() { paused = !paused; $('#pause').textContent = paused ? '再生' : '一時停止'; $('#pause').setAttribute('aria-pressed', String(paused)); }
+$('#pause').addEventListener('click', togglePause);
+function setTool(id, cls, on) { document.body.classList.toggle(cls, on); $(id).setAttribute('aria-pressed', String(on)); saved.ui[cls] = on; persist(); }
+$('#tFuri').addEventListener('click', () => setTool('#tFuri', 'furi', !document.body.classList.contains('furi')));
+$('#tBig').addEventListener('click', () => setTool('#tBig', 'big', !document.body.classList.contains('big')));
+$('#tTeach').addEventListener('click', () => setTool('#tTeach', 'teacher', !document.body.classList.contains('teacher')));
+$('#tLite').addEventListener('click', () => { setTool('#tLite', 'lite', !document.body.classList.contains('lite')); applyLite(); });
+['furi', 'big', 'teacher'].forEach((c) => { if (saved.ui[c]) { document.body.classList.add(c); $('#t' + { furi: 'Furi', big: 'Big', teacher: 'Teach' }[c]).setAttribute('aria-pressed', 'true'); } });
+if (saved.ui.lite === undefined ? (navigator.hardwareConcurrency || 8) <= 4 : saved.ui.lite) { document.body.classList.add('lite'); $('#tLite').setAttribute('aria-pressed', 'true'); }
+function applyLite() {
+  if (!renderer) return;
+  const lite = document.body.classList.contains('lite');
+  renderer.setPixelRatio(lite ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  Object.keys(built).forEach((k) => built[k].scene.traverse((o) => { if (o.isDirectionalLight) o.castShadow = !lite; }));
+  resize();
+}
+if (paused) { $('#pause').textContent = '再生'; $('#pause').setAttribute('aria-pressed', 'true'); }
+
+/* ---------- shared 3D bits ---------- */
+const COL = { sky: 0xdfe7ec, sea: 0x86b3c9, land: 0xf2efe6, land2: 0xe4e0d4, ken: 0xf08a7e, tokyo: 0xd7263d, up: 0xd7263d, down: 0x2f6fb3, park: 0xa9cf8f, river: 0x7fb3cc, edge: 0x5b6470 };
+let renderer = null, camera = null, japan = null, city = null, active = null;
+const labels = [];
+function label(scene, set, text, getPos, dx, dy, cls) {
+  const el = document.createElement('div'); el.className = 'lab' + (cls ? ' ' + cls : '');
+  dx = dx === undefined ? 30 : dx; dy = dy === undefined ? -28 : dy;
+  if (window.innerWidth < 700) { dx = Math.round(dx * 0.55); dy = Math.round(dy * 0.6); }
+  el.innerHTML = '<svg width="2" height="2"><line x1="0" y1="0" x2="' + dx + '" y2="' + dy + '"/></svg><i></i><span></span>';
+  const chip = el.querySelector('span'); chip.textContent = text;
+  chip.style.left = dx + 'px'; chip.style.top = dy + 'px';
+  chip.style.transform = 'translate(' + (dx < 0 ? '-100%' : '0') + ',' + (dy < 0 ? '-100%' : '0') + ')';
+  document.getElementById('labels').appendChild(el);
+  const L = { scene, set, el, chip, getPos, on: false }; labels.push(L); return L;
+}
+function sun(scene, pos, box, far) {
+  scene.add(new T.HemisphereLight(0xf2f6f8, 0x8d8a80, 0.55));
+  const s = new T.DirectionalLight(0xfff4e2, 1.05);
+  s.position.set(pos[0], pos[1], pos[2]); s.castShadow = true;
+  const ms = Math.min(window.innerWidth, window.innerHeight) < 700 ? 1024 : 2048; s.shadow.mapSize.set(ms, ms);
+  const sc = s.shadow.camera; sc.left = -box; sc.right = box; sc.bottom = -box; sc.top = box; sc.near = 1; sc.far = far;
+  s.shadow.bias = -0.0005; s.shadow.normalBias = 0.02; scene.add(s);
+}
+function seaPlane(scene, size) {
+  const m = new T.Mesh(new T.PlaneGeometry(size, size), mat(COL.sea, { roughness: 0.55 }));
+  m.rotation.x = -Math.PI / 2; m.position.y = -0.02; m.receiveShadow = true; scene.add(m); return m;
+}
+function extrude(rings, depth, material) {
+  const shapes = rings.map((poly) => {
+    const s = new T.Shape(poly[0].map((p) => new T.Vector2(p[0], -p[1])));
+    poly.slice(1).forEach((h) => s.holes.push(new T.Path(h.map((p) => new T.Vector2(p[0], -p[1])))));
+    return s;
+  });
+  const g = new T.ExtrudeGeometry(shapes, { depth, bevelEnabled: false, curveSegments: 1 });
+  g.rotateX(-Math.PI / 2);
+  return new T.Mesh(g, material);
+}
+function ringLines(rings, y, color, opacity) {
+  const pts = [];
+  rings.forEach((poly) => poly.forEach((r) => { for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; pts.push(a[0], y, a[1], b[0], y, b[1]); } }));
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+  const m = new T.LineBasicMaterial({ transparent: true, opacity }); m.color.copy(lin(color));
+  return new T.LineSegments(g, m);
+}
+function ribbon(pts, w, y, material) {
+  const pos = [], idx = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    pos.push(pts[i][0] - dz * w / 2, y, pts[i][1] + dx * w / 2, pts[i][0] + dz * w / 2, y, pts[i][1] - dx * w / 2);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Mesh(g, material); m.material.side = T.DoubleSide; return m;
+}
+// glowing points with their own size, colour and alpha
+const ptVS = 'attribute float size; attribute float alpha; attribute vec3 pcol; uniform float uS; varying float vA; varying vec3 vC; void main(){ vA=alpha; vC=pcol; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=size*uS/-mv.z; gl_Position=projectionMatrix*mv; }';
+const ptFS = 'varying float vA; varying vec3 vC; void main(){ vec2 p=gl_PointCoord-0.5; float d=length(p); if(d>0.5) discard; float e=smoothstep(0.5,0.28,d); gl_FragColor=vec4(mix(vec3(1.0),vC,smoothstep(0.0,0.22,d)), vA*e); }';
+const pointUniforms = { uS: { value: 600 } };
+function pointCloud(n) {
+  const g = new T.BufferGeometry();
+  const pos = new Float32Array(n * 3), size = new Float32Array(n), alpha = new Float32Array(n), col = new Float32Array(n * 3);
+  g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('size', new T.BufferAttribute(size, 1));
+  g.setAttribute('alpha', new T.BufferAttribute(alpha, 1)); g.setAttribute('pcol', new T.BufferAttribute(col, 3));
+  const m = new T.ShaderMaterial({ uniforms: pointUniforms, vertexShader: ptVS, fragmentShader: ptFS, transparent: true, depthWrite: false });
+  const p = new T.Points(g, m); p.frustumCulled = false; p.renderOrder = 5;
+  return { p, pos, size, alpha, col, n, dirty() { g.attributes.position.needsUpdate = g.attributes.size.needsUpdate = g.attributes.alpha.needsUpdate = g.attributes.pcol.needsUpdate = true; } };
+}
+
+/* ================= scene 1: Japan ================= */
+function buildJapan() {
+  const scene = new T.Scene();
+  scene.background = new T.Color(COL.sky); scene.fog = new T.Fog(lin(COL.sky), 48, 95);
+  sun(scene, [-14, 30, 18], 17, 80);
+  seaPlane(scene, 160);
+  const LON0 = 137.4, LAT0 = 36.0, KX = Math.cos(36 * Math.PI / 180);
+  const jx = (lon) => (lon - LON0) * KX, jz = (lat) => -(lat - LAT0);
+  const V = (lon, lat, y) => new T.Vector3(jx(lon), y || 0, jz(lat));
+  // graticule
+  const gp = [];
+  for (let lon = 124; lon <= 148; lon += 2) gp.push(jx(lon), -0.015, jz(22), jx(lon), -0.015, jz(48));
+  for (let lat = 22; lat <= 48; lat += 2) gp.push(jx(122), -0.015, jz(lat), jx(150), -0.015, jz(lat));
+  const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(gp, 3));
+  const gm = new T.LineBasicMaterial({ transparent: true, opacity: 0.16 }); gm.color.copy(lin(0xffffff)); scene.add(new T.LineSegments(gg, gm));
+
+  const prefs = window.GEO.map((g, i) => {
+    const rings = g[2].map((poly) => poly.map((r) => { const o = []; for (let k = 0; k < r.length; k += 2) o.push([jx(r[k] / 100), jz(r[k + 1] / 100)]); return o; }));
+    const m = mat(COL.land, { roughness: 0.75 });
+    const mesh = extrude(rings, 1, m); mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.pref = i; scene.add(mesh);
+    const edges = ringLines(rings.map((p) => [p[0]]), 1.002, COL.edge, 0.45); mesh.add(edges);
+    // centre of the largest piece
+    let best = null, ba = -1;
+    rings.forEach((p) => { const r = p[0]; let a = 0, cx = 0, cz = 0; for (let k = 0; k < r.length; k++) { const q = r[k], w = r[(k + 1) % r.length], c = q[0] * w[1] - w[0] * q[1]; a += c; cx += (q[0] + w[0]) * c; cz += (q[1] + w[1]) * c; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = [cx / (3 * a), cz / (3 * a)]; } });
+    return { i, name: g[1], mesh, m, rings, c: best, h: 0.06, ht: 0.06, col: new T.Color(lin(COL.land)), colT: new T.Color(lin(COL.land)) };
+  });
+  // tidy a few centres so labels and flows sit on land
+  const fix = { 0: [142.8, 43.4], 12: [139.55, 35.7], 13: [139.35, 35.42], 46: [127.8, 26.35] };
+  Object.keys(fix).forEach((k) => { prefs[k].c = [jx(fix[k][0]), jz(fix[k][1])]; });
+  const top = (i, v, up) => v.set(prefs[i].c[0], prefs[i].h + (up || 0.04), prefs[i].c[1]);
+
+  /* ---- vessel: a measuring cylinder standing on Tokyo ---- */
+  const vessel = new T.Group(); vessel.position.set(jx(139.5), 0.12, jz(35.7)); scene.add(vessel);
+  const VH = 7, VR = 0.62;
+  const glass = new T.Mesh(new T.CylinderGeometry(VR, VR, VH, 48, 1, true), new T.MeshStandardMaterial({ color: lin(0xffffff), transparent: true, opacity: 0.22, roughness: 0.1, metalness: 0.1, side: T.DoubleSide, depthWrite: false }));
+  glass.position.y = VH / 2; glass.renderOrder = 3; vessel.add(glass);
+  const base = new T.Mesh(new T.CylinderGeometry(VR * 1.5, VR * 1.6, 0.14, 48), mat(0x2a3440)); base.position.y = 0.07; base.castShadow = true; vessel.add(base);
+  const liquid = new T.Mesh(new T.CylinderGeometry(VR * 0.92, VR * 0.92, 1, 48), mat(COL.tokyo, { roughness: 0.4, transparent: true, opacity: 0.92 }));
+  liquid.position.y = 0.14; liquid.castShadow = true; vessel.add(liquid);
+  const tickM = basic(0x1b2430);
+  for (let k = 1; k <= 10; k++) { const t = new T.Mesh(new T.TorusGeometry(VR + 0.005, k % 5 ? 0.012 : 0.022, 4, 48), tickM); t.rotation.x = Math.PI / 2; t.position.y = 0.14 + (VH - 0.14) * k / 10; vessel.add(t); }
+  const popRing = new T.Mesh(new T.TorusGeometry(VR + 0.02, 0.045, 6, 48), basic(0x111111)); popRing.rotation.x = Math.PI / 2; popRing.position.y = 0.14 + (VH - 0.14) * 0.111; vessel.add(popRing);
+  let liqH = 0.0001, liqT = 0.0001;
+  const vLab = label('japan', 'vessel', '', () => new T.Vector3(vessel.position.x + VR, 0.14 + 0.12 + liqH * (VH - 0.14), vessel.position.z), 46, -10, 'hot big');
+  label('japan', 'vessel', '人口 11%', () => new T.Vector3(vessel.position.x - VR, 0.12 + 0.14 + (VH - 0.14) * 0.111, vessel.position.z), -46, 8);
+  label('japan', 'vessel', '100%（日本全体）', () => new T.Vector3(vessel.position.x - VR, 0.12 + VH, vessel.position.z), -40, -8);
+
+  /* ---- rails and air routes ---- */
+  const railG = new T.Group(); scene.add(railG);
+  const ST = { 東京: [139.767, 35.681], 新横浜: [139.617, 35.507], 静岡: [138.389, 34.972], 名古屋: [136.882, 35.171], 京都: [135.758, 34.986], 新大阪: [135.5, 34.733], 岡山: [133.918, 34.666], 広島: [132.475, 34.398], 博多: [130.421, 33.59], 熊本: [130.689, 32.79], 鹿児島中央: [130.541, 31.584], 大宮: [139.624, 35.906], 宇都宮: [139.898, 36.559], 郡山: [140.388, 37.398], 仙台: [140.882, 38.26], 盛岡: [141.136, 39.701], 八戸: [141.505, 40.509], 新青森: [140.693, 40.828], 新函館北斗: [140.649, 41.905], 高崎: [139.012, 36.322], 長岡: [138.859, 37.447], 新潟: [139.063, 37.912], 長野: [138.188, 36.643], 富山: [137.213, 36.701], 金沢: [136.648, 36.578], 福井: [136.224, 36.062], 敦賀: [136.077, 35.645] };
+  const RAIL = [['東京', '新横浜', '静岡', '名古屋', '京都', '新大阪', '岡山', '広島', '博多', '熊本', '鹿児島中央'], ['東京', '大宮', '宇都宮', '郡山', '仙台', '盛岡', '八戸', '新青森', '新函館北斗'], ['大宮', '高崎', '長岡', '新潟'], ['高崎', '長野', '富山', '金沢', '福井', '敦賀']];
+  const railM = mat(0x0079c2, { roughness: 0.4 });
+  const railPaths = RAIL.map((r) => { const pts = r.map((n) => [jx(ST[n][0]), jz(ST[n][1])]); railG.add(ribbon(pts, 0.13, 0.2, railM)); return pts; });
+  const stM = mat(0xffffff); const stM2 = mat(0x0079c2);
+  Object.keys(ST).forEach((n) => { const d = CCyl(0.06, 0.06, stM); d.position.set(jx(ST[n][0]), 0.22, jz(ST[n][1])); railG.add(d); });
+  function CCyl(r, h, m) { const c = new T.Mesh(new T.CylinderGeometry(r, r, h, 20), m); c.castShadow = true; return c; }
+  const hub = CCyl(0.22, 0.12, stM2); hub.position.set(jx(139.767), 0.24, jz(35.681)); railG.add(hub);
+  const AIR = { 新千歳: [141.692, 42.775], 福岡: [130.451, 33.586], 那覇: [127.648, 26.196], 伊丹: [135.438, 34.785], 鹿児島: [130.719, 31.803], 札幌: null };
+  const HND = V(139.781, 35.549, 0.2);
+  const airCurves = [];
+  ['新千歳', '福岡', '那覇', '伊丹', '鹿児島'].forEach((n) => {
+    const b = V(AIR[n][0], AIR[n][1], 0.2), d = HND.distanceTo(b), mid = HND.clone().lerp(b, 0.5); mid.y = 1 + d * 0.22;
+    const c = new T.QuadraticBezierCurve3(HND, mid, b); airCurves.push(c);
+    const tube = new T.Mesh(new T.TubeGeometry(c, 60, 0.035, 6), mat(0x8a5cc2, { transparent: true, opacity: 0.75 })); railG.add(tube);
+  });
+  [['東京駅', 139.767, 35.681, -50, 36], ['新函館北斗', 140.649, 41.905, 30, -24], ['新潟', 139.063, 37.912, -40, -30], ['敦賀', 136.077, 35.645, -40, -26], ['鹿児島中央', 130.541, 31.584, -30, 30], ['羽田空港', 139.781, 35.549, 40, 30], ['那覇空港', 127.648, 26.196, 30, -20]].forEach((a) => label('japan', 'rail', a[0], () => V(a[1], a[2], 0.3), a[3], a[4]));
+
+  /* ---- flows of dots ---- */
+  const FL = pointCloud(2200); scene.add(FL.p);
+  let flows = [];      // {a, b: endpoints, lift, color, size, speed, ph}
+  const tmpA = new T.Vector3(), tmpB = new T.Vector3();
+  const r = rng(11);
+  const endp = (e, out) => (e.v ? out.copy(e.v) : top(e.p, out, 0.05));
+  function makeFlows(kind) {
+    const out = [], TK = { p: TOKYO };
+    const add = (a, b, lift, color, size, speed) => out.push({ a, b, lift, color, size, speed, ph: r() });
+    if (kind === 'migrate') {
+      prefs.forEach((p) => {
+        if (KEN.indexOf(p.i) >= 0) return;
+        const n = Math.max(2, Math.round(POP[2020][p.i] / 260000));
+        for (let k = 0; k < n; k++) add({ p: p.i }, TK, 1.2 + r() * 1.2, 0xff6b5a, 0.17, 0.12 + r() * 0.06);
+      });
+    }
+    if (kind === 'policy') {
+      const pol = state.pol;
+      const send = (lon, lat, c, n, sz) => { const v = V(lon, lat, 0.18), d = v.distanceTo(V(139.7, 35.7)); for (let k = 0; k < n; k++) add(TK, { v }, 1.0 + d * 0.18, c, sz || 0.2, 0.16 + r() * 0.06); };
+      if (!pol.gov && !pol.hq && !pol.uni && !pol.tele) prefs.forEach((p) => { if (KEN.indexOf(p.i) < 0 && r() < 0.6) add({ p: p.i }, TK, 1.2 + r(), 0x9a8c86, 0.2, 0.12); });
+      if (pol.gov) send(135.76, 35.01, 0x0f8f8a, 30, 0.4);
+      if (pol.hq) [[141.35, 43.06], [140.87, 38.27], [136.65, 36.56], [132.46, 34.39], [134.05, 34.34], [130.4, 33.59], [139.02, 37.9]].forEach((d) => send(d[0], d[1], 0xe05a1a, 8, 0.34));
+      if (pol.tele) prefs.forEach((p) => { if (KEN.indexOf(p.i) < 0) for (let k = 0; k < 3; k++) add(TK, { p: p.i }, 0.8 + r(), 0x7b55c7, 0.22, 0.1 + r() * 0.05); });
+    }
+    return out;
+  }
+  // university rings
+  const uniG = new T.Group(); scene.add(uniG);
+  const uniRings = [[141.35, 43.06], [140.87, 38.27], [139.02, 37.9], [136.65, 36.56], [135.76, 35.01], [132.46, 34.39], [130.4, 33.59], [130.71, 32.8], [133.55, 33.56]].map((d) => {
+    const m = new T.Mesh(new T.RingGeometry(0.2, 0.3, 40), basic(0x2e9a48, { transparent: true, side: T.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(jx(d[0]), 0.2, jz(d[1])); uniG.add(m); return m;
+  });
+  const polLabs = [label('japan', 'policyGov', '文化庁 → 京都（2023年）', () => V(135.76, 35.01, 0.3), -60, -40, 'hot')];
+  label('japan', 'policy', '東京', () => top(TOKYO, new T.Vector3(), 0.1), 40, -40);
+
+  /* ---- labels on prefecture tops ---- */
+  const tl = (set, i, text, dx, dy, cls) => label('japan', set, text, () => top(i, new T.Vector3()), dx, dy, cls);
+  tl('jtop', TOKYO, '東京都', 46, -46, 'hot big'); tl('jtop', 13, '神奈川県', -10, 56); tl('jtop', 10, '埼玉県', -66, -40); tl('jtop', 11, '千葉県', 60, 10);
+  tl('jtop', 26, '大阪府', -50, -50); tl('jtop', 22, '愛知県', -40, 50); tl('jtop', 0, '北海道', 40, -30); tl('jtop', 39, '福岡県', -40, -40);
+  tl('tokyoTop', TOKYO, '東京圏へ', 50, -50, 'hot big');
+  tl('jchange', 10, '埼玉県 ' + '+' + pct(change(10), 0), -90, -60, 'hot'); tl('jchange', TOKYO, '東京都 +' + pct(change(12), 0), 70, 20);
+  tl('jchange', 4, '秋田県 ' + pct(change(4), 0), 50, -70); tl('jchange', 31, '島根県 ' + pct(change(31), 0), -50, -40); tl('jchange', 41, '長崎県 ' + pct(change(41), 0), -50, 30);
+
+  let cfg = { mode: 'pop', yr: 2020, color: 'ken' }, yrNow = 2020, t = 0;
+  function targets() {
+    prefs.forEach((p) => {
+      const pop = popAt(p.i, yrNow);
+      p.ht = cfg.mode === 'pop' ? 0.06 + pop / 1e6 * 0.34 : 0.12;
+      let c = COL.land;
+      if (cfg.color === 'ken' && KEN.indexOf(p.i) >= 0) c = p.i === TOKYO ? COL.tokyo : COL.ken;
+      if (cfg.color === 'tokyo' && p.i === TOKYO) c = COL.tokyo;
+      p.colT.copy(lin(c));
+      if (cfg.color === 'change') { const ch = change(p.i); p.colT.copy(lin(COL.land)).lerp(lin(ch < 0 ? COL.down : COL.up), ch < 0 ? 0.6 + 0.4 * Math.min(1, -ch / 0.25) : 0.2 + 0.8 * Math.min(1, ch / 1.6)); }
+    });
+  }
+  function setFlows(kind) {
+    flows = kind ? makeFlows(kind) : [];
+    for (let k = 0; k < FL.n; k++) FL.alpha[k] = 0;
+    flows.forEach((f, k) => { if (k >= FL.n) return; const c = lin(f.color); FL.col[k * 3] = c.r; FL.col[k * 3 + 1] = c.g; FL.col[k * 3 + 2] = c.b; FL.size[k] = f.size; });
+    FL.dirty();
+  }
+  return {
+    key: 'japan', scene, prefs,
+    configure(c) {
+      cfg = Object.assign({}, c); if (c.yr) { yrNow = c.yr === 'state' ? state.yr : c.yr; }
+      if (c.yr === 1960) { state.yr = 1960; }
+      railG.visible = !!c.rails; vessel.visible = !!c.vessel; uniG.visible = false;
+      if (c.vessel) { this.set({ vessel: c.vessel === 'hq' ? state.share : c.vessel }); }
+      setFlows(c.flows === 'policy' ? 'policy' : c.flows);
+      polLabs.forEach((L) => { L.forceOff = !state.pol.gov; });
+      if (c.flows === 'policy') this.set({ pol: state.pol });
+      targets();
+    },
+    set(o) {
+      if (o.yr) { cfg.yrT = o.yr; }
+      if (o.vessel === 'empty') { liqT = 0.0001; vLab.chip.textContent = '？'; }
+      else if (o.vessel) { const s = SHARES.find((x) => x.k === o.vessel); liqT = s.v; vLab.chip.textContent = s.t + ' ' + pct(s.v); }
+      if (o.pol) { setFlows('policy'); uniG.visible = !!o.pol.uni; polLabs.forEach((L) => { L.forceOff = !o.pol.gov; }); }
+    },
+    update(dt) {
+      t += dt;
+      if (cfg.yrT && cfg.mode === 'pop') { yrNow = approach(yrNow, cfg.yrT, 2.6, dt); targets(); }
+      prefs.forEach((p) => { p.h = approach(p.h, p.ht, 3.2, dt); p.mesh.scale.y = p.h; p.m.color.lerp(p.colT, Math.min(1, dt * 4)); });
+      liqH = approach(liqH, liqT, 2.5, dt); liquid.scale.y = Math.max(0.001, liqH * (VH - 0.14)); liquid.position.y = 0.14 + liquid.scale.y / 2;
+      for (let k = 0; k < FL.n; k++) {
+        const f = flows[k];
+        if (!f) { FL.alpha[k] = 0; continue; }
+        f.ph = (f.ph + dt * f.speed) % 1;
+        endp(f.a, tmpA); endp(f.b, tmpB);
+        const u = f.ph, q = 1 - u, my = Math.max(tmpA.y, tmpB.y) + f.lift;
+        FL.pos[k * 3] = q * q * tmpA.x + 2 * q * u * (tmpA.x + tmpB.x) / 2 + u * u * tmpB.x;
+        FL.pos[k * 3 + 1] = q * q * tmpA.y + 2 * q * u * my + u * u * tmpB.y;
+        FL.pos[k * 3 + 2] = q * q * tmpA.z + 2 * q * u * (tmpA.z + tmpB.z) / 2 + u * u * tmpB.z;
+        FL.alpha[k] = smooth(0, 0.08, f.ph) * (1 - smooth(0.9, 1, f.ph));
+      }
+      FL.dirty();
+      uniRings.forEach((m, k) => { const s = 1 + ((t * 0.6 + k * 0.13) % 1) * 2.2; m.scale.set(s, s, s); m.material.opacity = 0.85 * (1 - ((t * 0.6 + k * 0.13) % 1)); });
+    },
+    pick(ray) { const hit = ray.intersectObjects(prefs.map((p) => p.mesh), false)[0]; if (!hit) return null; const p = prefs[hit.object.userData.pref]; const s = STOPS[cur];
+      let line2 = '人口 ' + man(popAt(p.i, cfg.mode === 'pop' ? yrNow : 2020)) + '人（' + Math.round(cfg.mode === 'pop' ? yrNow : 2020) + '年）';
+      if (cfg.color === 'change') line2 = '1960年→2020年 ' + (change(p.i) >= 0 ? '+' : '') + pct(change(p.i), 1);
+      return { point: hit.point, html: '<b>' + p.name + '</b>' + line2 }; }
+  };
+}
+
+/* ================= scene 2: central Tokyo ================= */
+function buildCity() {
+  const scene = new T.Scene();
+  scene.background = new T.Color(COL.sky); scene.fog = new T.Fog(lin(COL.sky), 34, 80);
+  sun(scene, [-16, 26, 14], 22, 80);
+  seaPlane(scene, 140);
+  const LON0 = 139.76, LAT0 = 35.68, KXm = 90.4, KZm = 111.0, VE = 4.5 / 1000;    // 1 unit = 1 km; heights x4.5
+  const cx = (lon) => (lon - LON0) * KXm, cz = (lat) => -(lat - LAT0) * KZm;
+  const P = (lon, lat) => [cx(lon), cz(lat)];
+  const V = (lon, lat, y) => new T.Vector3(cx(lon), y || 0, cz(lat));
+  const dec = (polys) => polys.map((poly) => poly.map((r) => { const o = []; for (let k = 0; k < r.length; k += 2) o.push([cx(139 + r[k] / 1e4), cz(35 + r[k + 1] / 1e4)]); return o; }));
+  const LAND_Y = 0.06, WARD_Y = 0.1;
+  window.KANTO.forEach((k) => { const m = extrude(dec(k[1]), LAND_Y, mat(COL.land2, { roughness: 0.9 })); m.receiveShadow = true; scene.add(m); });
+  const wardsPolys = [];
+  const toshin3 = ['千代田区', '中央区', '港区'];
+  const wardMeshes = window.WARDS.map((w) => {
+    const rings = dec(w[1]); wardsPolys.push(rings);
+    const m = extrude(rings, WARD_Y, mat(COL.land, { roughness: 0.85 })); m.receiveShadow = true; m.userData.ward = w[0]; scene.add(m);
+    scene.add(ringLines(rings.map((p) => [p[0]]), WARD_Y + 0.004, 0x8c8f96, 0.55));
+    return { name: w[0], m, rings };
+  });
+  window.WARDX.forEach((u) => { const m = extrude(dec(u), WARD_Y, mat(COL.land, { roughness: 0.85 })); m.receiveShadow = true; scene.add(m); });
+  const wardBox = wardsPolys.map((rings) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; rings.forEach((p) => p[0].forEach((q) => { a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); })); return [a, b, c, d]; });
+  const inWards = (x, z) => wardsPolys.some((r, k) => { const bx = wardBox[k]; return x >= bx[0] && x <= bx[1] && z >= bx[2] && z <= bx[3] && inPolys(r, x, z); });
+  // ward name labels at their centres
+  const wardC = {};
+  wardMeshes.forEach((w) => { let best = null, ba = -1; w.rings.forEach((p) => { const r = p[0]; let a = 0, x = 0, z = 0; for (let k = 0; k < r.length; k++) { const q = r[k], s = r[(k + 1) % r.length], c = q[0] * s[1] - s[0] * q[1]; a += c; x += (q[0] + s[0]) * c; z += (q[1] + s[1]) * c; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = [x / (3 * a), z / (3 * a)]; } }); wardC[w.name] = best; });
+
+  /* ---- parks, palace, rivers ---- */
+  const park = (pts) => pts.map((p) => P(p[0], p[1]));
+  const PARKS = [
+    park([[139.7462, 35.6878], [139.7492, 35.6935], [139.7548, 35.6952], [139.7592, 35.6912], [139.7604, 35.6845], [139.7585, 35.6792], [139.7538, 35.6768], [139.7492, 35.6782], [139.7462, 35.6828]]),
+    park([[139.6925, 35.6795], [139.7000, 35.6808], [139.7035, 35.6745], [139.7015, 35.6652], [139.6952, 35.6660], [139.6918, 35.6722]]),
+    park([[139.7055, 35.6878], [139.7150, 35.6862], [139.7162, 35.6823], [139.7068, 35.6828]]),
+    park([[139.7685, 35.7185], [139.7760, 35.7195], [139.7790, 35.7135], [139.7720, 35.7105], [139.7680, 35.7130]]),
+    park([[139.7605, 35.6620], [139.7660, 35.6615], [139.7665, 35.6575], [139.7610, 35.6575]]),
+    park([[139.7230, 35.6685], [139.7290, 35.6680], [139.7290, 35.6650], [139.7232, 35.6650]])
+  ];
+  const parkM = mat(COL.park, { roughness: 1 });
+  PARKS.forEach((p, k) => { const m = extrude([[p]], 0.012, parkM); m.position.y = WARD_Y; m.receiveShadow = true; scene.add(m); if (k === 0) { const moat = ringLines([[p]], WARD_Y + 0.016, 0x4f8fb0, 0.9); scene.add(moat); } });
+  const RIVERS = [
+    [[139.722, 35.786], [139.745, 35.767], [139.768, 35.758], [139.797, 35.743], [139.806, 35.732], [139.804, 35.716], [139.797, 35.706], [139.790, 35.692], [139.792, 35.684], [139.789, 35.675], [139.776, 35.664], [139.769, 35.650]],
+    [[139.70, 35.792], [139.722, 35.786], [139.745, 35.779], [139.785, 35.758], [139.808, 35.754], [139.826, 35.744], [139.830, 35.727], [139.846, 35.704], [139.852, 35.688], [139.856, 35.660], [139.858, 35.640]],
+    [[139.598, 35.640], [139.633, 35.612], [139.664, 35.593], [139.690, 35.565], [139.712, 35.548], [139.745, 35.535], [139.775, 35.525]],
+    [[139.885, 35.795], [139.882, 35.760], [139.890, 35.730], [139.897, 35.700], [139.903, 35.660]]
+  ];
+  const riverM = mat(COL.river, { roughness: 0.3 });
+  const riverPts = RIVERS.map((rv) => rv.map((p) => P(p[0], p[1])));
+  riverPts.forEach((pts, k) => { const m = ribbon(pts, k === 1 || k === 2 ? 0.42 : 0.2, WARD_Y + 0.01, riverM); m.receiveShadow = true; scene.add(m); });
+  const distSeg = (x, z, pts) => { let d = 1e9; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], vx = b[0] - a[0], vz = b[1] - a[1], l = vx * vx + vz * vz, t = clamp(((x - a[0]) * vx + (z - a[1]) * vz) / l, 0, 1); d = Math.min(d, Math.hypot(x - a[0] - vx * t, z - a[1] - vz * t)); } return d; };
+  // Haneda airport
+  const hnd = new T.Group(); hnd.position.copy(V(139.785, 35.548, WARD_Y)); scene.add(hnd);
+  const rw = mat(0x6d7178, { roughness: 0.9 });
+  [[3.0, 0.06, -0.35, 0.3, -0.35], [2.5, 0.06, 0.35, -0.2, -0.35], [2.5, 0.06, 0.9, 0.0, 0.75], [2.5, 0.06, 1.6, -0.9, 0.75]].forEach((a) => { const m = new T.Mesh(new T.BoxGeometry(a[0], 0.01, a[1]), rw); m.position.set(a[2], 0.01, a[3]); m.rotation.y = a[4] + Math.PI / 2; hnd.add(m); });
+  const term = new T.Mesh(new T.BoxGeometry(0.5, 0.05, 0.18), mat(0xdfe3e7)); term.position.set(-0.55, 0.03, -0.05); term.castShadow = true; hnd.add(term);
+
+  /* ---- railways ---- */
+  const LN = {
+    yamanote: { c: 0x80c241, w: 0.14, s: [[139.7671, 35.6812], [139.7709, 35.6918], [139.7731, 35.6984], [139.7748, 35.7075], [139.7774, 35.7138], [139.7781, 35.7215], [139.7710, 35.7278], [139.7668, 35.7320], [139.7609, 35.7381], [139.7470, 35.7365], [139.7393, 35.7334], [139.7286, 35.7315], [139.7109, 35.7295], [139.7065, 35.7212], [139.7038, 35.7128], [139.7002, 35.7012], [139.7005, 35.6909], [139.7020, 35.6830], [139.7027, 35.6702], [139.7016, 35.6580], [139.7101, 35.6467], [139.7157, 35.6339], [139.7236, 35.6262], [139.7284, 35.6197], [139.7388, 35.6285], [139.7405, 35.6355], [139.7476, 35.6457], [139.7570, 35.6553], [139.7583, 35.6663], [139.7630, 35.6751], [139.7671, 35.6812]] },
+    tokaido: { c: 0xf68b1e, w: 0.1, s: [[139.695, 35.515], [139.6970, 35.5313], [139.7160, 35.5626], [139.7280, 35.5884], [139.7347, 35.6065], [139.7388, 35.6285], [139.7476, 35.6457], [139.7570, 35.6553], [139.7583, 35.6663], [139.7671, 35.6812]], to: 'otemachi', w8: 15 },
+    toyoko: { c: 0xda0442, w: 0.08, s: [[139.668, 35.56], [139.6683, 35.5895], [139.6672, 35.5967], [139.6687, 35.6074], [139.6987, 35.6440], [139.7016, 35.6580]], to: 'shibuya', w8: 10 },
+    odakyu: { c: 0x1d6ab9, w: 0.08, s: [[139.555, 35.632], [139.5996, 35.6403], [139.6365, 35.6511], [139.6682, 35.6615], [139.6797, 35.6693], [139.7005, 35.6909]], to: 'shinjuku', w8: 13 },
+    chuo: { c: 0xf15a22, w: 0.1, s: [[139.555, 35.703], [139.5994, 35.7036], [139.6201, 35.7047], [139.6496, 35.7054], [139.6657, 35.7056], [139.7005, 35.6909], [139.7300, 35.6860], [139.7650, 35.6995], [139.7671, 35.6812]], to: 'shinjuku', w8: 10 },
+    tojo: { c: 0x0f6cc3, w: 0.08, s: [[139.62, 35.795], [139.6330, 35.7780], [139.6800, 35.7520], [139.7109, 35.7295]], to: 'ikebukuro', w8: 10 },
+    keihin: { c: 0x00b2e5, w: 0.1, s: [[139.715, 35.845], [139.7172, 35.8018], [139.7209, 35.7779], [139.7383, 35.7524], [139.7609, 35.7381], [139.7710, 35.7278], [139.7774, 35.7138], [139.7731, 35.6984], [139.7709, 35.6918], [139.7671, 35.6812]], to: 'otemachi', w8: 22 },
+    joban: { c: 0x00b261, w: 0.08, s: [[139.925, 35.786], [139.8703, 35.7695], [139.8475, 35.7664], [139.8256, 35.7620], [139.8045, 35.7497], [139.7993, 35.7337], [139.7774, 35.7330], [139.7710, 35.7278], [139.7774, 35.7138]], to: 'ueno', w8: 5 },
+    sobu: { c: 0xffd400, w: 0.1, s: [[139.945, 35.727], [139.9078, 35.7290], [139.8829, 35.7330], [139.8574, 35.7169], [139.8424, 35.7064], [139.8261, 35.6973], [139.8139, 35.6966], [139.7932, 35.6961], [139.7862, 35.6975], [139.7731, 35.6984], [139.7671, 35.6812]], to: 'otemachi', w8: 15 },
+    keiyo: { c: 0xc9242f, w: 0.08, s: [[139.93, 35.64], [139.8840, 35.6365], [139.8615, 35.6447], [139.8270, 35.6459], [139.7900, 35.6550], [139.7671, 35.6812]], to: 'otemachi', w8: 5 }
+  };
+  const railG = new T.Group(); scene.add(railG);
+  Object.keys(LN).forEach((k) => { const L = LN[k]; L.pts = L.s.map((p) => P(p[0], p[1])); railG.add(ribbon(L.pts, L.w, WARD_Y + 0.03 + (k === 'yamanote' ? 0.008 : 0), mat(L.c, { roughness: 0.5 }))); });
+  const stationM = mat(0xffffff);
+  [[139.7671, 35.6812], [139.7005, 35.6909], [139.7016, 35.6580], [139.7109, 35.7295], [139.7774, 35.7138], [139.7388, 35.6285]].forEach((s) => { const m = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.06, 24), stationM); m.position.copy(V(s[0], s[1], WARD_Y + 0.06)); m.castShadow = true; scene.add(m); });
+
+  /* ---- buildings ---- */
+  const CENTRES = [
+    { k: 'otemachi', p: [139.7655, 35.6850], h: 200, s: 0.9 }, { k: 'shinjuku', p: [139.6935, 35.6905], h: 230, s: 0.7 }, { k: 'shibuya', p: [139.7020, 35.6585], h: 170, s: 0.6 },
+    { k: 'ikebukuro', p: [139.7130, 35.7290], h: 150, s: 0.6 }, { k: 'toranomon', p: [139.7440, 35.6660], h: 220, s: 0.8 }, { k: 'shiodome', p: [139.7610, 35.6650], h: 180, s: 0.5 },
+    { k: 'shinagawa', p: [139.7420, 35.6280], h: 140, s: 0.55 }, { k: 'ueno', p: [139.7760, 35.7110], h: 70, s: 0.5 }, { k: 'kasumigaseki', p: [139.7500, 35.6740], h: 120, s: 0.5 },
+    { k: 'toyosu', p: [139.7900, 35.6500], h: 150, s: 0.9 }, { k: 'odaiba', p: [139.7760, 35.6270], h: 90, s: 0.6 }, { k: 'osaki', p: [139.7290, 35.6190], h: 110, s: 0.45 },
+    { k: 'kinshicho', p: [139.8140, 35.6960], h: 90, s: 0.45 }, { k: 'nihonbashi', p: [139.7740, 35.6830], h: 120, s: 0.7 }, { k: 'akasaka', p: [139.7360, 35.6730], h: 140, s: 0.55 }
+  ].map((c) => Object.assign(c, { x: cx(c.p[0]), z: cz(c.p[1]) }));
+  const CEN = {}; CENTRES.forEach((c) => { CEN[c.k] = c; });
+  const rb = rng(2026), B = [];
+  const parkIn = (x, z) => PARKS.some((p) => inPoly(p, x, z));
+  const STEP = 0.24;
+  for (let x = -20; x < 18; x += STEP) for (let z = -18; z < 20; z += STEP) {
+    const px = x + (rb() - 0.5) * STEP * 0.5, pz = z + (rb() - 0.5) * STEP * 0.5;
+    const dcen = Math.hypot(px, pz);
+    let dense = 0; CENTRES.forEach((c) => { const d2 = ((px - c.x) ** 2 + (pz - c.z) ** 2) / (c.s * c.s); dense = Math.max(dense, Math.exp(-d2)); });
+    const keep = 0.42 + 0.5 * Math.exp(-dcen / 9) + dense * 0.4;
+    if (rb() > keep) continue;
+    if (!inWards(px, pz) || parkIn(px, pz)) continue;
+    if (px > 0.5 && pz > 12.5) continue;                         // airport
+    if (riverPts.some((r, k) => distSeg(px, pz, r) < (k === 1 || k === 2 ? 0.34 : 0.2))) continue;
+    if (Object.keys(LN).some((k) => distSeg(px, pz, LN[k].pts) < LN[k].w / 2 + 0.1)) continue;
+    let hm = 8 + rb() * 14 + 12 * Math.exp(-dcen / 6);
+    CENTRES.forEach((c) => { const d2 = ((px - c.x) ** 2 + (pz - c.z) ** 2) / (c.s * c.s); const w = Math.exp(-d2); if (w > 0.05) hm = Math.max(hm, 20 + c.h * w * (0.35 + 0.65 * Math.pow(rb(), 1.6))); });
+    const big = hm > 60;
+    const fw = big ? 0.09 + rb() * 0.08 : 0.07 + rb() * 0.08, fd = big ? 0.09 + rb() * 0.08 : 0.07 + rb() * 0.08;
+    B.push({ x: px, z: pz, w: fw, d: fd, h: hm * VE, rot: (rb() - 0.5) * 0.25, tone: big ? 0.78 + rb() * 0.12 : 0.86 + rb() * 0.12, glass: big && rb() < 0.6, dense });
+  }
+  const bgeo = new T.BoxGeometry(1, 1, 1); bgeo.translate(0, 0.5, 0);
+  const bmesh = new T.InstancedMesh(bgeo, mat(0xffffff, { roughness: 0.7 }), B.length);
+  bmesh.castShadow = true; bmesh.receiveShadow = true; bmesh.frustumCulled = false;
+  const bG = new T.Group(); bG.add(bmesh); scene.add(bG);
+  const dmy = new T.Object3D(), bc = new T.Color();
+  B.forEach((b, k) => {
+    dmy.position.set(b.x, WARD_Y, b.z); dmy.rotation.set(0, b.rot, 0); dmy.scale.set(b.w, b.h, b.d); dmy.updateMatrix(); bmesh.setMatrixAt(k, dmy.matrix);
+    if (b.glass) bc.setRGB(0.62 * b.tone, 0.74 * b.tone, 0.84 * b.tone); else bc.setRGB(b.tone, b.tone * 0.985, b.tone * 0.96);
+    bmesh.setColorAt(k, bc);
+  });
+  bmesh.instanceMatrix.needsUpdate = true; if (bmesh.instanceColor) bmesh.instanceColor.needsUpdate = true;
+
+  /* ---- landmarks ---- */
+  const lm = new T.Group(); bG.add(lm);
+  const white = mat(0xf4f6f8, { roughness: 0.5 }), steelM = mat(0xc9d3db, { roughness: 0.35, metalness: 0.3 });
+  const at = (lon, lat) => { const g = new T.Group(); g.position.copy(V(lon, lat, WARD_Y)); lm.add(g); return g; };
+  const cast = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+  // Tokyo Skytree 634 m
+  { const g = at(139.8107, 35.7101), H = 634 * VE;
+    g.add(cast(new T.Mesh(new T.CylinderGeometry(0.035, 0.11, H * 0.55, 3), steelM))).position.y = H * 0.275;
+    g.add(cast(new T.Mesh(new T.CylinderGeometry(0.03, 0.04, H * 0.3, 16), steelM))).position.y = H * 0.7;
+    g.add(cast(new T.Mesh(new T.CylinderGeometry(0.075, 0.06, 0.06, 24), white))).position.y = 350 * VE;
+    g.add(cast(new T.Mesh(new T.CylinderGeometry(0.058, 0.05, 0.04, 24), white))).position.y = 450 * VE;
+    g.add(cast(new T.Mesh(new T.CylinderGeometry(0.008, 0.02, H * 0.16, 8), white))).position.y = H * 0.92; }
+  // Tokyo Tower 333 m, red and white
+  { const g = at(139.7454, 35.6586), H = 333 * VE, red = mat(0xe0442a, { roughness: 0.5 });
+    const segs = 6; for (let k = 0; k < segs; k++) { const r0 = 0.11 * Math.pow(1 - k / segs, 1.6) + 0.012, r1 = 0.11 * Math.pow(1 - (k + 1) / segs, 1.6) + 0.01; const m = cast(new T.Mesh(new T.CylinderGeometry(r1, r0, H * 0.8 / segs, 4), k % 2 ? white : red)); m.rotation.y = Math.PI / 4; m.position.y = H * 0.8 / segs * (k + 0.5); g.add(m); }
+    g.add(cast(new T.Mesh(new T.BoxGeometry(0.07, 0.03, 0.07), white))).position.y = 150 * VE;
+    const ant = cast(new T.Mesh(new T.CylinderGeometry(0.006, 0.014, H * 0.2, 6), red)); ant.position.y = H * 0.9; g.add(ant); }
+  // Tokyo Metropolitan Government Building, twin towers 243 m
+  { const g = at(139.6917, 35.6896), H = 243 * VE, m = mat(0xb9c2cc, { roughness: 0.55 });
+    g.add(cast(new T.Mesh(new T.BoxGeometry(0.22, H * 0.55, 0.11), m))).position.y = H * 0.275;
+    [-0.05, 0.05].forEach((o) => { const t = cast(new T.Mesh(new T.BoxGeometry(0.08, H, 0.09), m)); t.position.set(o, H / 2, 0); g.add(t); const c = cast(new T.Mesh(new T.BoxGeometry(0.06, 0.04, 0.07), m)); c.position.set(o, H + 0.02, 0); g.add(c); }); }
+  // Tokyo Station Marunouchi building (brick, 335 m long)
+  { const g = at(139.7652, 35.6812), brick = mat(0xa8513a, { roughness: 0.85 });
+    g.rotation.y = -0.18; const b = cast(new T.Mesh(new T.BoxGeometry(0.06, 0.09, 0.34), brick)); b.position.y = 0.045; g.add(b);
+    [-0.15, 0.15].forEach((o) => { const d = cast(new T.Mesh(new T.SphereGeometry(0.035, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x4a5b55))); d.position.set(0, 0.09, o); g.add(d); }); }
+  // National Diet Building
+  { const g = at(139.7449, 35.6759); g.add(cast(new T.Mesh(new T.BoxGeometry(0.26, 0.06, 0.09), white))).position.y = 0.03;
+    const t = cast(new T.Mesh(new T.CylinderGeometry(0.0, 0.04, 0.12, 4), white)); t.position.y = 0.16; t.rotation.y = Math.PI / 4; g.add(t);
+    g.add(cast(new T.Mesh(new T.BoxGeometry(0.06, 0.1, 0.06), white))).position.y = 0.06; }
+  // Azabudai Hills Mori JP Tower 330 m
+  { const g = at(139.7400, 35.6605), H = 330 * VE; const m = cast(new T.Mesh(new T.CylinderGeometry(0.05, 0.07, H, 6), mat(0x9fb3c4, { roughness: 0.25, metalness: 0.3 }))); m.position.y = H / 2; g.add(m); }
+  // Fuji TV with its sphere
+  { const g = at(139.7745, 35.6268), m = mat(0xd9dde2, { roughness: 0.5 });
+    g.add(cast(new T.Mesh(new T.BoxGeometry(0.16, 123 * VE, 0.1), m))).position.y = 123 * VE / 2;
+    const s = cast(new T.Mesh(new T.SphereGeometry(0.05, 20, 14), mat(0xb8c4cc, { metalness: 0.6, roughness: 0.25 }))); s.position.y = 100 * VE; g.add(s); }
+  // Rainbow Bridge
+  { const a = V(139.7585, 35.6405, 0.2), b = V(139.7698, 35.6338, 0.2); const len = a.distanceTo(b), mid = a.clone().lerp(b, 0.5), ang = Math.atan2(-(b.z - a.z), b.x - a.x);
+    const g = new T.Group(); g.position.copy(mid); g.rotation.y = ang; lm.add(g);
+    g.add(cast(new T.Mesh(new T.BoxGeometry(len * 1.25, 0.025, 0.05), white)));
+    [-len * 0.28, len * 0.28].forEach((o) => { const t = cast(new T.Mesh(new T.BoxGeometry(0.03, 126 * VE, 0.06), white)); t.position.set(o, 126 * VE / 2 - 0.2, 0); g.add(t); });
+    const cab = []; for (let k = 0; k <= 30; k++) { const u = k / 30 - 0.5; const x = u * len * 1.1; const y = Math.abs(x) < len * 0.28 ? 0.02 + 126 * VE * 0.75 * (x / (len * 0.28)) ** 2 - 0.2 + 0.2 : 0.02 + 126 * VE * 0.75 * (1 - (Math.abs(x) - len * 0.28) / (len * 0.27)); cab.push(new T.Vector3(x, Math.max(0.02, y), 0)); }
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(cab), 60, 0.006, 4), white)); }
+
+  /* ---- highlight for 都心3区 ---- */
+  const hiM = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }); hiM.color.copy(lin(0xe8b4b8));
+  wardMeshes.filter((w) => toshin3.indexOf(w.name) >= 0).forEach((w) => { const m = extrude(w.rings, 0.004, hiM); m.position.y = WARD_Y + 0.002; m.renderOrder = 1; scene.add(m); });
+
+  /* ---- labels ---- */
+  const L = (set, text, lon, lat, y, dx, dy, cls) => label('city', set, text, () => V(lon, lat, y), dx, dy, cls);
+  L('term', '東京駅', 139.7671, 35.6812, 0.3, 50, 30, 'hot'); L('term', '新宿', 139.7005, 35.6909, 0.8, -50, -36); L('term', '渋谷', 139.7016, 35.658, 0.4, -50, 20);
+  L('term', '池袋', 139.7109, 35.7295, 0.4, -40, -36); L('term', '東京スカイツリー', 139.8107, 35.7101, 2.9, 30, -20); L('term', '東京タワー', 139.7454, 35.6586, 1.5, 40, 30);
+  L('edge', '神奈川県から（藤沢・横浜方面）', 139.62, 35.6, 0.15, -30, 40, 'hot'); L('edge', '埼玉県から', 139.70, 35.80, 0.15, -30, -34, 'hot'); L('edge', '千葉県から', 139.91, 35.70, 0.15, 30, -30, 'hot');
+  L('toshin', '皇居', 139.7530, 35.6855, 0.12, -54, -30); L('toshin', '国会議事堂', 139.7449, 35.6759, 0.25, -90, -14, 'hot'); L('toshin', '霞が関（国の役所）', 139.7510, 35.6735, 0.4, -30, 76, 'hot');
+  L('toshin', '大手町・丸の内（大会社の本社）', 139.7655, 35.6860, 0.6, 40, -60, 'hot'); L('toshin', '東京駅', 139.7671, 35.6812, 0.2, 60, 10);
+  L('toshin', 'テレビ局（お台場）', 139.7745, 35.6268, 0.4, 40, 20); L('toshin', 'テレビ局（汐留）', 139.7600, 35.6646, 0.5, 60, 30); L('toshin', 'テレビ局（赤坂）', 139.7362, 35.6721, 0.5, -40, -66); L('toshin', 'テレビ局（六本木）', 139.7290, 35.6590, 0.5, -70, 40);
+  L('toshin', '東京都庁', 139.6917, 35.6896, 1.2, -40, -40);
+  L('quake', '首都直下地震（イメージ）', 139.75, 35.63, 0.6, 50, -60, 'hot big');
+  L('quake', '大手町・丸の内', 139.7655, 35.6860, 0.6, 40, -40);
+  L('quake', '霞が関・国会', 139.7480, 35.6745, 0.3, -60, -30);
+
+  /* ---- commuters ---- */
+  const lineKeys = Object.keys(LN).filter((k) => LN[k].to);
+  const wsum = lineKeys.reduce((a, k) => a + LN[k].w8, 0);
+  const rc = rng(5), NP = 2600, CM = pointCloud(NP); scene.add(CM.p);
+  const people = [];
+  for (let k = 0; k < NP; k++) {
+    let u = rc() * wsum, key = lineKeys[0]; for (const lk of lineKeys) { u -= LN[lk].w8; if (u <= 0) { key = lk; break; } }
+    const Ln = LN[key], c = CEN[Ln.to];
+    const startK = rc() < 0.75 ? 0 : Math.floor(rc() * (Ln.pts.length - 2));       // some people board part way
+    const path = Ln.pts.slice(startK).map((p) => [p[0], p[1]]);
+    const ang = rc() * Math.PI * 2, rad = Math.sqrt(rc()) * c.s * 0.9;
+    path.push([c.x + Math.cos(ang) * rad, c.z + Math.sin(ang) * rad]);
+    const cum = [0]; for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+    people.push({ path, cum, dep: 5.8 + Math.pow(rc(), 0.8) * 3.0, dur: 0.7 + rc() * 0.7, ret: 17 + rc() * 4.8, off: rc() * 0.05 });
+    const col = lin(LN[key].c).lerp(lin(0xffffff), 0.15); CM.col[k * 3] = col.r; CM.col[k * 3 + 1] = col.g; CM.col[k * 3 + 2] = col.b;
+    CM.size[k] = 0.12 + rc() * 0.05;
+  }
+  CM.dirty();
+  function along(p, u, out) { const L = p.cum[p.cum.length - 1] * u; let i = 1; while (i < p.cum.length - 1 && p.cum[i] < L) i++; const a = p.path[i - 1], b = p.path[i], f = clamp((L - p.cum[i - 1]) / Math.max(1e-6, p.cum[i] - p.cum[i - 1]), 0, 1); out[0] = lerp(a[0], b[0], f); out[1] = lerp(a[1], b[1], f); return out; }
+
+  /* ---- quake rings ---- */
+  const qG = new T.Group(); scene.add(qG); const qC = V(139.75, 35.63, WARD_Y + 0.05);
+  const qRings = [0, 1, 2].map(() => { const m = new T.Mesh(new T.RingGeometry(0.9, 1.0, 64), new T.MeshBasicMaterial({ color: lin(0xd7263d), transparent: true, depthWrite: false, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.copy(qC); qG.add(m); return m; });
+
+  let cfg = {}, t = 0, hiT = 0, hiV = 0;
+  const xz = [0, 0];
+  const api = {
+    key: 'city', scene, atWork: 0, moving: 0,
+    configure(c) { cfg = Object.assign({}, c); CM.p.visible = !!c.commute; qG.visible = !!c.quake; hiT = c.toshin ? 0.55 : 0; if (!c.quake) bG.position.set(0, 0, 0); if (c.commute) { state.clock = 5; state.clockPlay = !reduce; const r = $('#clkR'); if (r) r.value = 5; } },
+    update(dt) {
+      t += dt;
+      hiV = approach(hiV, hiT, 3, dt); hiM.opacity = hiV;
+      if (cfg.commute) {
+        if (state.clockPlay && dt > 0) { state.clock += dt * 1.1; if (state.clock > 24) state.clock = 4; const r = $('#clkR'); if (r) r.value = state.clock; }
+        const h = state.clock; let work = 0, mov = 0;
+        for (let k = 0; k < NP; k++) {
+          const p = people[k]; let u, a;
+          if (h < p.dep) { u = 0; a = 0; } else if (h < p.dep + p.dur) { u = (h - p.dep) / p.dur; a = 1; mov++; } else if (h < p.ret) { u = 1; a = 1; } else if (h < p.ret + p.dur) { u = 1 - (h - p.ret) / p.dur; a = 1; mov++; } else { u = 0; a = 0; }
+          along(p, u, xz);
+          CM.pos[k * 3] = xz[0]; CM.pos[k * 3 + 1] = WARD_Y + (u > 0 && u < 1 ? 0.16 : 0.12); CM.pos[k * 3 + 2] = xz[1];
+          CM.alpha[k] = a * (u < 0.04 ? u / 0.04 : 1); work += u >= 1 ? 1 : 0;
+        }
+        CM.dirty(); this.atWork = work / NP; this.moving = mov / NP;
+        if (STOPS[cur].controls === 'clock') { this._ui = (this._ui || 0) + dt; if (this._ui > 0.1) { this._ui = 0; updateClockUI(); } }
+      }
+      if (cfg.quake) {
+        qRings.forEach((m, k) => { const f = (t * 0.45 + k / 3) % 1, s = 0.5 + f * 9; m.scale.set(s, s, s); m.material.opacity = 0.75 * (1 - f); });
+        const amp = Math.max(0, Math.sin(t * 1.4)) ** 6 * 0.04; bG.position.set(Math.sin(t * 37) * amp, 0, Math.cos(t * 29) * amp);
+      }
+    },
+    pick(ray) { const hit = ray.intersectObjects(wardMeshes.map((w) => w.m), false)[0]; if (!hit) return null; return { point: hit.point, html: '<b>' + hit.object.userData.ward + '</b>東京23区' }; }
+  };
+  return api;
+}
+
+/* ================= camera, stops, loop ================= */
+const LIM = { japan: { ph: [0.12, 1.35], r: [8, 60] }, city: { ph: [0.12, 1.38], r: [4, 50] } };
+const cam = { t: null, r: 30, th: 1.4, ph: 0.8 }, goal = { t: null, r: 30, th: 1.4, ph: 0.8 };
+let tween = 1, from = null;
+function fail(msg) { $('#nogl').hidden = false; $('#nogl').textContent = msg; }
+function init3D() {
+  if (!T) return fail('3Dの部品が読みこめなかったので、文章だけのツアーになります。');
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; return fail('このブラウザでは3Dを表示できないので、文章だけのツアーになります。'); }
+  renderer.setPixelRatio(document.body.classList.contains('lite') ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  camera = new T.PerspectiveCamera(38, 1, 0.1, 400);
+  cam.t = new T.Vector3(); goal.t = new T.Vector3();
+  resize();
+  if (window.ResizeObserver) { const ro = new ResizeObserver(resize); ro.observe(view); } else window.addEventListener('resize', resize);
+}
+function resize() {
+  if (!renderer) return;
+  const w = Math.max(1, view.clientWidth), h = Math.max(1, view.clientHeight);
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const wide = window.matchMedia('(min-width: 861px)').matches;
+  const shift = wide ? $('#panel').getBoundingClientRect().right / 2 : 0, lift = wide ? $('#line').offsetHeight / 2 : 0;
+  camera.setViewOffset(w, h, -shift, lift, w, h);
+  camera.fov = w / h < 0.9 ? 52 : 38; camera.updateProjectionMatrix();
+  pointUniforms.uS.value = h * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
+}
+const built = {};
+function sceneFor(k) { if (!built[k]) { built[k] = k === 'japan' ? buildJapan() : buildCity(); if (k === 'japan') japan = built[k]; else city = built[k]; applyLite(); } return built[k]; }
+function applyStop(s, snap) {
+  if (!renderer) return;
+  const sc = sceneFor(s.scene);
+  const open = isOpen(s);
+  const conf = open ? (s.japan || s.city) : s.pre;
+  if (s.scene === 'japan') sc.configure(Object.assign({}, conf, s.controls === 'year' && open ? { yr: state.yr } : {}));
+  else sc.configure(conf);
+  active = sc;
+  goal.t.set(s.cam.t[0], s.cam.t[1], s.cam.t[2]); goal.r = s.cam.r * (camera.aspect < 0.9 ? 1.25 : 1); goal.th = s.cam.th; goal.ph = s.cam.ph;
+  if (snap || reduce) { cam.t.copy(goal.t); cam.r = goal.r; cam.th = goal.th; cam.ph = goal.ph; tween = 1; }
+  else { from = { t: cam.t.clone(), r: cam.r, th: cam.th, ph: cam.ph }; tween = 0; }
+  const sets = open ? s.labels : (s.preLabels || []);
+  labels.forEach((L) => { L.on = L.scene === s.scene && sets.indexOf(L.set) >= 0; if (L.set === 'policyGov' && s.id === 'taisaku') L.on = true; if (!L.on) L.el.style.display = 'none'; });
+  tip.hidden = true;
+}
+let wiping = false;
+function go(i, fromHash) {
+  if (i < 0 || i >= STOPS.length || i === cur || wiping) return;
+  const prev = STOPS[cur], s = STOPS[i];
+  if (s.controls === 'year') state.yr = 1960;
+  cur = i; renderPanel();
+  if (!fromHash) { try { history.replaceState(null, '', '#' + s.id); } catch (e) { /* ok */ } }
+  if (prev.scene !== s.scene && renderer && !reduce) {
+    wiping = true; wipe.classList.add('on');
+    setTimeout(() => { try { applyStop(s, true); } catch (e) { console.error(e); } requestAnimationFrame(() => requestAnimationFrame(() => { wipe.classList.remove('on'); wiping = false; })); }, 230);
+  } else applyStop(s, prev.scene !== s.scene);
+}
+
+/* ---- orbit and picking ---- */
+const ptrs = new Map(); let pinch = 0, moved = 0;
+function userMoved() { tween = 1; goal.r = cam.r; goal.th = cam.th; goal.ph = cam.ph; goal.t.copy(cam.t); }
+function clampCam() { const L = LIM[STOPS[cur].scene]; cam.ph = clamp(cam.ph, L.ph[0], L.ph[1]); cam.r = clamp(cam.r, L.r[0], L.r[1]); }
+canvas.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } canvas.classList.add('drag'); });
+canvas.addEventListener('pointermove', (e) => {
+  const p = ptrs.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+  if (ptrs.size === 1) { userMoved(); cam.th += dx * 0.006; cam.ph -= dy * 0.005; clampCam(); }
+  else if (ptrs.size === 2) { const a = Array.from(ptrs.values()), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pinch) { userMoved(); cam.r *= pinch / d; clampCam(); } pinch = d; }
+});
+const ray = new (T ? T.Raycaster : Object)(), ndc = T ? new T.Vector2() : null;
+canvas.addEventListener('pointerup', (e) => {
+  ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) canvas.classList.remove('drag');
+  if (moved > 6 || !renderer || !active || !active.pick) return;
+  const rect = canvas.getBoundingClientRect(); ndc.set((e.clientX - rect.left) / rect.width * 2 - 1, -(e.clientY - rect.top) / rect.height * 2 + 1);
+  ray.setFromCamera(ndc, camera); const res = active.pick(ray);
+  if (res) { tip.innerHTML = res.html; tip.hidden = false; tip._p = res.point.clone(); } else tip.hidden = true;
+});
+canvas.addEventListener('pointercancel', (e) => { ptrs.delete(e.pointerId); pinch = 0; canvas.classList.remove('drag'); });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); userMoved(); cam.r *= Math.exp(e.deltaY * 0.0012); clampCam(); }, { passive: false });
+$('#reset').addEventListener('click', () => applyStop(STOPS[cur], false));
+
+/* ---- loop ---- */
+const v3 = T ? new T.Vector3() : null;
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!renderer || !active) return;
+  if (tween < 1) {
+    tween = Math.min(1, tween + dt / 1.4); const k = tween * tween * (3 - 2 * tween);
+    cam.t.lerpVectors(from.t, goal.t, k); cam.r = lerp(from.r, goal.r, k); cam.ph = lerp(from.ph, goal.ph, k); cam.th = lerp(from.th, goal.th, k);
+  }
+  const sp = Math.sin(cam.ph);
+  camera.position.set(cam.t.x + cam.r * sp * Math.cos(cam.th), cam.t.y + cam.r * Math.cos(cam.ph), cam.t.z + cam.r * sp * Math.sin(cam.th));
+  camera.lookAt(cam.t);
+  active.update(paused ? 0 : dt);
+  renderer.render(active.scene, camera);
+  const w = view.clientWidth, h = view.clientHeight;
+  for (let i = 0; i < labels.length; i++) {
+    const L = labels[i]; if (!L.on) continue;
+    if (L.forceOff) { L.el.style.display = 'none'; continue; }
+    v3.copy(L.getPos()); v3.project(camera);
+    const ok = v3.z < 1 && v3.z > -1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+    L.el.style.display = ok ? 'block' : 'none';
+    if (ok) L.el.style.transform = 'translate(' + ((v3.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-v3.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+  }
+  if (!tip.hidden && tip._p) { v3.copy(tip._p).project(camera); tip.style.left = ((v3.x * 0.5 + 0.5) * w).toFixed(1) + 'px'; tip.style.top = ((-v3.y * 0.5 + 0.5) * h).toFixed(1) + 'px'; }
+}
+
+/* ---- start ---- */
+cur = Math.max(0, STOPS.findIndex((s) => '#' + s.id === location.hash));
+if (STOPS[cur].controls === 'year') state.yr = 1960;
+renderPanel();
+init3D();
+try { applyStop(STOPS[cur], true); } catch (e) { console.error(e); renderer = null; fail('3Dの表示でエラーが起きたので、文章だけのツアーになります。'); }
+window.TOUR = { go, STOPS, cam, goal, state };
+requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>
