@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>東京一極集中 3Dツアー</title>
-<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。集まる東京、なぜ集まる、どうするの3区間を、駅をたどる路線図のように進む。">
+<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。インドネシアの首都移転から始まり、関東①〜④のふりかえりクイズで＋／－表をつくり、東京への集中が得か損かを判断して、ゆさぶりと韓国の例を経てまとめる。駅をたどる路線図のように進む。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +166,35 @@ body.teacher .tm { display: block; }
 .copyb { margin-top: 10px; min-height: 44px; width: 100%; border: 2px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; }
 .linkb + .linkb { margin-left: 14px; }
 @media (max-width: 860px) { .tools { max-width: calc(100% - 20px); } .voices { grid-template-columns: 1fr; } .scale span { display: none; } .scale button { min-height: 48px; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
+.two > div { padding: 10px 12px; background: #f5f7f9; border: 1px solid var(--rule); border-radius: 8px; }
+.two b { display: block; margin-bottom: 4px; }
+.two p { margin: 0 !important; font-size: 14.5px; line-height: 1.6; }
+.tag { display: inline-block; margin: 0 0 10px !important; padding: 2px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+.pmt { margin: 10px 0 6px !important; font-weight: 700; }
+.pm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.pmc { padding: 8px; border-radius: 8px; }
+.pmc.plus { background: #fdecee; }
+.pmc.minus { background: #e8f0fa; }
+.pmh { margin: 0 0 6px !important; font-weight: 700; font-size: 14px; }
+.pmc.plus .pmh { color: #b3172f; }
+.pmc.minus .pmh { color: #1f5a99; }
+.pmi { display: block; width: 100%; margin-bottom: 6px; padding: 7px 9px; background: #fff; border: 2px solid transparent; border-radius: 6px; font-size: 14px; line-height: 1.45; text-align: left; font-weight: 700; }
+.pmi small { display: block; margin-top: 2px; font-weight: 400; font-size: 12px; color: var(--soft); }
+.pmi.new { border-color: var(--ink); }
+button.pmi { min-height: 44px; }
+button.pmi[aria-pressed="true"] { border-color: var(--ink); background: #fff6c7; }
+button.pmi[aria-pressed="true"]::before { content: "✓ 根拠 "; color: var(--ink); }
+.own { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; margin-bottom: 12px; }
+.own select, .own button { min-height: 40px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 700; padding: 0 8px; }
+.cause { margin: 8px 0 12px; }
+.crow { padding: 8px 10px; margin-bottom: 8px; border-radius: 8px; }
+.crow.plus { background: #fdecee; }
+.crow.minus { background: #e8f0fa; }
+.crow p { margin: 0 !important; font-weight: 700; }
+.clist { margin-top: 10px; padding: 10px 12px; border: 2px dashed var(--ink); border-radius: 8px; }
+.clist p { margin: 0 0 4px !important; font-weight: 700; }
+@media (max-width: 860px) { .two, .pm { grid-template-columns: 1fr; } }
 .src { margin: 6px 0 12px; font-size: 13px; }
 .src summary { cursor: pointer; font-weight: 700; }
 .src ul { margin: 8px 0 0; padding-left: 18px; }
@@ -236,7 +265,6 @@ body.teacher .tm { display: block; }
       <button type="button" id="tFuri" aria-pressed="false">ふりがな</button>
       <button type="button" id="tBig" aria-pressed="false">文字を大きく</button>
       <button type="button" id="tLite" aria-pressed="false">動きを軽く</button>
-      <button type="button" id="tTeach" aria-pressed="false">先生メモ</button>
       <button type="button" id="pause" aria-pressed="false">一時停止</button>
       <button type="button" id="reset">視点をもどす</button>
     </div>
@@ -294,7 +322,7 @@ const change = (i) => POP[2020][i] / POP[1960][i] - 1;
 const DOWN = POP[2020].filter((v, i) => v < POP[1960][i]).length;
 
 /* ---------- the tour ---------- */
-const LINES = { s: { name: 'スタート', c: '#5b6470', hex: '#5b6470' }, a: { name: '集まる東京', c: 'var(--l1)', hex: '#e60012' }, b: { name: 'なぜ集まる？', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'どうする？', c: 'var(--l3)', hex: '#e08a00' } };
+const LINES = { s: { name: '導入', c: '#5b6470', hex: '#5b6470' }, a: { name: 'ふりかえる（関東①〜④）', c: 'var(--l1)', hex: '#e60012' }, b: { name: '判断する', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'ゆさぶる・まとめる', c: 'var(--l3)', hex: '#e08a00' } };
 const sw = (c, t) => '<li><span class="sw" style="background:' + c + '"></span>' + t + '</li>';
 const SHARES = [
   { k: 'pop', t: '人口', v: 0.111, src: '2020年 国勢調査' },
@@ -304,151 +332,132 @@ const SHARES = [
   { k: 'ict', t: '情報通信業の売り上げ', v: 0.661, src: '2021年 経済センサス' }
 ];
 
+const ASK = '<div class="ask">学習課題：東京への集中は、日本にとって得か損か。</div>';
 const STOPS = [
   {
-    id: 'start', line: 's', short: 'スタート', scene: 'japan', title: '今日の問い',
-    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
-    japan: { mode: 'low', color: 'none' },
-    body: '<div class="ask">なぜ、東京に人や会社が集まるのだろう。<br>このままでいいのだろうか。</div><p>このツアーは、3つの区間を進みます。</p><ol class="plan"><li><b style="color:#e60012">集まる東京</b>　クイズで、どれだけ集まっているかを確かめる</li><li><b style="color:#0079c2">なぜ集まる？</b>　クイズで、集まる理由を確かめる</li><li><b style="color:#a35f00">どうする？</b>　答えのない問いを考える</li></ol>',
-    opinion: 'pre',
-    after: '<p class="hint">右上のボタンで、ふりがな・文字の大きさを切りかえられます。地図が重いときは「動きを軽く」をおそう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（次のクラスで使う前に）</button></p>',
-    tm: ['時間：3分', '発問：東京に行ったことはある？ そのとき、どんなものがあった？', '事前の考えを5段階でえらばせる。理由は一言でよい。えらべない生徒は「3」でよいと伝える', '研究テーマとの関連：ふりがな・文字の大きさ・ヒント・○×の表示は、支援が必要な生徒のための手だてを、全員がえらんで使える形にしている']
-  },
-  {
-    id: 'jinko', line: 'a', short: '人口', scene: 'japan', title: '答え：約3割。10人に3人が東京圏に住んでいる',
-    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'], preLabels: ['jtop'],
-    quiz: { q: '東京都・神奈川県・埼玉県・千葉県の1都3県（東京圏）に住んでいる人は、日本の人口のどれくらい？', ch: ['約1割', '約2割', '約3割', '約5割'], a: 2 , hint: '日本の人口は約1億2600万人。東京圏は約3700万人。' },
-    tm: ['①集まる東京は4駅で10分', '予想を先に挙手でとってから、えらばせる', '想定される反応：「約1割」が多い（平らな地図で面積の小ささにつられる）', '支援：答える前に、赤い部分の広さを指でなぞらせる'],
-    pre: { mode: 'low', color: 'ken' },
-    japan: { mode: 'pop', yr: 2020, color: 'ken' },
-    body: '<p>地図の<b class="k">高さが人口の多さ</b>です。赤いのが東京圏。東京圏の面積は日本全体のわずか約3.6%なのに、日本に住む人の<b class="k">約29%</b>がここに住んでいます。</p><p>このように、人や会社などが一か所に集まることを<b class="k">一極集中</b>といいます。</p><p class="hint">地図はドラッグで回せます。都道府県をクリック（タップ）すると人口が出ます。</p>',
-    stats: () => [[man(POP[2020][TOKYO]) + '人', '東京都の人口（2020年）'], [man(kenSum(2020)) + '人', '東京圏（1都3県）の人口'], [pct(kenSum(2020) / total(2020)), '東京圏が日本の人口にしめる割合'], ['約3.6%', '東京圏が日本の面積にしめる割合']]
-  },
-  {
-    id: 'nenkan', line: 'a', short: '60年', scene: 'japan', title: '答え：約2倍。60年で東京圏の人口は2倍に',
-    cam: { t: [1.2, 0, 0.6], r: 25, th: 1.3, ph: 0.82 }, labels: ['jtop'], preLabels: ['jtop'], controls: 'year',
-    quiz: { q: 'いまの地図は1960年の人口です。2020年までの60年で、東京圏の人口はどうなった？', ch: ['ほとんど同じ', '約1.5倍', '約2倍', '約5倍'], a: 2 , hint: '1960年の東京圏は約1786万人、2020年は約3691万人。' },
-    tm: ['想定される反応：「約1.5倍」', '答え合わせのあと、年ボタンを生徒におさせる。「どの県がいちばんのびた？」→埼玉・千葉・神奈川', '東京都よりとなりの県ののびが大きいことに気づかせる'],
-    pre: { mode: 'pop', yr: 1960, color: 'ken' },
-    japan: { mode: 'pop', yr: 1960, color: 'ken' },
-    onReveal() { state.yr = 2020; updateYear(); if (japan) japan.set({ yr: 2020 }); },
-    body: '<p>東京圏の人口は、1960年の約1786万人から2020年の約3691万人へ。ボタンで年を切りかえて、どの県が大きくのびたか見てみよう。</p>',
-    after: '<p>1960年ごろから、仕事を求めて地方から多くの人が東京圏へ移ってきました。東京都のとなりの県では住宅地が広がり、人口が大きく増えました。</p><p class="hint">1960年の沖縄県はアメリカに統治されていたため、琉球政府の調査の数を使っています。</p>'
-  },
-  {
-    id: 'hikkoshi', line: 'a', short: '引っこし', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
-    cam: { t: [1.6, 0, 0.2], r: 24, th: 1.55, ph: 0.72 }, labels: ['tokyoTop'], preLabels: [],
-    quiz: { q: '2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2 , hint: '「一極集中」が続いているなら、どちらが多いはず？' },
-    tm: ['発問：引っこしてくるのは、何才くらいの人だと思う？（②「大学」の伏線。ここでは答えを言わない）'],
-    pre: { mode: 'pop', yr: 2020, color: 'ken' },
-    japan: { mode: 'pop', yr: 2020, color: 'ken', flows: 'migrate' },
-    body: '<p>入ってきた人から出ていった人を引いた数（<b class="k">転入超過数</b>）は、2025年に<b class="k">12万3534人</b>。日本人だけで見ると、東京圏は<b class="k">30年連続</b>で「入ってくる人のほうが多い」状態です。</p><p class="hint">光の点は、東京へ向かう人の流れのイメージです。点の数は正確な人数ではありません。</p>',
-    stats: () => [['12万3534人', '東京圏の転入超過数（2025年）'], ['6万5219人', '東京都の転入超過数（2025年）'], ['30年連続', '東京圏の転入超過（日本人）'], ['7都府県', '転入超過だった都道府県の数。残りの40道県は出ていく人のほうが多い']]
-  },
-  {
-    id: 'tsukin', line: 'a', short: '通勤', scene: 'city', title: '答え：約17倍。毎朝、都心へ人が流れこむ',
-    cam: { t: [-1.5, 0, 1.5], r: 30, th: 1.48, ph: 0.82 }, labels: ['edge', 'term'], preLabels: ['term'], controls: 'clock',
-    quiz: { q: 'ここからは東京23区の模型です。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2 , hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
-    tm: ['時計を8時と13時で止めて比べる', '発問：藤沢から東京へ通っている人を知っている？（家族の仕事にはふれすぎない。挙手は任意）', '支援：光の点が動かないときは「動きを軽く」をおす'],
-    pre: {},
-    city: { commute: true },
-    body: '<p>千代田区に住む人は少ないのに、昼は<b class="k">夜の約17.5倍</b>の人がいます。となりの県からも、毎日たくさんの人が電車で<b class="k">通勤・通学</b>してきます。時計を動かして、朝と夜の人の動きを見てみよう。</p>',
-    after: '<p>ほかの県から東京都へ通う人は<b class="k">約336万人</b>。神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人です。藤沢から小田急線や東海道線で通う人もいます。</p>',
-    stats: () => [['約17.5倍', '千代田区の昼の人口は夜の人口の約17.5倍'], ['119', '東京都の昼夜間人口比率。夜の人口を100としたときの昼の人口'], ['約336万人', 'ほかの県から東京都へ通う人'], ['2020年', '国勢調査の年']]
-  },
-  {
-    id: 'kotsu', line: 'b', short: '交通', scene: 'japan', title: '答え：東京。新幹線も飛行機も東京から広がる',
-    cam: { t: [0.3, 0, 1.6], r: 30, th: 1.44, ph: 0.62 }, labels: ['rail'], preLabels: [],
-    quiz: { q: '新幹線の線と、飛行機の路線。どこを中心に広がっている？', ch: ['大阪', '名古屋', '東京', '福岡'], a: 2 , hint: '東京駅と羽田空港に注目。' },
-    tm: ['②なぜ集まる？は4駅で12分', '発問：交通の中心にあると、会社にとって何が便利？', '想定される反応：出張しやすい、全国にものを送りやすい、人が集まりやすい'],
+    id: 'intro', line: 's', short: 'インドネシア', scene: 'japan', title: '答え：過密と地盤沈下。では、東京は？',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'], preLabels: [],
+    quiz: { q: '1年で学んだインドネシア。首都をジャカルタから別の島へ移すことにしたのは、なぜ？', ch: ['人が集まりすぎた（過密）。地盤沈下も進んだ', '人口が減って、まちがさびれた', '寒くて雪が多く、冬にくらしにくい', '海から遠く、貿易がしにくい'], a: 0, hint: 'ジャカルタは、世界でもとくに速く沈んでいる大都市の一つ。' },
     pre: { mode: 'low', color: 'none' },
-    japan: { mode: 'low', color: 'tokyo', rails: true },
-    body: '<p>東海道・東北・上越・北陸の4つの新幹線は、どれも<b class="k">東京駅</b>から出発します。飛行機も<b class="k">羽田空港</b>から全国へ飛んでいます。高速道路も東京から放射状にのびています。</p><p>全国から東京へ行きやすく、東京から全国へも行きやすい。だから、会社は東京に本社や拠点を置こうとします。</p>',
-    legend: sw('#0079c2', '新幹線') + sw('#8a5cc2', '飛行機（羽田空港から）'),
-    stats: () => [['4路線', '東京駅から出発する新幹線（東海道・東北・上越・北陸）'], ['1位', '羽田空港は、日本で利用する人がいちばん多い空港']]
+    japan: { mode: 'pop', yr: 2020, color: 'ken' },
+    body: '<div class="two"><div><b>過密</b><p>ジャカルタの都市圏には約3000万人。ジャワ島に国の人口の半分以上が集まり、渋滞がひどい。</p></div><div><b>自然の危うさ</b><p>地下水のくみ上げすぎで、地面が最大で年に約15cm沈む。市の約40%は海面より低い。</p></div></div><p>移転先は、カリマンタン島の<b class="k">ヌサンタラ</b>。2028年に「政治の首都」として動かす方針ですが、正式な首都はまだジャカルタです（2026年）。</p><p>では、<b class="k">東京にも、この二つはある？</b> 地図の高さは都道府県の人口です。赤い1都3県（東京圏）に、日本の人口の約3割が住んでいます。</p>' + ASK + '<p class="hint">得＝便利・もうかる。損＝混む・あぶない・地方から人が減る。この意味で考えよう。</p>',
+    after: '<p class="hint">右上のボタンで、ふりがな・文字の大きさを切りかえられます。地図が重いときは「動きを軽く」をおそう。</p>'
   },
   {
-    id: 'kaisha', line: 'b', short: '会社', scene: 'japan', title: '答え：約5割。会社と情報は、人口以上に東京に集まる',
-    cam: { t: [1.75, 2.8, 0.3], r: 16, th: 1.5, ph: 1.05 }, labels: ['vessel'], preLabels: ['vessel'], controls: 'share',
-    quiz: { q: '株を証券取引所で売り買いできる大きな会社（上場企業）。本社が東京都にある会社は、全体のどれくらい？', ch: ['約1割', '約3割', '約5割', '約8割'], a: 2 , hint: '人口の割合（約11%）より多い？ 少ない？' },
-    tm: ['想定される反応：「約3割」', 'メスシリンダーの黒い線（人口11%）との差に注目させる。「人口以上に集まっている」がキーワード', '棒をおして、情報通信業66%も見せる'],
-    pre: { mode: 'low', color: 'tokyo', vessel: 'empty' },
-    japan: { mode: 'low', color: 'tokyo', vessel: 'hq' },
-    body: '<p>東京都に住む人は日本の約11%（メスシリンダーの黒い線）。でも上場企業の本社は<b class="k">54.6%</b>が東京都です。ほかの数字も、棒をおして比べてみよう。</p>',
-    after: '<p><b class="k">情報通信業</b>は、テレビ・新聞・インターネット・ソフトウェアなどの仕事です。その売り上げの3分の2が東京都に集まっています。</p>'
-  },
-  {
-    id: 'toshin', line: 'b', short: '都心', scene: 'city', title: '答え：文化庁の本部。ほかはすべて都心にある',
-    cam: { t: [-0.4, 0, -0.4], r: 13.5, th: 1.38, ph: 0.86 }, labels: ['toshin'], preLabels: [],
-    quiz: { q: '次のうち、いま東京の都心に「ない」ものはどれ？', ch: ['国会議事堂', '最高裁判所', '日本銀行の本店', '文化庁の本部（長官がいるところ）'], a: 3 , hint: '4つのうち1つは、2023年に東京からうつった。' },
-    tm: ['想定される反応：最高裁判所・日本銀行をえらぶ生徒が多い', '文化庁の京都移転は③「対策」の伏線。ここでは理由を説明しすぎない'],
+    id: 'chiyoda', line: 'a', short: '関東①', scene: 'city', title: '答え：約17倍。国の中心が千代田区に集まる',
+    cam: { t: [-0.4, 0, -0.4], r: 13.5, th: 1.38, ph: 0.86 }, labels: ['toshin'], preLabels: ['term'],
+    quiz: { q: '関東①のふりかえり。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2, hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
+    unlock: ['k1p', 'k1m'],
     pre: {},
     city: { toshin: true },
-    body: '<p>東京は日本の<b class="k">首都</b>です。国会議事堂、霞が関の国の役所（省庁）、最高裁判所、皇居が、半径2kmほどの中に集まっています。そのすぐ東の<b class="k">大手町・丸の内</b>には大きな会社の本社がならび、テレビ局も都心に集まっています。</p><p>文化庁だけは、2023年に本部を<b class="k">京都</b>へうつしました。これについては③で考えます。</p>',
-    legend: sw('#e8b4b8', '千代田区・中央区・港区（都心3区）') + sw('#80c241', '山手線')
+    body: '<p>国会議事堂、霞が関の省庁、皇居、大手町・丸の内の大会社の本社、テレビ局。国の政治・経済・情報の中心が、すぐ近くに集まっています。</p>',
+    legend: sw('#e8b4b8', '千代田区・中央区・港区（都心3区）') + sw('#80c241', '山手線'),
+    pm: true
   },
   {
-    id: 'daigaku', line: 'b', short: '大学', scene: 'japan', title: '答え：20〜24歳。進学や就職をきっかけに東京へ',
-    cam: { t: [1.75, 2.8, 0.3], r: 17, th: 1.62, ph: 1.0 }, labels: ['vessel'], preLabels: [],
-    quiz: { q: '2025年、東京都へ引っこしてきた人（転入超過）。いちばん多い年れいは？', ch: ['15〜19歳', '20〜24歳', '30〜39歳', '65歳以上'], a: 1 , hint: '大学に入る年れいや、就職する年れいは？' },
-    tm: ['「集まるから、さらに集まる」の流れを、ノートに矢印の図でかかせる', 'ここまでで①②の復習は終わり。クイズの正解数は最後の駅に出る'],
-    pre: { mode: 'low', color: 'tokyo' },
-    japan: { mode: 'low', color: 'tokyo', vessel: 'stu', flows: 'migrate' },
-    body: '<p>東京都の転入超過数6万5219人のうち、<b class="k">20〜24歳がおよそ9割</b>。日本の大学生（学部の学生）の<b class="k">約4人に1人</b>が、東京都の大学に通っています。</p>',
-    bars: 'age',
-    after: '<p><b>集まるから、さらに集まる。</b>会社が多い→仕事が多い→若い人が集まる→お店やサービスが増える→さらに会社が集まる。このくり返しで、東京への集中が進んできました。</p>'
+    id: 'tsukin', line: 'a', short: '関東②', scene: 'city', title: '答え：約336万人。毎朝、都心へ流れこむ',
+    cam: { t: [-1.5, 0, 1.5], r: 30, th: 1.48, ph: 0.82 }, labels: ['edge', 'term'], preLabels: ['term'], controls: 'clock',
+    quiz: { q: '関東②のふりかえり。ほかの県から東京都へ、毎日通勤・通学してくる人は？', ch: ['約34万人', '約336万人', '約3360万人'], a: 1, hint: '神奈川県からだけで、約128万人。' },
+    unlock: ['k2p', 'k2m1', 'k2m2', 'k2m3'],
+    pre: {},
+    city: { commute: true },
+    body: '<p>神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人（2020年）。藤沢からも小田急線や東海道線で東京へ通えます。時計を動かして、朝と夜の動きを見てみよう。</p>',
+    pm: true
   },
   {
-    id: 'jishin', line: 'c', short: '地震', scene: 'city', title: 'もし、首都直下地震が起きたら？',
-    tm: ['③どうする？は4駅で20分', '問いの答えは言わない。メモ欄には単語だけでもよいと伝える', '想定される反応：「東京の問題」→ ニュース・会社・物流が止まるとどうなる？ と問い返す', '藤沢は東京圏の中であることを思い出させる'],
-    cam: { t: [0.5, 0, 0], r: 22, th: 1.2, ph: 0.9 }, labels: ['quake'],
-    city: { quake: true },
-    body: '<p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
-    yusaburi: ['国会も、省庁も、大きな会社の本社も、テレビ局も、この地図の中にある。ここが大きな被害を受けたら、藤沢に住むわたしたちの生活では何が起きるだろう？', 'それは「東京の問題」？ それとも「日本全体の問題」？'],
-    after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>',
-    stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']]
+    id: 'kaisha', line: 'a', short: '関東③', scene: 'japan', title: '答え：約5割。会社と情報は、人口以上に東京に集まる',
+    cam: { t: [1.75, 2.8, 0.3], r: 16, th: 1.5, ph: 1.05 }, labels: ['vessel'], preLabels: ['vessel'], controls: 'share',
+    quiz: { q: '関東③のふりかえり。株を売り買いできる大きな会社（上場企業）。本社が東京都にあるのは、全体のどれくらい？', ch: ['約1割', '約3割', '約5割', '約8割'], a: 2, hint: '東京都の人口は日本の約11%。それより多い？ 少ない？' },
+    unlock: ['k3p1', 'k3p2'],
+    pre: { mode: 'low', color: 'tokyo', vessel: 'empty' },
+    japan: { mode: 'low', color: 'tokyo', vessel: 'hq' },
+    body: '<p>メスシリンダーの黒い線が人口の割合（約11%）。上場企業の本社は<b class="k">54.6%</b>、テレビやインターネットなど情報通信業の売り上げは<b class="k">66.1%</b>が東京都です。棒をおして比べてみよう。</p>',
+    pm: true
   },
   {
-    id: 'chiho', line: 'c', short: '地方', scene: 'japan', title: '人口が減った県、増えた県',
-    tm: ['想定される反応：「東京のせい」', '問い返し：少子化、産業の変化、交通の発達など、ほかの理由はないか（教師から答えは出さない）', '「若い人が出ていくのは悪いこと？」は、本人の自由とふるさとの立場の対立として扱う'],
-    cam: { t: [0, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jchange'],
-    japan: { mode: 'pop', yr: 2020, color: 'change' },
-    body: '<p>色は、1960年から2020年までの人口の変化です。47都道府県のうち、' + DOWN + 'の県で人口が減っています。</p>',
+    id: 'chiho', line: 'a', short: '関東④', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
+    cam: { t: [0.8, 0, 0.8], r: 28, th: 1.45, ph: 0.75 }, labels: ['jchange'], preLabels: [],
+    quiz: { q: '関東④のふりかえり。2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2, hint: '東京圏の人口の割合は、60年でどうなっていた？' },
+    unlock: ['k4p', 'k4m1', 'k4m2'],
+    pre: { mode: 'pop', yr: 2020, color: 'ken' },
+    japan: { mode: 'pop', yr: 2020, color: 'change', flows: 'migrate' },
+    body: '<p>東京圏への転入超過は12万3534人（2025年）。その多くは20〜24歳です。色は1960年から2020年の人口の変化で、青い県は人口が減りました（47都道府県のうち' + DOWN + '県）。東京のすぐそばの山間部にも、人が減っているところがあります。</p>',
     legend: sw('#d7263d', '人口が増えた') + sw('#2f6fb3', '人口が減った'),
-    yusaburi: ['青い県の人口が減ったのは、東京に人が集まったせい？ ほかの理由はない？', '若い人が東京へ出ていくのは、悪いこと？ 本人にとっては？ ふるさとにとっては？'],
-    stats: () => [['+' + pct(change(10), 0), '埼玉県（1960年→2020年）'], [pct(change(4), 0), '秋田県（1960年→2020年）']]
+    pm: true
   },
   {
-    id: 'taisaku', line: 'c', short: '対策', scene: 'japan', title: '集中をやわらげる対策、うまくいく？',
-    tm: ['班で1つずつ担当してもよい（ジグソー）', '想定される反応：「全部やればいい」→ お金・時間・本人の意思で揺さぶる', '文化庁の例は②「都心」のクイズとつなげる'],
-    cam: { t: [0.4, 0, 1.0], r: 29, th: 1.44, ph: 0.7 }, labels: ['policy'], controls: 'policy',
-    japan: { mode: 'low', color: 'tokyo', flows: 'policy' },
-    body: '<p>国や会社が実際に取り組んでいる対策です。ボタンをおすと、地図の上で人や仕事が動きます。それぞれに、考えてほしい問いがついています。</p>'
+    id: 'hantei', line: 'b', short: '判断', scene: 'japan', title: '東京への集中は、日本にとって得か損か',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
+    japan: { mode: 'pop', yr: 2020, color: 'ken' },
+    body: '<p>① ＋／－表から、判断の根拠にするものを選ぼう（タップ）。<br>② 得か損か、自分の考えに印をつけよう。<br>③ 先生の合図で、ロイロノートの数直線にカードを置こう。</p>',
+    pmPick: true, opinion: 'pre',
+    after: '<p class="hint">話型：「わたしは、東京への集中は（得・損）だと思う。根拠は関東（　）で学んだ（　）。」</p>'
   },
   {
-    id: 'kangae', line: 'c', short: '考える', scene: 'city', title: '東京一極集中、このままでいい？',
-    tm: ['まとめは8分', '4人の声は例として作った架空の人物。読み合わせてから書かせる', '評価（思考・判断・表現）：資料を2つ以上、根拠として使っているか。反対の立場にふれているか', '事前→事後の考えの変化を、振り返りに使う'],
+    id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得の理由と損の理由。原因をたどると？',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
     city: { overview: true },
-    body: '<div class="ask">東京一極集中は、このまま進んでもよいでしょうか。それとも、やわらげるべきでしょうか。このツアーの資料を2つ以上使って、あなたの考えと理由を書こう。</div>',
-    voices: true,
-    yusaburi: ['藤沢市は神奈川県、つまり東京圏の中にある。わたしたちは、一極集中で「得をしている側」？ それとも「困っている側」？', '4人の声のうち、あなたの考えといちばんちがうのはだれ？ その人に、あなたは何と答える？'],
+    body: '<p>班で、得の理由と損の理由を出し合おう。それぞれ「それは、なぜ起きる？」と原因をたどって書いてみよう。</p>',
+    pmCause: true,
+    yusaburi: ['原因をならべてみると、何が見えてきた？']
+  },
+  {
+    id: 'jishin', line: 'c', short: '地震', scene: 'city', title: 'その「得」は、全部一か所にある。首都直下地震が起きたら？',
+    cam: { t: [0.5, 0, 0], r: 22, th: 1.2, ph: 0.9 }, labels: ['quake'],
+    city: { quake: true },
+    body: '<p class="tag">学級の判断が「得」に多いとき</p><p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
+    stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']],
+    yusaburi: ['建物がこわれなくても、電気や交通が止まったら、国の仕事や会社はどうなる？', '「得」が大きいほど、止まったときの「損」はどうなる？'],
+    after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>'
+  },
+  {
+    id: 'bunsan', line: 'c', short: '分けたら', scene: 'japan', title: '全部分けてしまったら、便利さはどうなる？',
+    cam: { t: [0.4, 0, 1.0], r: 29, th: 1.44, ph: 0.7 }, labels: ['policy'],
+    japan: { mode: 'low', color: 'tokyo', flows: 'spread' },
+    body: '<p class="tag">学級の判断が「損」に多いとき</p><p>東京に集まっている役所や会社を、全国に分けてしまったとしたら。地図の光は、そのイメージです。</p>',
+    yusaburi: ['会社どうしが近いから生まれていた便利さは、どうなる？', '分けたら、東京に住む人、地方に住む人、それぞれにとってどう変わる？']
+  },
+  {
+    id: 'sekai', line: 'c', short: '世界', scene: 'japan', title: 'インドネシアは首都ごと移す。韓国は役所を移した。日本はどうする？',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['policy'],
+    japan: { mode: 'low', color: 'tokyo' },
+    body: '<div class="two"><div><b>インドネシア：首都ごと移す</b><p>ジャカルタからカリマンタン島のヌサンタラへ。2019年に計画を決め、建設中。正式な首都は、まだジャカルタ（2026年）。</p></div><div><b>韓国：役所を移した</b><p>ソウルの南、約120kmの<b class="k">世宗市</b>へ、2012〜2021年に省庁の多く（公務員約1万4700人）が移った。国会や大統領の主な仕事場はソウルに残り、行き来の負担が指摘されている。</p></div></div><p>韓国は2026年10月、外交部や国防部など44の機関・約1万人を、2031年ごろまでにさらに世宗へ移す方針を決めました。国会の世宗議事堂も2033年の完成を予定しています。</p>',
+    yusaburi: ['一か所に集まっていることで困らないためには、どうしておけばよいだろう？（班で）']
+  },
+  {
+    id: 'matome', line: 'c', short: 'まとめ', scene: 'city', title: 'もう一度、判断しよう',
+    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
+    city: { overview: true },
+    body: ASK + '<p>ゆさぶりのあと、あなたの考えは動いた？ 先生の合図で、ロイロノートの数直線にもう一度カードを置こう。</p>',
     opinion: 'post', essay: true,
-    after: '<details class="src"><summary>資料の出典</summary><ul>' +
+    after: '<p class="hint">次の時間から東北地方。副首都メモに「東京と一緒に止まらないか」を加えて考えていこう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（次のクラスで使う前に）</button></p>' +
+      '<details class="src"><summary>資料の出典</summary><ul>' +
       '<li><a href="https://www.stat.go.jp/data/kokusei/2020/">総務省「令和2年国勢調査」</a>（都道府県の人口は各回の国勢調査。1960年の沖縄は琉球政府の調査）</li>' +
       '<li><a href="https://www.stat.go.jp/data/idou/2025np/jissu/youyaku/index.html">総務省「住民基本台帳人口移動報告 2025年結果」</a></li>' +
-      '<li><a href="https://www.toukei.metro.tokyo.lg.jp/jidou/2025/ji-point.pdf">東京都「住民基本台帳人口移動報告 2025年 結果の要点」</a></li>' +
       '<li><a href="https://www.toukei.metro.tokyo.lg.jp/tyukanj/2020/tj20gaiyou.pdf">東京都「東京都の昼間人口（令和2年）」</a></li>' +
       '<li><a href="https://www.toukei.metro.tokyo.lg.jp/ecensus/kzsensuska/2021/ka21tfpress.pdf">東京都「令和3年経済センサス-活動調査 結果」</a></li>' +
       '<li><a href="https://prtimes.jp/main/html/rd/p/000000014.000165558.html">Compalyze「上場企業の本社はどこにあるか」（2026年7月）</a></li>' +
       '<li><a href="https://www.chisou.go.jp/sousei/meeting/chiiki_daigaku_yushikishakaigi/dai1/pdf/r04-09-12_shiryo2.pdf">内閣官房 地域大学有識者会議 資料（学校基本調査より）</a></li>' +
       '<li><a href="https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/t1_2s_02_02.html">内閣府「令和8年版 防災白書」首都直下地震の被害想定</a></li>' +
       '<li><a href="https://www.bousai.go.jp/jishin/syuto/higaisotei/pdf/r7sankou.pdf">内閣府 首都直下地震の被害想定 参考資料（30年以内70%程度：地震調査研究推進本部の評価）</a></li>' +
-      '<li><a href="https://www.mext.go.jp/b_menu/activity/detail/2023/20230327.html">文部科学省「文化庁が京都での業務開始」</a></li>' +
+      '<li><a href="https://www.businessinsider.jp/article/286431/">Business Insider Japan「世界最速で沈む巨大都市ジャカルタを離れ…」</a>／<a href="https://www.indonesiasoken.com/news/update-on-the-planned-relocation-of-the-indonesian-capital-objectives-plans-and-economic-benefits/">インドネシア総合研究所「首都移転の進捗」</a></li>' +
+      '<li><a href="https://www.mlit.go.jp/kokudokeikaku/iten/service/newsletter/i_02_80_1.html">国土交通省「韓国 行政中心複合都市建設庁 訪問記」</a>／<a href="https://www.chosunonline.com/site/data/html_dir/2026/10/14/2026101480095.html">朝鮮日報日本語版（2026年10月14日）</a></li>' +
       '<li>地図：dataofjapan/land（国土数値情報をもとにした都道府県・区の形）。ビルの高さや駅・川の位置はおおよそです。</li></ul></details>'
   }
 ];
-
+const PM = [
+  { id: 'k1p', s: '+', t: '国会・役所・会社など国の中心が集まり、便利', k: '関東①', p: 'p.234〜239' },
+  { id: 'k1m', s: '-', t: '国の大事な機能が一か所に集まっている', k: '関東①', p: 'p.234〜239' },
+  { id: 'k2p', s: '+', t: '鉄道で、まわりの県からも通える', k: '関東②', p: 'p.240〜241' },
+  { id: 'k2m1', s: '-', t: '通勤ラッシュ', k: '関東②', p: 'p.240〜241' },
+  { id: 'k2m2', s: '-', t: '土地や家賃が高い', k: '関東②', p: 'p.240〜241' },
+  { id: 'k2m3', s: '-', t: '郊外の住宅地で高齢化が進む', k: '関東②', p: 'p.240〜241' },
+  { id: 'k3p1', s: '+', t: '仕事や情報が集まる', k: '関東③', p: 'p.242〜243' },
+  { id: 'k3p2', s: '+', t: '会社どうしが近い（集まるから、さらに集まる）', k: '関東③', p: 'p.242〜243' },
+  { id: 'k4p', s: '+', t: '近郊農業で、新鮮な野菜がすぐ届く', k: '関東④', p: 'p.244〜245' },
+  { id: 'k4m1', s: '-', t: '山間部から人がいなくなる', k: '関東④', p: 'p.244〜245、248' },
+  { id: 'k4m2', s: '-', t: '地方から若い人が出ていく', k: '関東④', p: 'p.244〜245、248' }
+];
 const AGES = [['15〜19歳', 12944], ['20〜24歳', 57263], ['25〜29歳', 20642]];
 const POLICIES = [
   { k: 'gov', c: '#0f8f8a', t: '国の役所を地方へうつす', ex: '実例：文化庁が2023年に京都へうつりました。', q: 'では、国会やほかの省庁もうつすべき？ うつしたら、何がよくなって、何が困る？' },
@@ -463,28 +472,28 @@ const VOICES = [
   ['東京で一人ぐらしをする大学生', 'アルバイトも就職先もえらべる。でも家賃が高くて、部屋はせまい。'],
   ['藤沢から東京へ通う人', '電車1本で東京の会社へ通える。でも、満員電車は毎日つらい。']
 ];
-const OPS = ['このままでいい', 'どちらかといえば このままでいい', 'どちらともいえない', 'どちらかといえば やわらげるべき', 'やわらげるべき'];
-const RUBY = { 一極集中: 'いっきょくしゅうちゅう', 東京圏: 'とうきょうけん', 転入超過数: 'てんにゅうちょうかすう', 転入超過: 'てんにゅうちょうか', 統治: 'とうち', 琉球政府: 'りゅうきゅうせいふ', 昼夜間人口比率: 'ちゅうやかんじんこうひりつ', 千代田区: 'ちよだく', 通勤: 'つうきん', 放射状: 'ほうしゃじょう', 拠点: 'きょてん', 上場企業: 'じょうじょうきぎょう', 証券取引所: 'しょうけんとりひきじょ', 情報通信業: 'じょうほうつうしんぎょう', 首都直下地震: 'しゅとちょっかじしん', 首都: 'しゅと', 国会議事堂: 'こっかいぎじどう', 霞が関: 'かすみがせき', 省庁: 'しょうちょう', 最高裁判所: 'さいこうさいばんしょ', 皇居: 'こうきょ', 大手町: 'おおてまち', 丸の内: 'まるのうち', 文化庁: 'ぶんかちょう', 想定: 'そうてい', 全壊: 'ぜんかい', 焼失: 'しょうしつ', 経済: 'けいざい', 被害: 'ひがい', 確率: 'かくりつ', 対策: 'たいさく', 税金: 'ぜいきん', 定員: 'ていいん', 都道府県: 'とどうふけん', 羽田空港: 'はねだくうこう', 新幹線: 'しんかんせん', 本社: 'ほんしゃ', 長官: 'ちょうかん', 立場: 'たちば', 面積: 'めんせき', 割合: 'わりあい', 埼玉県: 'さいたまけん', 神奈川県: 'かながわけん', 移転: 'いてん', 根拠: 'こんきょ', 取引先: 'とりひきさき', 家賃: 'やちん' };
+const OPS = ['得', 'どちらかといえば得', 'どちらともいえない', 'どちらかといえば損', '損'];
+const RUBY = { 地盤沈下: 'じばんちんか', 過密: 'かみつ', 韓国: 'かんこく', 世宗市: 'セジョンし', 郊外: 'こうがい', 高齢化: 'こうれいか', 近郊農業: 'きんこうのうぎょう', 山間部: 'さんかんぶ', 判断: 'はんだん', 渋滞: 'じゅうたい', 大統領: 'だいとうりょう', 機能: 'きのう', 原因: 'げんいん', 政治: 'せいじ', 議事堂: 'ぎじどう', 外交部: 'がいこうぶ', 国防部: 'こくぼうぶ', 一極集中: 'いっきょくしゅうちゅう', 東京圏: 'とうきょうけん', 転入超過数: 'てんにゅうちょうかすう', 転入超過: 'てんにゅうちょうか', 統治: 'とうち', 琉球政府: 'りゅうきゅうせいふ', 昼夜間人口比率: 'ちゅうやかんじんこうひりつ', 千代田区: 'ちよだく', 通勤: 'つうきん', 放射状: 'ほうしゃじょう', 拠点: 'きょてん', 上場企業: 'じょうじょうきぎょう', 証券取引所: 'しょうけんとりひきじょ', 情報通信業: 'じょうほうつうしんぎょう', 首都直下地震: 'しゅとちょっかじしん', 首都: 'しゅと', 国会議事堂: 'こっかいぎじどう', 国会: 'こっかい', 霞が関: 'かすみがせき', 省庁: 'しょうちょう', 最高裁判所: 'さいこうさいばんしょ', 皇居: 'こうきょ', 大手町: 'おおてまち', 丸の内: 'まるのうち', 文化庁: 'ぶんかちょう', 想定: 'そうてい', 全壊: 'ぜんかい', 焼失: 'しょうしつ', 経済: 'けいざい', 被害: 'ひがい', 確率: 'かくりつ', 対策: 'たいさく', 税金: 'ぜいきん', 定員: 'ていいん', 都道府県: 'とどうふけん', 羽田空港: 'はねだくうこう', 新幹線: 'しんかんせん', 本社: 'ほんしゃ', 長官: 'ちょうかん', 立場: 'たちば', 面積: 'めんせき', 割合: 'わりあい', 埼玉県: 'さいたまけん', 神奈川県: 'かながわけん', 移転: 'いてん', 根拠: 'こんきょ', 取引先: 'とりひきさき', 家賃: 'やちん' };
 const RUBY_RE = new RegExp(Object.keys(RUBY).sort((a, b) => b.length - a.length).join('|'), 'g');
 const rubyfy = (html) => html.split(/(<[^>]+>)/).map((part, i) => (i % 2 ? part : part.replace(RUBY_RE, (m) => '<ruby>' + m + '<rt>' + RUBY[m] + '</rt></ruby>'))).join('');
-const KEY = 'tokyo-tour-v2';
+const KEY = 'tokyo-tour-v3';
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-saved.op = saved.op || {}; saved.memo = saved.memo || {}; saved.essay = saved.essay || {}; saved.ui = saved.ui || {};
+saved.op = saved.op || {}; saved.memo = saved.memo || {}; saved.essay = saved.essay || {}; saved.ui = saved.ui || {}; saved.pick = saved.pick || []; saved.cause = saved.cause || {}; saved.own = saved.own || [];
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* this browser keeps nothing; the page still works */ } };
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ESSAY = [['claim', 'わたしの考え（このままでいい／やわらげるべき など）'], ['r1', '理由と、使う資料①（どの駅の、どの数字？）'], ['r2', '理由と、使う資料②'], ['other', '反対の考えの人へ、わたしならこう答える']];
+const ESSAY = [['claim', 'わたしは、東京への集中は（得・損）だと思う。'], ['r1', '根拠は関東（　）で学んだ（　）。教科書のページも書こう'], ['r2', 'そう考えた理由（得と損の原因にもふれられると、なおよい）'], ['moved', 'ゆさぶりのあと、考えは動いた？ 動いた（動かなかった）理由']];
 function opinionUI(key) {
   const o = saved.op[key] || {};
-  let h = '<div class="op"><p class="opq">' + (key === 'pre' ? 'いまのあなたの考えは？（スタート時）' : 'ツアーを終えた、いまのあなたの考えは？') + '</p><div class="scale" role="group" aria-label="考え">' +
+  let h = '<div class="op"><p class="opq">' + (key === 'pre' ? '東京への集中は、日本にとって得？ 損？（1回目）' : 'もう一度。東京への集中は、日本にとって得？ 損？（2回目）') + '</p><div class="scale" role="group" aria-label="考え">' +
     OPS.map((t, i) => '<button type="button" data-op="' + key + '" data-v="' + (i + 1) + '" aria-pressed="' + (o.v === i + 1) + '"><b>' + (i + 1) + '</b><span>' + t + '</span></button>').join('') + '</div>' +
-    '<label class="fl2" for="why-' + key + '">そう思う理由（ひとことでよい）</label><input type="text" id="why-' + key + '" data-why="' + key + '" value="' + esc(o.why) + '" autocomplete="off"></div>';
+    '<label class="fl2" for="why-' + key + '">根拠（関東何時間目の、何？）</label><input type="text" id="why-' + key + '" data-why="' + key + '" value="' + esc(o.why) + '" autocomplete="off"></div>';
   if (key === 'post' && saved.op.pre && saved.op.pre.v) h += '<p class="chg" id="chg"></p>';
   return h;
 }
 function updateChange() {
   const el = $('#chg'); if (!el) return;
   const a = saved.op.pre && saved.op.pre.v, b = saved.op.post && saved.op.post.v;
-  el.textContent = b ? 'スタート時「' + OPS[a - 1] + '」→ いま「' + OPS[b - 1] + '」' + (a === b ? '（変わらなかった。理由は深まった？）' : '（考えが動いた。何がきっかけ？）') : 'スタート時は「' + OPS[a - 1] + '」でした。';
+  el.textContent = b ? '1回目「' + OPS[a - 1] + '」→ 2回目「' + OPS[b - 1] + '」' + (a === b ? '（動かさなかった。その理由は？）' : '（考えが動いた。何がきっかけ？）') : '1回目は「' + OPS[a - 1] + '」でした。';
 }
 function quizScore() { const qs = STOPS.filter((x) => x.quiz); const done = qs.filter((x) => state.rev[x.id] && state.rev[x.id].pick >= 0); return { n: qs.length, ok: done.filter((x) => state.rev[x.id].pick === x.quiz.a).length, done: done.length }; }
 const state = { yr: 2020, share: 'hq', clock: 5, clockPlay: true, pol: { gov: false, hq: false, uni: false, tele: false }, rev: {} };
@@ -527,19 +536,23 @@ function renderPanel() {
   }
   if (s.legend) h += '<ul class="legend">' + s.legend + '</ul>';
   if (s.stats) h += '<dl class="stats">' + s.stats().map((x) => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
+  if (s.pm) { const r = state.rev[s.id]; if (r) h += '<p class="hint" style="margin:4px 0">＋／－表に加わったもの（色つき）</p>' + pmHTML('view', s.unlock); }
+  if (s.pmPick) h += pmHTML('pick');
+  if (s.pmCause) h += causeHTML();
   if (s.voices) h += '<p class="vt">4人の声（例として作った架空の人物です）</p><div class="voices">' + VOICES.map((v) => '<div class="vc"><b>' + v[0] + '</b><p>「' + v[1] + '」</p></div>').join('') + '</div>';
   if (s.yusaburi) h += '<div class="yusa"><p class="yt">考えてみよう</p>' + s.yusaburi.map((q) => '<p>' + q + '</p>').join('') + '<label class="fl2" for="memo-' + s.id + '">メモ（単語だけでもよい）</label><textarea id="memo-' + s.id + '" data-memo="' + s.id + '" rows="2"></textarea></div>';
   if (s.opinion) h += opinionUI(s.opinion);
   if (s.essay) {
     const sc = quizScore();
     h += '<div class="essay"><p class="yt">意見文のメモ</p>' + ESSAY.map((e) => '<label class="fl2" for="es-' + e[0] + '">' + e[1] + '</label><textarea id="es-' + e[0] + '" data-essay="' + e[0] + '" rows="2"></textarea>').join('') + '<button type="button" class="copyb" id="copyEssay">まとめてコピー（フォームなどにはりつける）</button><p class="hint" id="copyMsg" aria-live="polite"></p><textarea id="copyBox" rows="6" hidden readonly></textarea></div>';
-    if (sc.done) h += '<p class="hint">①②のクイズの正解：' + sc.ok + ' / ' + sc.n + '問</p>';
+    if (sc.done) h += '<p class="hint">ふりかえりクイズの正解：' + sc.ok + ' / ' + sc.n + '問</p>';
   }
   if (s.after) h += s.after;
   h += tmHTML(s);
   panelBody.innerHTML = rubyfy(h);
   panelBody.querySelectorAll('[data-memo]').forEach((t) => { t.value = saved.memo[t.dataset.memo] || ''; });
   panelBody.querySelectorAll('[data-essay]').forEach((t) => { t.value = saved.essay[t.dataset.essay] || ''; });
+  panelBody.querySelectorAll('[data-cause]').forEach((t) => { t.value = saved.cause[t.dataset.cause] || ''; });
   updateChange();
   finishPanel(s);
 }
@@ -567,7 +580,29 @@ function updateClockUI() {
   $('#mWard').textContent = man(9733276 + (12870173 - 9733276) * f) + '人';
   $('#mMove').textContent = mv > 0.08 ? (state.clock < 13 ? '通勤ラッシュ' : '帰宅ラッシュ') : (f > 0.5 ? '都心で仕事中' : '家にいる時間');
 }
-function tmHTML(s) { return s.tm ? '<div class="tm"><p class="yt">先生メモ</p><ul>' + s.tm.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>' : ''; }
+function tmHTML() { return ''; }
+const opened = () => { const ids = []; STOPS.forEach((x) => { if (x.unlock && state.rev[x.id]) ids.push(...x.unlock); }); return ids; };
+const pmItems = (all) => (all ? PM : PM.filter((x) => opened().indexOf(x.id) >= 0)).concat(saved.own);
+function pmCard(x, mode, fresh) {
+  const meta = x.k ? '<small>' + x.k + '　' + x.p + '</small>' : '<small>自分で書き足した</small>';
+  const txt = x.own ? esc(x.t) : x.t;
+  if (mode === 'pick') return '<button type="button" class="pmi' + (fresh ? ' new' : '') + '" data-pm="' + x.id + '" aria-pressed="' + (saved.pick.indexOf(x.id) >= 0) + '">' + txt + meta + '</button>';
+  return '<div class="pmi' + (fresh ? ' new' : '') + '">' + txt + meta + '</div>';
+}
+function pmHTML(mode, fresh) {
+  const items = mode === 'view' ? PM.filter((x) => opened().indexOf(x.id) >= 0) : pmItems(true);
+  if (!items.length) return '<p class="hint">まだ表に何もありません。①のクイズに答えると、表に加わります。</p>';
+  const col = (sg, h) => '<div class="pmc ' + (sg === '+' ? 'plus' : 'minus') + '"><p class="pmh">' + h + '</p>' + items.filter((x) => x.s === sg).map((x) => pmCard(x, mode, fresh && fresh.indexOf(x.id) >= 0)).join('') + '</div>';
+  let h = '<p class="pmt">東京への集中　＋／－表</p><div class="pm">' + col('+', '＋ 良い面（得）') + col('-', '－ 困る面（損）') + '</div>';
+  if (mode === 'pick') h += '<div class="own"><select id="ownS" aria-label="＋か－か"><option value="+">＋</option><option value="-">－</option></select><input type="text" id="ownT" placeholder="自分で書き足す" autocomplete="off"><button type="button" id="ownAdd">足す</button></div>';
+  return h;
+}
+function causeHTML() {
+  const items = pmItems(true).filter((x) => saved.pick.indexOf(x.id) >= 0);
+  const list = items.length ? items : pmItems(true);
+  if (!list.length) return '<p class="hint">先に「判断」の駅で、＋／－表から根拠を選ぼう。</p>';
+  return '<div class="cause">' + list.map((x) => '<div class="crow ' + (x.s === '+' ? 'plus' : 'minus') + '"><p><b>' + (x.s === '+' ? '＋' : '－') + '</b> ' + (x.own ? esc(x.t) : x.t) + '</p><label class="fl2" for="c-' + x.id + '">それは、なぜ起きる？（原因）</label><input type="text" id="c-' + x.id + '" data-cause="' + x.id + '" autocomplete="off"></div>').join('') + '<button type="button" class="copyb" id="causeShow">原因だけをならべてみる</button><div id="causeList" class="clist" hidden></div></div>';
+}
 function polSum() {
   const el = $('#polSum'); if (!el) return;
   const on = POLICIES.filter((p) => state.pol[p.k]);
@@ -583,10 +618,14 @@ panelBody.addEventListener('click', (e) => {
   if (e.target.closest('[data-hint]')) { const q = $('#qhint'); if (q) q.hidden = false; }
   const op = e.target.closest('[data-op]');
   if (op) { const k = op.dataset.op; saved.op[k] = Object.assign({}, saved.op[k], { v: +op.dataset.v }); persist(); panelBody.querySelectorAll('[data-op="' + k + '"]').forEach((b) => b.setAttribute('aria-pressed', String(b === op))); updateChange(); }
-  if (e.target.closest('[data-clear]')) { saved = { op: {}, memo: {}, essay: {}, ui: saved.ui }; state.rev = {}; persist(); renderPanel(); }
+  if (e.target.closest('[data-clear]')) { saved = { op: {}, memo: {}, essay: {}, ui: saved.ui, pick: [], cause: {}, own: [] }; state.rev = {}; persist(); renderPanel(); }
+  const pm = e.target.closest('[data-pm]');
+  if (pm) { const id = pm.dataset.pm, k = saved.pick.indexOf(id); if (k >= 0) saved.pick.splice(k, 1); else saved.pick.push(id); persist(); pm.setAttribute('aria-pressed', String(k < 0)); }
+  if (e.target.id === 'ownAdd') { const t = $('#ownT').value.trim(); if (t) { saved.own.push({ id: 'o' + Date.now(), s: $('#ownS').value, t, own: true }); persist(); const keep = panelBody.scrollTop; renderPanel(); panelBody.scrollTop = keep; } }
+  if (e.target.id === 'causeShow') { const box = $('#causeList'); const items = pmItems(true).filter((x) => saved.cause[x.id]); box.hidden = false; box.innerHTML = items.length ? items.map((x) => '<p><b>' + (x.s === '+' ? '＋' : '－') + '</b> ' + esc(saved.cause[x.id]) + '</p>').join('') : '<p>まだ原因が書かれていません。</p>'; }
   if (e.target.id === 'copyEssay') {
     const o = saved.op.post || {};
-    const txt = ESSAY.map((x) => '【' + x[1] + '】\n' + (saved.essay[x[0]] || '')).join('\n\n') + (o.v ? '\n\n【ツアー後の考え】' + OPS[o.v - 1] + (o.why ? '（' + o.why + '）' : '') : '');
+    const txt = ESSAY.map((x) => '【' + x[1] + '】\n' + (saved.essay[x[0]] || '')).join('\n\n') + (o.v ? '\n\n【2回目の判断】' + OPS[o.v - 1] + (o.why ? '（' + o.why + '）' : '') : '');
     const box = $('#copyBox'), msg = $('#copyMsg');
     const fallback = () => { box.hidden = false; box.value = txt; box.focus(); box.select(); msg.textContent = 'コピーできなかったので、下の文を選んでコピーしてください。'; };
     try { navigator.clipboard.writeText(txt).then(() => { msg.textContent = 'コピーしました。'; }, fallback); } catch (err) { fallback(); }
@@ -595,6 +634,7 @@ panelBody.addEventListener('click', (e) => {
 panelBody.addEventListener('input', (e) => {
   const t = e.target;
   if (t.dataset.memo) { saved.memo[t.dataset.memo] = t.value; persist(); }
+  if (t.dataset.cause) { saved.cause[t.dataset.cause] = t.value; persist(); }
   if (t.dataset.essay) { saved.essay[t.dataset.essay] = t.value; persist(); }
   if (t.dataset.why) { saved.op[t.dataset.why] = Object.assign({}, saved.op[t.dataset.why], { why: t.value }); persist(); }
 });
@@ -620,9 +660,8 @@ $('#pause').addEventListener('click', togglePause);
 function setTool(id, cls, on) { document.body.classList.toggle(cls, on); $(id).setAttribute('aria-pressed', String(on)); saved.ui[cls] = on; persist(); }
 $('#tFuri').addEventListener('click', () => setTool('#tFuri', 'furi', !document.body.classList.contains('furi')));
 $('#tBig').addEventListener('click', () => setTool('#tBig', 'big', !document.body.classList.contains('big')));
-$('#tTeach').addEventListener('click', () => setTool('#tTeach', 'teacher', !document.body.classList.contains('teacher')));
 $('#tLite').addEventListener('click', () => { setTool('#tLite', 'lite', !document.body.classList.contains('lite')); applyLite(); });
-['furi', 'big', 'teacher'].forEach((c) => { if (saved.ui[c]) { document.body.classList.add(c); $('#t' + { furi: 'Furi', big: 'Big', teacher: 'Teach' }[c]).setAttribute('aria-pressed', 'true'); } });
+['furi', 'big'].forEach((c) => { if (saved.ui[c]) { document.body.classList.add(c); $('#t' + { furi: 'Furi', big: 'Big' }[c]).setAttribute('aria-pressed', 'true'); } });
 if (saved.ui.lite === undefined ? (navigator.hardwareConcurrency || 8) <= 4 : saved.ui.lite) { document.body.classList.add('lite'); $('#tLite').setAttribute('aria-pressed', 'true'); }
 function applyLite() {
   if (!renderer) return;
@@ -785,6 +824,7 @@ function buildJapan() {
         for (let k = 0; k < n; k++) add({ p: p.i }, TK, 1.2 + r() * 1.2, 0xff6b5a, 0.17, 0.12 + r() * 0.06);
       });
     }
+    if (kind === 'spread') prefs.forEach((p) => { if (KEN.indexOf(p.i) < 0) for (let k = 0; k < 3; k++) add(TK, { p: p.i }, 0.8 + r() * 1.2, k % 2 ? 0xe05a1a : 0x0f8f8a, 0.24, 0.12 + r() * 0.06); });
     if (kind === 'policy') {
       const pol = state.pol;
       const send = (lon, lat, c, n, sz) => { const v = V(lon, lat, 0.18), d = v.distanceTo(V(139.7, 35.7)); for (let k = 0; k < n; k++) add(TK, { v }, 1.0 + d * 0.18, c, sz || 0.2, 0.16 + r() * 0.06); };
@@ -836,8 +876,8 @@ function buildJapan() {
       if (c.yr === 1960) { state.yr = 1960; }
       railG.visible = !!c.rails; vessel.visible = !!c.vessel; uniG.visible = false;
       if (c.vessel) { this.set({ vessel: c.vessel === 'hq' ? state.share : c.vessel }); }
-      setFlows(c.flows === 'policy' ? 'policy' : c.flows);
-      polLabs.forEach((L) => { L.forceOff = !state.pol.gov; });
+      setFlows(c.flows);
+      polLabs.forEach((L) => { L.forceOff = true; });
       if (c.flows === 'policy') this.set({ pol: state.pol });
       targets();
     },
