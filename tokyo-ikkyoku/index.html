@@ -516,6 +516,21 @@ body.scron #labels, body.scron #tip { display: none; }
 .an-dots { display: grid; grid-template-columns: repeat(41, 1fr); gap: 2px; }
 .an-dots i { aspect-ratio: 1; border-radius: 50%; background: #c9cfd6; } .an-dots i.on { background: #e23b4e; }
 .zkl { margin-top: 8px; display: block; }
+.gx { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.gx-col { display: grid; gap: 8px; align-content: start; }
+.gx-box { min-height: 76px; display: grid; place-content: center; padding: 12px 16px; background: #fff; border: 2px solid #1b2430; border-radius: 12px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 800; text-align: center; line-height: 1.5; }
+.gx-box small { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--soft); line-height: 1.5; }
+.gx-col.p .gx-box { border-color: #b3172f; } .gx-col.m .gx-box { border-color: #1f5a99; }
+.gx-box.last { margin-top: 6px; border-width: 4px; border-color: var(--l3); background: #fff7e8; color: #7a4a00; }
+.gx-a { margin: 0 !important; font-size: 15px; font-weight: 700; color: var(--soft); text-align: center; } .gx-a.c { margin-top: 14px !important; font-size: 17px; }
+.gx-q { margin: 12px 0 0 !important; padding: 12px 16px; border-left: 5px solid var(--l3); background: #fff; font-size: 17px; font-weight: 700; line-height: 1.7; }
+.st { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; } .st.show { opacity: 1; transform: none; }
+.gx-ctl { display: flex; align-items: center; gap: 12px; margin-top: 16px; } .gx-ctl .sc-exb { margin-top: 0; min-width: 140px; } .gx-ctl .sc-hb { margin-top: 0; } .gx-n { font-weight: 800; color: var(--soft); }
+.nb-page { position: relative; aspect-ratio: 1 / 1.3; padding: 12% 8% 6%; background: #fff; border: 1px solid #c9cfd6; border-left: 8px solid #2f6fb3; border-radius: 4px; box-shadow: 0 8px 22px rgba(27, 36, 48, .12); display: flex; flex-direction: column; gap: 7%; }
+.nb-page b { font-size: 10px; line-height: 1.4; } .nb-page i { flex: 1; border-bottom: 1px solid #9aa3ad; }
+.nb-page .wm-here { top: -12px; }
+.wm-ck { font-size: 10px; font-weight: 700; color: var(--l3); }
+.zk-in.flat { width: auto; max-height: none; overflow: visible; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; }
 .ws::before { content: "✎"; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2e7d32; color: #fff; font-size: 15px; }
 .viewsw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
 .viewsw button { min-height: 48px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 15px; }
@@ -693,8 +708,14 @@ const STOPS = [
     pre: { mode: 'low', color: 'tokyo', vessel: 'empty' },
     japan: { mode: 'low', color: 'tokyo', vessel: 'hq' },
     body: '<p>メスシリンダーの黒い線が人口の割合（約11%）。上場企業の本社は<b class="k">54.6%</b>、テレビやインターネットなど情報通信業の売り上げは<b class="k">66.1%</b>が東京都です。新しい発明の届け出（特許）は？ 棒をおして比べてみよう。</p>',
-    zk: 'anime',
     hk: 2
+  },
+  {
+    id: 'shiryo', line: 'a', short: '資料', scene: 'japan', title: '資料：集まると、新しい仕事が生まれる？',
+    cam: { t: [1.75, 2.8, 0.3], r: 16, th: 1.5, ph: 1.05 }, labels: [],
+    japan: { mode: 'low', color: 'tokyo', vessel: 'hq' }, screen: 'anime',
+    body: '<p>プリント㉔「東京に集まる本社と情報」の資料です。東京に集まる会社や情報の仕事。集まっていると、何がよいのだろう？ 右の資料から見つけよう。</p>',
+    ws: 'わかったことを、ワークシート１の表（プリント㉔の段）に書こう'
   },
   {
     id: 'chiho', line: 'a', short: '山間部', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
@@ -723,12 +744,10 @@ const STOPS = [
     after: '<p class="hint">話型：根拠は、プリント（　）で学んだ（　　）。</p>'
   },
   {
-    id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得の理由と損の理由。原因をたどると？',
-    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
+    id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得も損も、もとをたどると同じ',
+    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
     city: { overview: true }, screen: 'genin',
-    body: '<p>班で、得の理由と損の理由を出し合おう。それぞれ「それは、なぜ起きる？」と原因をたどって、矢印でつなごう。</p>',
-    ws: 'ワークシート３（◇２）に、原因を矢印でつなごう',
-    yusaburi: ['原因をならべてみると、何が見えてきた？']
+    body: '<p>得の理由と損の理由を、資料をもとに「それは、なぜ起きる？」とたどってみよう。右の「次へ」を押すと、1つずつ出てきます。</p><p class="hint">ここは書かなくてよい。聞いて、見て、考えよう。</p>'
   },
   {
     id: 'jishin', line: 'c', short: '地震', scene: 'city', title: 'その「得」は、全部一か所にある。首都直下地震が起きたら？',
@@ -737,7 +756,7 @@ const STOPS = [
     body: '<p class="tag">学級の判断が「得」に多いとき</p><p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
     stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']],
     yusaburi: ['建物がこわれなくても、電気や交通が止まったら、国の仕事や会社はどうなる？', '「得」が大きいほど、止まったときの「損」はどうなる？'],
-    ws: 'ワークシート４に、考えたことをメモしよう',
+    ws: 'ワークシート３に、考えたことをメモしよう',
     after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>'
   },
   {
@@ -746,7 +765,7 @@ const STOPS = [
     japan: { mode: 'low', color: 'tokyo', flows: 'spread' },
     body: '<p class="tag">学級の判断が「損」に多いとき</p><p>東京に集まっている役所や会社を、全国に分けてしまったとしたら。地図の光は、そのイメージです。</p>',
     yusaburi: ['会社どうしが近いから生まれていた便利さは、どうなる？', '分けたら、東京に住む人、地方に住む人、それぞれにとってどう変わる？'],
-    ws: 'ワークシート４に、考えたことをメモしよう'
+    ws: 'ワークシート３に、考えたことをメモしよう'
   },
   {
     id: 'sekai', line: 'c', short: '世界', scene: 'asia', title: 'インドネシアは首都ごと移す。韓国は役所を移した。日本はどうする？',
@@ -758,21 +777,21 @@ const STOPS = [
     cam: { t: [9.6, 0, -21.0], r: 15, th: 1.5, ph: 0.8 }, labels: ['korBase', 'korMove', 'cKor'], asia: { focus: 'kor', move: true },
     body: '<div class="two"><div><b>インドネシア：首都ごと移す</b><p>ジャカルタからヌサンタラへ（直線で約1200km）。2019年に計画を決め、建設中。正式な首都は、まだジャカルタ。</p></div><div><b>韓国：役所を移した</b><p>首都圏に人口の約半分（約51%）。ソウルの南、約120kmの<b class="k">世宗市</b>へ、2012〜2021年に省庁の多く（公務員約1万4700人）が移った。国会などはソウルに残り、行き来の負担が指摘されている。</p></div></div><p>韓国は2026年10月、外交部や国防部など44の機関・約1万人を、2031年ごろまでにさらに世宗へ移す方針を決めました。国会の世宗議事堂も2033年の完成を予定しています。</p>',
     yusaburi: ['一か所に集まっていることで困らないためには、どうしておけばよいだろう？（班で）'],
-    ws: 'ワークシート４の◇３に、班の考えを書こう'
+    ws: 'ワークシート３の◇２に、班の考えを書こう'
   },
   {
     id: 'nikai', line: 'c', short: '2回目の判断', scene: 'city', title: 'もう一度、判断しよう',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
     city: { overview: true }, screen: 'vote', dist: 2,
     body: ASK + '<p>ゆさぶりのあと、あなたの考えは動いた？ 右の数直線から、いまの考えを1つえらんで送ろう。</p>',
-    ws: 'ワークシート５の数直線に○をつけよう（1回目と色を変えるか◎で）'
+    ws: 'ワークシート４の数直線に○をつけよう（1回目と色を変えるか◎で）'
   },
   {
     id: 'matome', line: 'c', short: 'まとめ', scene: 'city', title: '話型を使って、自分の考えを書こう',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
     city: { overview: true }, screen: 'kaku',
-    body: '<p>今日の問いに、話型を使って答えよう。書けたら、右のチェックで確かめよう。</p>',
-    ws: 'ワークシート５の◇４に書こう（5分）',
+    body: '<p>今日の問いに、話型を使って<b class="k">ノート</b>に答えよう。書けたら、右のチェックで確かめよう。</p>',
+    ws: 'ノートに書こう（◇３・5分）',
     after: '<p class="hint">次の時間から東北地方。副首都メモに「東京と一緒に止まらないか」を加えて考えていこう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（クイズの答え・学級の分布）</button></p>' +
       '<details class="src"><summary>資料の出典</summary><ul>' +
       '<li><a href="https://www.stat.go.jp/data/kokusei/2020/">総務省「令和2年国勢調査」</a>（都道府県の人口は各回の国勢調査。1960年の沖縄は琉球政府の調査）</li>' +
@@ -897,9 +916,8 @@ function wsMini(page, hl) {
     B('s1', 'wm-tab', '<b>１　＋／－表</b><span class="wm-rows"><i></i><i></i><i></i><i></i></span>') +
     B('r1', 'wm-chart', '<b>資料１</b><span class="wm-bars"><i style="width:18%"></i><i style="width:40%"></i><i style="width:45%"></i><i style="width:80%"></i><i style="width:95%"></i></span>') +
     B('s2', 'wm-nl', '<b>２　1回目の判断</b><em>1　2　3　4　5</em><span class="wm-box"></span>');
-  else h += B('s3', 'wm-dia', '<b>３　原因をたどる</b><span class="wm-two"><i></i><i></i></span><span class="wm-box"></span>') +
-    B('s4', 'wm-yusa', '<b>４　ゆさぶり</b><span class="wm-two"><i></i><i></i></span><span class="wm-box"></span>') +
-    B('s5', 'wm-nl', '<b>５　2回目の判断・◇４</b><em>1　2　3　4　5</em><span class="wm-box tall"></span>');
+  else h += B('s3', 'wm-yusa', '<b>３　ゆさぶり</b><span class="wm-two"><i></i><i></i></span><span class="wm-bars"><i style="width:100%"></i><i style="width:100%"></i><i style="width:100%"></i></span><span class="wm-box"></span>') +
+    B('s4', 'wm-nl', '<b>４　2回目の判断</b><em>1　2　3　4　5</em><span class="wm-ck">◇３はノートへ</span>');
   return h + '</div></div>';
 }
 function timerHTML(min) { return '<div class="sc-timer"><button type="button" class="tmb" data-timer="' + (min * 60) + '">タイマー ' + min + '分</button><output class="tmo"></output></div>'; }
@@ -924,21 +942,29 @@ function scrHyou() {
     '</table></div></div>';
 }
 function scrVote(round) {
-  const head = '<div class="sc-vhead"><p class="sc-k">ワークシート' + (round === 1 ? '２' : '５') + '</p><h2 class="sc-h">' + round + '回目の判断' + (SENSEI ? '（先生用）' : '') + '</h2></div>';
-  return '<div class="sc-vgrid"><div class="sc-vmain">' + head + (SENSEI ? teacherHTML(round) : voteHTML(round)) + '</div><div class="sc-side sm">' + wsMini(round === 1 ? 1 : 2, round === 1 ? 's2' : 's5') + '</div></div>';
+  const head = '<div class="sc-vhead"><p class="sc-k">ワークシート' + (round === 1 ? '２' : '４') + '</p><h2 class="sc-h">' + round + '回目の判断' + (SENSEI ? '（先生用）' : '') + '</h2></div>';
+  return '<div class="sc-vgrid"><div class="sc-vmain">' + head + (SENSEI ? teacherHTML(round) : voteHTML(round)) + '</div><div class="sc-side sm">' + wsMini(round === 1 ? 1 : 2, round === 1 ? 's2' : 's4') + '</div></div>';
 }
 function scrGenin() {
-  const box = (id, ex) => '<div class="gd-box">' + (ex ? '<span class="gd-ex">' + ex + '</span>' : '') + '</div>';
-  return '<div class="sc-grid"><div class="sc-side">' + wsMini(2, 's3') + '<ol class="sc-steps"><li>得の理由・損の理由を出す</li><li>「それは、なぜ起きる？」とたどる</li><li>いちばん下に、共通する原因</li></ol>' + timerHTML(7) + '</div>' +
-    '<div class="sc-main"><p class="sc-k">ワークシート３（◇２）</p><h2 class="sc-h">得と損の原因をたどろう</h2>' +
-    '<div class="gd"><div class="gd-col p"><p class="gd-t">＋　得の理由</p>' + box() + '<p class="gd-a">↓ それは、なぜ起きる？</p>' + box() + '</div>' +
-    '<div class="gd-col m"><p class="gd-t">－　損の理由</p>' + box('gx', '毎朝の通勤ラッシュ') + '<p class="gd-a">↓ それは、なぜ起きる？</p>' + box('gx', 'みんなが、仕事のある東京へ通うから') + '</div></div>' +
-    '<p class="gd-a c">↓　もとをたどると……　↓</p><div class="gd-box last"><span class="gd-q">？　得と損に共通する原因は？</span></div>' +
-    '<p><button type="button" class="sc-exb" data-ex="1">例を1つ見る（損の側）</button></p></div></div>';
+  const bx = (n, t, src) => '<div class="gx-box st" data-st="' + n + '">' + t + (src ? '<small>' + src + '</small>' : '') + '</div>';
+  const ar = (n, t, c) => '<p class="gx-a st' + (c ? ' c' : '') + '" data-st="' + n + '">' + t + '</p>';
+  return '<div class="sc-main"><p class="sc-k">解説（書かなくてよい）</p><h2 class="sc-h">得も損も、もとをたどると……</h2>' +
+    '<div class="gx"><div class="gx-col p"><p class="gd-t">＋　得</p>' + bx(1, '新しい仕事やアイデアが生まれる', '資料：新しい発明の届け出の55%が東京都から（人口は約11%）') + ar(2, '↓ それは、なぜ？') + bx(2, '人や情報・会社が近くに集まり、仕事を回し合える', '資料：アニメの会社の分業。杉並区だけで149社') + '</div>' +
+    '<div class="gx-col m"><p class="gd-t">－　損</p>' + bx(3, '毎朝の通勤ラッシュ。家賃や土地が高い', '資料：まわりの県から毎日約336万人が東京へ') + ar(4, '↓ それは、なぜ？') + bx(4, '仕事や学校が東京に集まり、みんなが東京へ通う', '資料：上場企業の本社の約55%が東京都') + '</div></div>' +
+    ar(5, '↓　もとをたどると　↓', true) + '<div class="gx-box last st" data-st="5">人・会社・情報が、東京の一か所に集まっていること</div>' +
+    '<p class="gx-q st" data-st="5">便利さ（得）と困りごと（損）は、同じ原因から生まれている。だから、どちらか一方だけを取り出すことはむずかしい。</p>' +
+    '<div class="gx-ctl"><button type="button" class="sc-exb" data-gx="1">次へ</button><button type="button" class="sc-hb" data-gx="all">ぜんぶ見る</button><span class="gx-n" id="gxN">0 / 5</span></div></div>';
+}
+function scrAnime() { return '<div class="zk-in flat"><p class="sc-k">資料　プリント㉔「東京に集まる本社と情報」</p>' + animeBody(false) + '</div>'; }
+let gxStep = 0;
+function gxShow(n) {
+  gxStep = Math.max(0, Math.min(5, n));
+  scr.querySelectorAll('[data-st]').forEach((e) => e.classList.toggle('show', +e.dataset.st <= gxStep));
+  const c = $('#gxN'); if (c) c.textContent = gxStep + ' / 5';
 }
 function scrKaku() {
-  return '<div class="sc-grid"><div class="sc-side">' + wsMini(2, 's5') + timerHTML(5) + '</div>' +
-    '<div class="sc-main"><p class="sc-k">ワークシート５（◇４）</p><h2 class="sc-h">話型を使って書こう</h2>' +
+  return '<div class="sc-grid"><div class="sc-side"><div class="wm"><p class="wm-cap">ノート</p><div class="nb-page"><span class="wm-here">ここに書く</span><b>◇３　東京への集中は、日本にとって得か損か</b><i></i><i></i><i></i><i></i><i></i><i></i></div></div>' + timerHTML(5) + '</div>' +
+    '<div class="sc-main"><p class="sc-k">ノート（◇３）</p><h2 class="sc-h">話型を使って、ノートに書こう</h2>' +
     '<div class="wk"><p>わたしは、東京への集中は（<b>得</b>・<b>損</b>）だと思う。</p><p>根拠は、プリント（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p>なぜなら、……。</p><p class="wk2">はじめは（　　）だったが、（　　　　）を知って……。</p></div>' +
     '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">これまでのプリントの、具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">得と損の、両方にふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
     (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">2回目の分布を大きく映す</button></p>' : '') + '</div></div>';
@@ -946,7 +972,8 @@ function scrKaku() {
 function renderScreen(s) {
   document.body.classList.toggle('scron', !!s.screen);
   if (!s.screen) { scr.hidden = true; scr.innerHTML = ''; return; }
-  scr.innerHTML = s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : scrKaku();
+  scr.innerHTML = s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : s.screen === 'anime' ? scrAnime() : scrKaku();
+  if (s.screen === 'genin') gxShow(0);
   scr.hidden = false; scr.scrollTop = 0;
   scr.classList.remove('enter'); void scr.offsetWidth; if (!reduce) scr.classList.add('enter');
   if (tmEnd) toggleTimer(0);
@@ -1032,11 +1059,10 @@ function zukaiKor() {
     '</div><p class="zk-src">資料：韓国 行政安全部の住民登録人口（2025年1月）、国家データ処の地域所得（2024年・暫定）と出生統計（2025年）、THE FACT（大きな会社100社の本社）、ソウル新聞（2024年11月、道の上の課長）、世界日報（2026年12月）。地図の首都圏の形は、おおよそのイメージです。</p></div>';
 }
 
-function zukaiAnime() {
+function animeBody(modal) {
   const steps = ['企画', '脚本', '絵コンテ', '原画', '動画', '色をぬる', '背景', '撮影', '音・編集'];
   const dots = Array.from({ length: 811 }, (_, i) => '<i' + (i < 149 ? ' class="on"' : '') + '></i>').join('');
-  return '<div class="zk-in" role="dialog" aria-modal="true" aria-labelledby="zkT"><button type="button" class="zk-x" data-zkclose="1" aria-label="とじる">×</button>' +
-    '<p class="zk-k">図解　プリント㉔「東京に集まる本社と情報」</p><h2 id="zkT">集まると、新しい仕事が生まれる？ ― アニメができるまで</h2>' +
+  return (modal ? '<p class="zk-k">図解　プリント㉔「東京に集まる本社と情報」</p><h2 id="zkT">集まると、新しい仕事が生まれる？ ― アニメができるまで</h2>' : '<h2 class="sc-h">集まると、新しい仕事が生まれる？ ― アニメができるまで</h2>') +
     '<div class="zk-g">' +
     '<section><h3><span>1</span><em>アニメ1本は、たくさんの会社や人の分業でできる</em></h3>' +
     '<ol class="an-flow">' + steps.map((t, i) => '<li style="--i:' + i + '"><b>' + t + '</b></li>').join('') + '</ol>' +
@@ -1045,8 +1071,9 @@ function zukaiAnime() {
     '<section><h3><span>2</span><em>アニメをつくる会社は、どこに集まっている？</em></h3>' +
     '<div class="an-stat"><p class="zl">全国のアニメ制作会社 <b>811社</b> のうち</p><p class="zn r">149<small>社</small></p><p class="zl">が、東京都<b>杉並区</b>だけにある（全国の市区町村でいちばん多い）</p></div>' +
     '<div class="an-dots" aria-hidden="true">' + dots + '</div><p class="zc">赤い点が杉並区の会社（1つの点＝1社）。資料：日本動画協会「アニメ産業レポート2021」（杉並区のホームページより）</p></section>' +
-    '</div><div class="zk-q"><p class="yt">考えてみよう</p><p>仕事を回し合う会社どうしが、近くに集まっていると、何がよい？</p><p>それを東京全体で考えると、東京に人や会社が集まることには、どんな「得」がある？</p></div></div>';
+    '</div><div class="zk-q"><p class="yt">考えてみよう</p><p>仕事を回し合う会社どうしが、近くに集まっていると、何がよい？</p><p>それを東京全体で考えると、東京に人や会社が集まることには、どんな「得」がある？</p></div>';
 }
+function zukaiAnime() { return '<div class="zk-in" role="dialog" aria-modal="true" aria-labelledby="zkT"><button type="button" class="zk-x" data-zkclose="1" aria-label="とじる">×</button>' + animeBody(true) + '</div>'; }
 function openZukai(kind) {
   let z = $('#zukai');
   if (!z) { z = document.createElement('div'); z.id = 'zukai'; z.className = 'zk'; document.body.appendChild(z); z.addEventListener('click', (e) => { if (e.target === z || e.target.closest('[data-zkclose]')) closeZukai(); }); }
@@ -1057,7 +1084,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zuka
 const PMHINT = [
   { k: '㉒ 千代田区の昼と夜', p: 'p.234〜239', look: '国会・省庁・大きな会社の本社が、どこにあるか', q: ['それが近くに集まっていると、どんな良いことがある？', 'もし、その場所で何かが起きたら？'] },
   { k: '㉓ 東京大都市圏の広がり', p: 'p.240〜241', look: '通勤・通学のようすと、土地や家の値段', q: ['まわりの県から東京へ通えることの良さは？', '朝の電車や家の値段、郊外の住宅地はどうなっている？'] },
-  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['「資料：アニメの例」を見よう。仕事を回し合う会社が近くに集まると、何が生まれる？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
+  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['「資料」の駅（アニメの例・発明の届け出）を思い出そう。集まると、何が生まれる？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
   { k: '㉕ 東京の近くの農業と山間部', p: 'p.244〜245、248', look: '東京の近くの農業と、人が減っている村', q: ['大きな東京がすぐそばにあると、農家にとって良いことは？', '若い人はどこへ行く？ 村はどうなっている？'] }
 ];
 function hintHTML(ks) {
@@ -1301,6 +1328,8 @@ function onUI(e) {
   const gt = e.target.closest('[data-go]');
   if (gt) { const i = STOPS.findIndex((x) => x.id === gt.dataset.go); if (i >= 0) go(i); return; }
   if (e.target.closest('[data-ex]')) { scr.querySelectorAll('.gd-ex').forEach((x, i) => setTimeout(() => x.classList.add('show'), i * 350)); SFX.pop(); return; }
+  const gx = e.target.closest('[data-gx]');
+  if (gx) { gxShow(gx.dataset.gx === 'all' ? 5 : gxStep + 1); SFX.pop(); return; }
   const hq = e.target.closest('[data-hq]');
   if (hq) { const u = $('#hqc-' + hq.dataset.hq); if (u) { u.hidden = !u.hidden; hq.textContent = u.hidden ? 'ヒント' : 'とじる'; if (!u.hidden) SFX.pop(); } return; }
   const tm = e.target.closest('[data-timer]');
