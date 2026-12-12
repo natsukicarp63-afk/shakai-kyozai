@@ -523,7 +523,7 @@ const STOPS = [
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
     japan: { mode: 'pop', yr: 2020, color: 'ken' },
     body: '<p>地図の高さは都道府県の人口です。赤い1都3県（東京圏）の面積は日本の約3.6%なのに、人口の<b class="k">約3割</b>が住んでいます。そして東京では、首都直下地震が心配されています。</p>' + ASK + '<p class="hint">得＝便利・もうかる。損＝混む・あぶない・地方から人が減る。この意味で考えよう。</p>',
-    ws: 'ワークシート①に、学習課題を書こう'
+    ws: 'ワークシートの「今日の問い」を確かめよう'
   },
   {
     id: 'chiyoda', line: 'a', short: '関東①', scene: 'city', title: '答え：約17倍。国の中心が千代田区に集まる',
@@ -572,7 +572,7 @@ const STOPS = [
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
     japan: { mode: 'pop', yr: 2020, color: 'ken' },
     body: '<p>① 教科書とノートを見なおして、ワークシートの<b class="k">＋／－表</b>に、東京への集中の良い面（得）と困る面（損）をまとめよう。答えはここには出ません。こまったら下のヒントを使おう。<br>② 表の中から、判断の根拠を選ぼう。<br>③ 下の<b class="k">数直線</b>で、1回目の判断を送ろう。</p>',
-    ws: 'ワークシート②に、＋／－表と判断の根拠を書こう',
+    ws: 'ワークシート１の＋／－表を仕上げて、２に1回目の判断と根拠を書こう',
     hintAll: true, dist: 1,
     after: '<p class="hint">話型：「わたしは、東京への集中は（得・損）だと思う。根拠は関東（　）で学んだ（　）。」</p>'
   },
@@ -581,7 +581,7 @@ const STOPS = [
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
     city: { overview: true },
     body: '<p>班で、得の理由と損の理由を出し合おう。それぞれ「それは、なぜ起きる？」と原因をたどって、矢印でつなごう。</p>',
-    ws: 'ワークシート③に、原因を矢印でつなごう',
+    ws: 'ワークシート３（◇２）に、原因を矢印でつなごう',
     example: true,
     yusaburi: ['原因をならべてみると、何が見えてきた？']
   },
@@ -592,7 +592,7 @@ const STOPS = [
     body: '<p class="tag">学級の判断が「得」に多いとき</p><p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
     stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']],
     yusaburi: ['建物がこわれなくても、電気や交通が止まったら、国の仕事や会社はどうなる？', '「得」が大きいほど、止まったときの「損」はどうなる？'],
-    ws: 'ワークシート④に、考えたことをメモしよう',
+    ws: 'ワークシート４に、考えたことをメモしよう',
     after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>'
   },
   {
@@ -601,7 +601,7 @@ const STOPS = [
     japan: { mode: 'low', color: 'tokyo', flows: 'spread' },
     body: '<p class="tag">学級の判断が「損」に多いとき</p><p>東京に集まっている役所や会社を、全国に分けてしまったとしたら。地図の光は、そのイメージです。</p>',
     yusaburi: ['会社どうしが近いから生まれていた便利さは、どうなる？', '分けたら、東京に住む人、地方に住む人、それぞれにとってどう変わる？'],
-    ws: 'ワークシート④に、考えたことをメモしよう'
+    ws: 'ワークシート４に、考えたことをメモしよう'
   },
   {
     id: 'sekai', line: 'c', short: '世界', scene: 'asia', title: 'インドネシアは首都ごと移す。韓国は役所を移した。日本はどうする？',
@@ -613,7 +613,7 @@ const STOPS = [
     cam: { t: [9.6, 0, -21.0], r: 15, th: 1.5, ph: 0.8 }, labels: ['korBase', 'korMove', 'cKor'], asia: { focus: 'kor', move: true },
     body: '<div class="two"><div><b>インドネシア：首都ごと移す</b><p>ジャカルタからヌサンタラへ（直線で約1200km）。2019年に計画を決め、建設中。正式な首都は、まだジャカルタ。</p></div><div><b>韓国：役所を移した</b><p>首都圏に人口の約半分（約51%）。ソウルの南、約120kmの<b class="k">世宗市</b>へ、2012〜2021年に省庁の多く（公務員約1万4700人）が移った。国会などはソウルに残り、行き来の負担が指摘されている。</p></div></div><p>韓国は2026年10月、外交部や国防部など44の機関・約1万人を、2031年ごろまでにさらに世宗へ移す方針を決めました。国会の世宗議事堂も2033年の完成を予定しています。</p>',
     yusaburi: ['一か所に集まっていることで困らないためには、どうしておけばよいだろう？（班で）'],
-    ws: 'ワークシート④に、班の考えをメモしよう'
+    ws: 'ワークシート４の◇３に、班の考えを書こう'
   },
   {
     id: 'matome', line: 'c', short: 'まとめ', scene: 'city', title: 'もう一度、判断しよう',
@@ -621,7 +621,7 @@ const STOPS = [
     city: { overview: true },
     body: ASK + '<p>ゆさぶりのあと、あなたの考えは動いた？ 下の数直線で、2回目の判断を送ろう。</p>',
     dist: 2,
-    ws: 'ワークシート⑤に、2回目の判断と自分の考えを書こう（話型を使ってよい）',
+    ws: 'ワークシート５に、2回目の判断と自分の考え（◇４）を書こう。話型を使ってよい',
     after: '<p class="hint">話型：「わたしは、東京への集中は（得・損）だと思う。根拠は関東（　）で学んだ（　）。」 得と損の原因にもふれられると、なおよい。</p><p class="hint">次の時間から東北地方。副首都メモに「東京と一緒に止まらないか」を加えて考えていこう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（クイズの答え・学級の分布）</button></p>' +
       '<details class="src"><summary>資料の出典</summary><ul>' +
       '<li><a href="https://www.stat.go.jp/data/kokusei/2020/">総務省「令和2年国勢調査」</a>（都道府県の人口は各回の国勢調査。1960年の沖縄は琉球政府の調査）</li>' +
@@ -881,7 +881,7 @@ function renderPanel() {
   }
   if (s.legend) h += '<ul class="legend">' + s.legend + '</ul>';
   if (s.stats) h += '<dl class="stats">' + s.stats().map((x) => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
-  if (s.hk !== undefined && state.rev[s.id]) h += '<p class="ws"><span>この時間の「良い面（得）」と「困る面（損）」は何だった？ ワークシートの＋／－表に書こう</span></p>' + hintHTML([s.hk]);
+  if (s.hk !== undefined && state.rev[s.id]) h += '<p class="ws"><span>この時間の「良い面（得）」と「困る面（損）」は何だった？ ワークシート１の＋／－表に書こう</span></p>' + hintHTML([s.hk]);
   if (s.hintAll) h += hintHTML([0, 1, 2, 3]);
   if (s.dist) h += voteHTML(s.dist) + liveHTML(s.dist) + '<details class="manual"><summary>つながらないとき：先生が人数を手で入れる</summary>' + distHTML(s.dist) + '</details>';
   if (s.example) h += '<p><button type="button" class="linkb" data-ex="1" style="margin-left:0">例を1つ見る</button></p><div class="exbox" id="exbox" hidden>例：<span>－ 通勤ラッシュ</span> ← みんなが東京へ通うから ← <span>仕事が東京に集まっているから</span></div>';
@@ -996,7 +996,7 @@ panelBody.addEventListener('click', (e) => {
   if (an && !an.disabled) {
     const s = STOPS[cur], pick = +an.dataset.ans; state.rev[s.id] = { pick }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal();
     if (pick < 0) SFX.chime(); else if (pick === s.quiz.a) SFX.ok(); else SFX.ng();
-    if (s.hk !== undefined) setTimeout(() => { SFX.pop(); toast('ワークシートの＋／－表に書きこもう'); }, 650);
+    if (s.hk !== undefined) setTimeout(() => { SFX.pop(); toast('ワークシート１の＋／－表に書きこもう'); }, 650);
     return;
   }
   const dv = e.target.closest('[data-dv]');
