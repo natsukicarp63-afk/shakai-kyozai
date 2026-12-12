@@ -506,6 +506,16 @@ body.scron #labels, body.scron #tip { display: none; }
 .sh-t { margin: 2px 0 0; display: flex; justify-content: center; align-items: baseline; gap: 12px; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
 .sh-t b { font-size: 28px; font-variant-numeric: tabular-nums; } .sh-t span { font-size: 18px; font-weight: 800; }
 @media (max-width: 860px) { #scr { position: absolute; inset: 0; border-radius: 0; padding: 16px; } .sc-grid, .sc-vgrid { grid-template-columns: 1fr; } .sc-side { order: 2; } .sc-side .wm { max-width: 160px; } .sc-tab th, .sc-tab td { padding: 8px; } #infocard { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px 12px; } #skyhud { left: 50%; top: 56px; width: 300px; } .sh-t b { font-size: 20px; } .sh-t span { font-size: 14px; } }
+.an-flow { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.an-flow li { display: flex; align-items: center; gap: 6px; animation: popIn .35s calc(var(--i) * 90ms) ease both; }
+.an-flow li b { display: block; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-size: 16px; }
+.an-flow li:not(:last-child)::after { content: "→"; font-weight: 800; color: var(--soft); }
+.an-note { margin: 0 0 12px; font-size: 15px; font-weight: 700; line-height: 1.7; }
+.an-mini { padding: 10px 12px; border-radius: 10px; background: #f5f7f9; } .an-mini .tfr div { grid-template-columns: 10.5em 1fr 3.6em; }
+.an-stat { padding: 10px 12px; border-radius: 10px; background: #f5f7f9; margin-bottom: 10px; }
+.an-dots { display: grid; grid-template-columns: repeat(41, 1fr); gap: 2px; }
+.an-dots i { aspect-ratio: 1; border-radius: 50%; background: #c9cfd6; } .an-dots i.on { background: #e23b4e; }
+.zkl { margin-top: 8px; display: block; }
 .ws::before { content: "✎"; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2e7d32; color: #fff; font-size: 15px; }
 .viewsw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
 .viewsw button { min-height: 48px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 15px; }
@@ -624,7 +634,8 @@ const SHARES = [
   { k: 'stu', t: '大学の学生', v: 0.258, src: '2021年 学校基本調査（学部の学生）' },
   { k: 'sales', t: '会社の売り上げ', v: 0.286, src: '2021年 経済センサス（2020年の1年間）' },
   { k: 'hq', t: '上場企業の本社', v: 0.546, src: '2026年6月 Compalyze社の集計（3865社のうち2112社）' },
-  { k: 'ict', t: '情報通信業の売り上げ', v: 0.661, src: '2021年 経済センサス' }
+  { k: 'ict', t: '情報通信業の売り上げ', v: 0.661, src: '2021年 経済センサス' },
+  { k: 'pat', t: '新しい発明の届け出（特許）', v: 0.553, src: '2024年 特許庁「特許行政年次報告書2025年版」（日本の出願人の都道府県別）' }
 ];
 
 const ASK = '<div class="ask">学習課題：東京への集中は、日本にとって得か損か。</div>';
@@ -681,7 +692,8 @@ const STOPS = [
     unlock: ['k3p1', 'k3p2'],
     pre: { mode: 'low', color: 'tokyo', vessel: 'empty' },
     japan: { mode: 'low', color: 'tokyo', vessel: 'hq' },
-    body: '<p>メスシリンダーの黒い線が人口の割合（約11%）。上場企業の本社は<b class="k">54.6%</b>、テレビやインターネットなど情報通信業の売り上げは<b class="k">66.1%</b>が東京都です。棒をおして比べてみよう。</p>',
+    body: '<p>メスシリンダーの黒い線が人口の割合（約11%）。上場企業の本社は<b class="k">54.6%</b>、テレビやインターネットなど情報通信業の売り上げは<b class="k">66.1%</b>が東京都です。新しい発明の届け出（特許）は？ 棒をおして比べてみよう。</p>',
+    zk: 'anime',
     hk: 2
   },
   {
@@ -907,7 +919,7 @@ function scrHyou() {
     '<ol class="sc-steps"><li>教科書とノートを見る</li><li>得と損を、1つずつ書く</li><li>となりと見せ合う</li></ol>' + timerHTML(10) + '</div>' +
     '<div class="sc-main"><p class="sc-k">ワークシート１</p><h2 class="sc-h">＋／－表にまとめよう</h2>' +
     '<table class="sc-tab"><tr><th></th><th class="p">＋　良い面（得）</th><th class="m">－　困る面（損）</th></tr>' +
-    PMHINT.map((x, k) => '<tr><th><b>' + x.k + '</b><small>教科書 ' + x.p + '</small><small class="lk">' + x.look + '</small></th>' +
+    PMHINT.map((x, k) => '<tr><th><b>' + x.k + '</b><small>教科書 ' + x.p + '</small><small class="lk">' + x.look + '</small>' + (k === 2 ? '<button type="button" class="sc-hb zkl" data-zk="anime">資料：アニメの例</button>' : '') + '</th>' +
       [0, 1].map((j) => '<td><span class="sc-write">ワークシートに書く</span><button type="button" class="sc-hb" data-hq="' + k + '-' + j + '">ヒント</button><p class="sc-hq" id="hqc-' + k + '-' + j + '" hidden>' + x.q[j] + '</p></td>').join('') + '</tr>').join('') +
     '</table></div></div>';
 }
@@ -1019,17 +1031,33 @@ function zukaiKor() {
     '</ol><div class="zk-q"><p class="yt">考えてみよう</p><p>役所は移った。それでも首都圏に集まる人は減っていない。それは、なぜだろう？</p><p>韓国のやり方の、良かった点と困った点は？ 日本が参考にできることは？</p></div></section>' +
     '</div><p class="zk-src">資料：韓国 行政安全部の住民登録人口（2025年1月）、国家データ処の地域所得（2024年・暫定）と出生統計（2025年）、THE FACT（大きな会社100社の本社）、ソウル新聞（2024年11月、道の上の課長）、世界日報（2026年12月）。地図の首都圏の形は、おおよそのイメージです。</p></div>';
 }
-function openZukai() {
+
+function zukaiAnime() {
+  const steps = ['企画', '脚本', '絵コンテ', '原画', '動画', '色をぬる', '背景', '撮影', '音・編集'];
+  const dots = Array.from({ length: 811 }, (_, i) => '<i' + (i < 149 ? ' class="on"' : '') + '></i>').join('');
+  return '<div class="zk-in" role="dialog" aria-modal="true" aria-labelledby="zkT"><button type="button" class="zk-x" data-zkclose="1" aria-label="とじる">×</button>' +
+    '<p class="zk-k">図解　プリント㉔「東京に集まる本社と情報」</p><h2 id="zkT">集まると、新しい仕事が生まれる？ ― アニメができるまで</h2>' +
+    '<div class="zk-g">' +
+    '<section><h3><span>1</span><em>アニメ1本は、たくさんの会社や人の分業でできる</em></h3>' +
+    '<ol class="an-flow">' + steps.map((t, i) => '<li style="--i:' + i + '"><b>' + t + '</b></li>').join('') + '</ol>' +
+    '<p class="an-note">それぞれ、とくいな会社や人が分担して、仕事を次へ回していくことが多い。1つの作品に、何十もの会社がかかわる。</p>' +
+    '<div class="an-mini"><p class="zl"><b>人や情報が集まる東京では、ほかにも</b></p><div class="tfr"><div><span>人口</span><i class="g" style="width:' + (11.1 / 60 * 100) + '%"></i><b>11.1%</b></div><div><span>新しい発明の届け出</span><i style="width:' + (55.3 / 60 * 100) + '%"></i><b>55.3%</b></div></div><p class="zc">東京都が全国にしめる割合。発明の届け出（特許）は2024年、特許庁。会社の本社の住所で数えるので、本社が多いことも関係する</p></div></section>' +
+    '<section><h3><span>2</span><em>アニメをつくる会社は、どこに集まっている？</em></h3>' +
+    '<div class="an-stat"><p class="zl">全国のアニメ制作会社 <b>811社</b> のうち</p><p class="zn r">149<small>社</small></p><p class="zl">が、東京都<b>杉並区</b>だけにある（全国の市区町村でいちばん多い）</p></div>' +
+    '<div class="an-dots" aria-hidden="true">' + dots + '</div><p class="zc">赤い点が杉並区の会社（1つの点＝1社）。資料：日本動画協会「アニメ産業レポート2021」（杉並区のホームページより）</p></section>' +
+    '</div><div class="zk-q"><p class="yt">考えてみよう</p><p>仕事を回し合う会社どうしが、近くに集まっていると、何がよい？</p><p>それを東京全体で考えると、東京に人や会社が集まることには、どんな「得」がある？</p></div></div>';
+}
+function openZukai(kind) {
   let z = $('#zukai');
   if (!z) { z = document.createElement('div'); z.id = 'zukai'; z.className = 'zk'; document.body.appendChild(z); z.addEventListener('click', (e) => { if (e.target === z || e.target.closest('[data-zkclose]')) closeZukai(); }); }
-  z.innerHTML = zukaiKor(); z.hidden = false; requestAnimationFrame(() => z.classList.add('on')); SFX.whoosh(); z.querySelector('.zk-x').focus();
+  z.innerHTML = kind === 'anime' ? zukaiAnime() : zukaiKor(); z.hidden = false; requestAnimationFrame(() => z.classList.add('on')); SFX.whoosh(); z.querySelector('.zk-x').focus();
 }
 function closeZukai() { const z = $('#zukai'); if (!z) return; z.classList.remove('on'); setTimeout(() => { z.hidden = true; }, 250); const b = panelBody.querySelector('[data-zk]'); if (b) b.focus(); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zukai') && !$('#zukai').hidden) closeZukai(); });
 const PMHINT = [
   { k: '㉒ 千代田区の昼と夜', p: 'p.234〜239', look: '国会・省庁・大きな会社の本社が、どこにあるか', q: ['それが近くに集まっていると、どんな良いことがある？', 'もし、その場所で何かが起きたら？'] },
   { k: '㉓ 東京大都市圏の広がり', p: 'p.240〜241', look: '通勤・通学のようすと、土地や家の値段', q: ['まわりの県から東京へ通えることの良さは？', '朝の電車や家の値段、郊外の住宅地はどうなっている？'] },
-  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['人や情報が集まると、どんな新しい仕事が生まれる？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
+  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['「資料：アニメの例」を見よう。仕事を回し合う会社が近くに集まると、何が生まれる？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
   { k: '㉕ 東京の近くの農業と山間部', p: 'p.244〜245、248', look: '東京の近くの農業と、人が減っている村', q: ['大きな東京がすぐそばにあると、農家にとって良いことは？', '若い人はどこへ行く？ 村はどうなっている？'] }
 ];
 function hintHTML(ks) {
@@ -1151,6 +1179,7 @@ function renderPanel() {
   if (s.hk !== undefined && state.rev[s.id]) h += '<p class="ws"><span>この時間の「良い面（得）」と「困る面（損）」は何だった？ ワークシート１の＋／－表に書こう</span></p>' + hintHTML([s.hk]);
 
   if (s.controls === 'sink') h += '<div class="ctl sinkc"><div class="clock"><output id="skY"></output><button type="button" id="skPlay"></button></div><input type="range" id="skR" min="0" max="25" step="0.1" aria-label="年数"><div class="ticks"><span>いま</span><span>5年後</span><span>10年後</span><span>15年後</span><span>20年後</span><span>25年後</span></div><div class="meters"><div><b id="skD"></b><span>沈んだ深さ</span></div><div><b id="skH"></b><span>海面とくらべた地面の高さ</span></div></div></div>';
+  if (s.zk === 'anime' && isOpen(s)) h += '<button type="button" class="zkb" data-zk="anime"><span>図解</span><em>集まると、新しい仕事が生まれる？ ― アニメができるまで</em></button>';
   if (s.controls === 'world') h += '<button type="button" class="zkb" data-zk="kor"><span>図解</span><em>韓国：ソウルへの集中と、役所が遠くなったえいきょう</em></button><div class="viewsw" role="group" aria-label="見る国"><button type="button" data-view="idn" aria-pressed="' + (state.world === 'idn') + '">インドネシアを見る</button><button type="button" data-view="kor" aria-pressed="' + (state.world === 'kor') + '">韓国を見る</button></div>';
   if (s.voices) h += '<p class="vt">4人の声（例として作った架空の人物です）</p><div class="voices">' + VOICES.map((v) => '<div class="vc"><b>' + v[0] + '</b><p>「' + v[1] + '」</p></div>').join('') + '</div>';
   if (s.yusaburi) h += '<div class="yusa"><p class="yt">考えてみよう</p>' + s.yusaburi.map((q) => '<p>' + q + '</p>').join('') + '</div>';
@@ -1286,7 +1315,7 @@ function onUI(e) {
   if (po) { const k = po.dataset.pol; state.pol[k] = !state.pol[k]; po.setAttribute('aria-pressed', String(state.pol[k])); polSum(); if (japan) japan.set({ pol: state.pol }); }
   if (e.target.id === 'clkPlay') { state.clockPlay = !state.clockPlay; updateClockUI(); }
   if (e.target.closest('[data-hint]')) { const q = $('#qhint'); if (q) q.hidden = false; }
-  if (e.target.closest('[data-zk]')) { openZukai(); return; }
+  const zkb = e.target.closest('[data-zk]'); if (zkb) { openZukai(zkb.dataset.zk); return; }
   const hkb = e.target.closest('[data-hk]');
   if (hkb) { const u = $('#hq' + hkb.dataset.hk); if (u) { u.hidden = !u.hidden; hkb.textContent = u.hidden ? 'ヒントを見る' : 'ヒントをかくす'; if (!u.hidden) SFX.pop(); } return; }
   const nv = e.target.closest('[data-nv]');
