@@ -407,6 +407,105 @@ body.big .zk-in { font-size: 115%; }
 .bg-n { margin: 1vh 0 0; font-size: 16px; opacity: .6; }
 .zk-cmp { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f5f7f9; }
 .zk-cmp .tfr div { grid-template-columns: 3.6em 1fr 3.6em; }
+
+/* ---- ステップ画面 ---- */
+#scr { position: absolute; left: 470px; right: 20px; top: 76px; bottom: 112px; z-index: 4; overflow: auto; padding: 26px 30px; background: #fbfcfd; background-image: linear-gradient(#eef2f6 1px, transparent 1px), linear-gradient(90deg, #eef2f6 1px, transparent 1px); background-size: 32px 32px; border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 10px 40px rgba(27, 36, 48, .14); }
+#scr.enter { animation: scrIn .45s cubic-bezier(.2, .9, .3, 1.1) both; }
+@keyframes scrIn { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+body.scron #labels, body.scron #tip { display: none; }
+.sc-grid { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.sc-vgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 200px); gap: 28px; align-items: start; }
+.sc-side { display: grid; gap: 16px; }
+.sc-k { margin: 0; font-size: 15px; font-weight: 700; color: var(--l3); letter-spacing: .04em; }
+.sc-h { margin: 2px 0 16px; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.35; }
+.sc-k2 { margin: 18px 0 8px; font-weight: 700; }
+.sc-steps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 8px; }
+.sc-steps li { counter-increment: st; display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; font-weight: 700; font-size: 15px; line-height: 1.45; }
+.sc-steps li::before { content: counter(st); flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; }
+.sc-timer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tmb { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 700; }
+.tmo { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; } .tmo.end { color: #d7263d; }
+/* ワークシートのミニ図 */
+.wm-cap { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--soft); }
+.wm-page { position: relative; aspect-ratio: 1 / 1.414; padding: 8% 8% 6%; background: #fff; border: 1px solid #c9cfd6; border-radius: 4px; box-shadow: 0 8px 22px rgba(27, 36, 48, .12); display: flex; flex-direction: column; gap: 5%; }
+.wm-head { height: 3%; width: 60%; background: #c9cfd6; border-radius: 2px; }
+.wm-q { padding: 4% 3%; background: #e8e8e8; font-size: 9px; font-weight: 700; text-align: center; line-height: 1.3; }
+.wm-b { position: relative; flex: 1; display: flex; flex-direction: column; gap: 6%; padding: 4%; border: 1px dashed #c9cfd6; border-radius: 4px; opacity: .55; }
+.wm-b b { font-size: 10px; line-height: 1.2; }
+.wm-b em { font-style: normal; font-size: 10px; letter-spacing: .1em; font-weight: 700; text-align: center; border-bottom: 2px solid #1b2430; }
+.wm-rows { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); border: 1px solid #9aa3ad; } .wm-rows i { border-top: 1px solid #c9cfd6; background: linear-gradient(90deg, transparent 22%, #c9cfd6 22%, #c9cfd6 calc(22% + 1px), transparent calc(22% + 1px), transparent 61%, #c9cfd6 61%, #c9cfd6 calc(61% + 1px), transparent calc(61% + 1px)); }
+.wm-bars { display: grid; gap: 3px; } .wm-bars i { height: 5px; background: #6b7480; border-radius: 1px; }
+.wm-box { flex: 1; min-height: 14px; border: 1px solid #9aa3ad; } .wm-box.tall { flex: 2; }
+.wm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; flex: 1; } .wm-two i { border: 1px solid #9aa3ad; }
+.wm-b.hl { opacity: 1; border: 3px solid var(--l3); background: #fff7e8; box-shadow: 0 0 0 6px rgba(224, 138, 0, .18); animation: hlPulse 1.8s ease-in-out infinite; }
+@keyframes hlPulse { 50% { box-shadow: 0 0 0 10px rgba(224, 138, 0, .06); } }
+.wm-here { position: absolute; right: -6px; top: -14px; padding: 2px 8px; border-radius: 999px; background: var(--l3); color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; }
+/* 表 */
+.sc-tab { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 2px solid #1b2430; border-radius: 12px; overflow: hidden; }
+.sc-tab th, .sc-tab td { padding: 12px 14px; border-top: 1px solid #c9cfd6; vertical-align: top; text-align: left; }
+.sc-tab tr:first-child th { border-top: 0; font-size: 18px; background: #f3f5f7; }
+.sc-tab th.p { color: #b3172f; } .sc-tab th.m { color: #1f5a99; }
+.sc-tab td { border-left: 1px solid #c9cfd6; width: 38%; }
+.sc-tab th b { display: block; font-size: 18px; color: var(--l1); }
+.sc-tab th small { display: block; font-size: 12px; color: var(--soft); font-weight: 400; } .sc-tab th small.lk { margin-top: 4px; font-size: 13px; color: var(--ink); font-weight: 700; line-height: 1.45; }
+.sc-write { display: block; min-height: 38px; padding: 8px; border: 2px dashed #c9cfd6; border-radius: 8px; color: #9aa3ad; font-size: 13px; font-weight: 700; text-align: center; }
+.sc-hb { margin-top: 8px; min-height: 34px; padding: 0 12px; border: 1px solid var(--l3); border-radius: 999px; background: #fff; color: #a35f00; font-weight: 700; font-size: 13px; }
+.sc-hq { margin: 6px 0 0 !important; padding: 8px 10px; background: #fff7e8; border-radius: 8px; font-size: 14px; font-weight: 700; line-height: 1.6; color: #7a4a00; }
+/* 数直線（大） */
+#scr .vote { padding: 26px 28px 20px; border-radius: 16px; }
+#scr .vote .vh { display: none; }
+#scr .vrow { margin-bottom: 22px; } #scr .vrow .vl { font-size: 16px; } #scr .vote .cls button { min-width: 64px; min-height: 48px; font-size: 17px; }
+#scr .nl { gap: 10px; } #scr .nlbar { top: 44px; height: 6px; }
+#scr .nl button i { width: 88px; height: 88px; font-size: 34px; border-width: 5px; }
+#scr .nl button span { font-size: 16px; }
+#scr .nlends { font-size: 18px; margin-bottom: 16px; }
+#scr .sendb { min-height: 64px; font-size: 24px; }
+#scr .vmsg { font-size: 18px; } #scr .vnote { font-size: 13px; }
+#scr .tbox, #scr .live { margin-top: 0; }
+#scr .live .drow { grid-template-columns: 11em minmax(0, 1fr) 2.6em; font-size: 16px; } #scr .live .dt { height: 34px; } #scr .live .dn { font-size: 24px; } #scr .live .dsum { font-size: 17px; }
+.sc-side.sm .wm-page { gap: 4%; }
+/* 原因の図 */
+.gd { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.gd-col { display: grid; gap: 8px; }
+.gd-t { margin: 0 !important; font-size: 20px; font-weight: 800; } .gd-col.p .gd-t { color: #b3172f; } .gd-col.m .gd-t { color: #1f5a99; }
+.gd-box { min-height: 78px; display: grid; place-items: center; padding: 10px 14px; background: #fff; border: 2px solid #1b2430; border-radius: 10px; font-size: 18px; font-weight: 700; text-align: center; }
+.gd-box.last { margin-top: 6px; min-height: 70px; border-width: 4px; background: #fff7e8; }
+.gd-q { color: #a35f00; }
+.gd-ex { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; color: #1f5a99; } .gd-ex.show { opacity: 1; transform: none; }
+.gd-a { margin: 0 !important; font-size: 15px; font-weight: 700; color: var(--soft); text-align: center; } .gd-a.c { margin-top: 14px !important; font-size: 17px; }
+.sc-exb { margin-top: 16px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; }
+/* 話型 */
+.wk { padding: 22px 26px; background: #fff; border: 2px solid #1b2430; border-radius: 14px; }
+.wk p { margin: 0 0 10px !important; font-size: clamp(18px, 1.8vw, 26px); font-weight: 700; line-height: 1.8; } .wk p:last-child { margin-bottom: 0 !important; }
+.wk .bl { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--l3); }
+.wk .wk2 { font-size: clamp(15px, 1.4vw, 19px); color: var(--soft); }
+.ckl { display: grid; gap: 10px; }
+.ckl button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; border: 2px solid #c9cfd6; border-radius: 12px; background: #fff; font-size: 17px; font-weight: 700; text-align: left; }
+.ckl button::before { content: ""; flex: 0 0 auto; width: 26px; height: 26px; border: 3px solid #1b2430; border-radius: 6px; }
+.ckl button[aria-pressed="true"] { border-color: #2e7d32; background: #eef6ee; } .ckl button[aria-pressed="true"]::before { background: #2e7d32; border-color: #2e7d32; box-shadow: inset 0 0 0 4px #fff; }
+/* 千代田区のピクトグラム */
+#infocard { position: absolute; right: 20px; bottom: 112px; z-index: 3; width: min(520px, calc(100% - 500px)); padding: 16px 18px; background: rgba(255, 255, 255, .95); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 10px 30px rgba(27, 36, 48, .16); pointer-events: none; }
+#infocard.on { animation: scrIn .5s .4s cubic-bezier(.2, .9, .3, 1.1) both; }
+.ic-h { margin: 0 0 8px; font-weight: 800; font-size: 16px; }
+.ic-row { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) 6em; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ic-l { font-size: 20px; font-weight: 800; line-height: 1.1; } .ic-l small { display: block; font-size: 11px; font-weight: 700; color: var(--soft); }
+.ic-row.n .ic-l { color: #2f6fb3; } .ic-row.d .ic-l { color: #b86e00; }
+.ic-p { display: flex; flex-wrap: wrap; gap: 2px; }
+.ic-p svg { width: 18px; height: 28px; } .pn { fill: #2f6fb3; } .pd { fill: #e08a00; } .pd.half { clip-path: inset(0 50% 0 0); }
+.ic-row b { text-align: right; font-size: 18px; }
+.ic-f { margin: 2px 0 0; font-size: 12px; color: var(--soft); }
+#infocard .pd { animation: popIn .3s ease both; }
+#infocard .pd:nth-child(n) { animation-delay: calc(.9s + var(--k, 0) * 40ms); }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+/* 空の時計 */
+#skyhud { position: absolute; left: calc(50% + 225px); top: 74px; z-index: 3; width: 420px; transform: translateX(-50%); padding: 6px 10px 8px; border-radius: 16px; background: var(--sky, rgba(80,150,220,.55)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; pointer-events: none; transition: background .6s ease; }
+#skyhud svg { display: block; width: 100%; height: auto; }
+.sh-body { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; transition: left .15s linear, top .15s linear; }
+.sh-body.sun { background: radial-gradient(circle, #fff6b0 0 35%, #ffcc33 60%, #ff9f1a 100%); box-shadow: 0 0 24px 8px rgba(255, 190, 60, .65); }
+.sh-body.moon { background: #f4f1de; box-shadow: inset -12px -4px 0 0 #b9b5a0, 0 0 18px 4px rgba(240, 240, 220, .35); }
+.sh-t { margin: 2px 0 0; display: flex; justify-content: center; align-items: baseline; gap: 12px; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.sh-t b { font-size: 28px; font-variant-numeric: tabular-nums; } .sh-t span { font-size: 18px; font-weight: 800; }
+@media (max-width: 860px) { #scr { position: absolute; inset: 0; border-radius: 0; padding: 16px; } .sc-grid, .sc-vgrid { grid-template-columns: 1fr; } .sc-side { order: 2; } .sc-side .wm { max-width: 160px; } .sc-tab th, .sc-tab td { padding: 8px; } #infocard { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px 12px; } #skyhud { left: 50%; top: 56px; width: 300px; } .sh-t b { font-size: 20px; } .sh-t span { font-size: 14px; } }
 .ws::before { content: "✎"; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2e7d32; color: #fff; font-size: 15px; }
 .viewsw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
 .viewsw button { min-height: 48px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 15px; }
@@ -424,6 +523,9 @@ body.big .zk-in { font-size: 115%; }
     <canvas id="gl" aria-label="3Dの地図。ドラッグで回転、ホイールやピンチで拡大・縮小できます。"></canvas>
     <div id="labels" aria-hidden="true"></div>
     <div id="tip" hidden></div>
+    <div id="scr" hidden></div>
+    <div id="skyhud" hidden aria-hidden="true"><svg viewBox="0 0 420 130" width="420" height="130"><path d="M20 118 A190 104 0 0 1 400 118" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 6"/><line x1="10" y1="118" x2="410" y2="118" stroke="rgba(255,255,255,.7)" stroke-width="2"/></svg><i class="sh-body"></i><p class="sh-t"><b id="shTime"></b><span id="shPhase"></span></p></div>
+    <div id="infocard" hidden aria-hidden="true"></div>
     <div id="wipe"></div>
     <p id="nogl" hidden></p>
     <div class="tools">
@@ -553,11 +655,11 @@ const STOPS = [
   },
   {
     id: 'chiyoda', line: 'a', short: '関東①', scene: 'city', title: '答え：約17倍。国の中心が千代田区に集まる',
-    cam: { t: [-0.4, 0, -0.4], r: 13.5, th: 1.38, ph: 0.86 }, labels: ['toshin'], preLabels: ['term'],
+    cam: { t: [-0.7, 0.8, -1.1], r: 15.5, th: 1.32, ph: 0.92 }, labels: ['toshin', 'pop'], preLabels: ['term'],
     quiz: { q: '関東①のふりかえり。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2, hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
     unlock: ['k1p', 'k1m'],
     pre: {},
-    city: { toshin: true },
+    city: { toshin: true, pop: true },
     body: '<p>国会議事堂、霞が関の省庁、皇居、大手町・丸の内の大会社の本社、テレビ局。国の政治・経済・情報の中心が、すぐ近くに集まっています。</p>',
     legend: sw('#e8b4b8', '千代田区・中央区・港区（都心3区）') + sw('#80c241', '山手線'),
     hk: 0
@@ -594,21 +696,26 @@ const STOPS = [
     hk: 3
   },
   {
-    id: 'hantei', line: 'b', short: '判断', scene: 'japan', title: '東京への集中は、日本にとって得か損か',
-    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
-    japan: { mode: 'pop', yr: 2020, color: 'ken' },
-    body: '<p>① 教科書とノートを見なおして、ワークシートの<b class="k">＋／－表</b>に、東京への集中の良い面（得）と困る面（損）をまとめよう。答えはここには出ません。こまったら下のヒントを使おう。<br>② 表の中から、判断の根拠を選ぼう。<br>③ 下の<b class="k">数直線</b>で、1回目の判断を送ろう。</p>',
-    ws: 'ワークシート１の＋／－表を仕上げて、２に1回目の判断と根拠を書こう',
-    hintAll: true, dist: 1,
-    after: '<p class="hint">話型：「わたしは、東京への集中は（得・損）だと思う。根拠は関東（　）で学んだ（　）。」</p>'
+    id: 'hyou', line: 'b', short: '表にまとめる', scene: 'japan', title: 'まず、ワークシートの表にまとめよう',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
+    japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'hyou',
+    body: '<p>関東①〜④で学んだ「良い面（得）」と「困る面（損）」を、教科書とノートで調べて、ワークシート<b class="k">１</b>の表に書こう。</p><p class="hint">右の表は、ワークシートと同じ形です。こまったら「ヒント」をおそう。答えは出ません。</p>',
+    ws: 'ワークシート１の表に書こう（10分）'
+  },
+  {
+    id: 'hantei', line: 'b', short: '1回目の判断', scene: 'japan', title: '数直線で、1回目の判断をしよう',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
+    japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'vote', dist: 1,
+    body: ASK + '<p>表を見なおして、得と損のどちらが大きいと思うか決めよう。右の数直線から1つえらんで「送る」。まわりは見ないで、自分で決めよう。</p>',
+    ws: 'ワークシート２の数直線に○をつけて、◇１に根拠を書こう',
+    after: '<p class="hint">話型：根拠は関東（　）で学んだ（　）。</p>'
   },
   {
     id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得の理由と損の理由。原因をたどると？',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
-    city: { overview: true },
+    city: { overview: true }, screen: 'genin',
     body: '<p>班で、得の理由と損の理由を出し合おう。それぞれ「それは、なぜ起きる？」と原因をたどって、矢印でつなごう。</p>',
     ws: 'ワークシート３（◇２）に、原因を矢印でつなごう',
-    example: true,
     yusaburi: ['原因をならべてみると、何が見えてきた？']
   },
   {
@@ -642,13 +749,19 @@ const STOPS = [
     ws: 'ワークシート４の◇３に、班の考えを書こう'
   },
   {
-    id: 'matome', line: 'c', short: 'まとめ', scene: 'city', title: 'もう一度、判断しよう',
-    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: ['term'],
-    city: { overview: true },
-    body: ASK + '<p>ゆさぶりのあと、あなたの考えは動いた？ 下の数直線で、2回目の判断を送ろう。</p>',
-    dist: 2,
-    ws: 'ワークシート５に、2回目の判断と自分の考え（◇４）を書こう。話型を使ってよい',
-    after: '<p class="hint">話型：「わたしは、東京への集中は（得・損）だと思う。根拠は関東（　）で学んだ（　）。」 得と損の原因にもふれられると、なおよい。</p><p class="hint">次の時間から東北地方。副首都メモに「東京と一緒に止まらないか」を加えて考えていこう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（クイズの答え・学級の分布）</button></p>' +
+    id: 'nikai', line: 'c', short: '2回目の判断', scene: 'city', title: 'もう一度、判断しよう',
+    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
+    city: { overview: true }, screen: 'vote', dist: 2,
+    body: ASK + '<p>ゆさぶりのあと、あなたの考えは動いた？ 右の数直線から、いまの考えを1つえらんで送ろう。</p>',
+    ws: 'ワークシート５の数直線に○をつけよう（1回目と色を変えるか◎で）'
+  },
+  {
+    id: 'matome', line: 'c', short: 'まとめ', scene: 'city', title: '話型を使って、自分の考えを書こう',
+    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
+    city: { overview: true }, screen: 'kaku',
+    body: '<p>今日の問いに、話型を使って答えよう。書けたら、右のチェックで確かめよう。</p>',
+    ws: 'ワークシート５の◇４に書こう（5分）',
+    after: '<p class="hint">次の時間から東北地方。副首都メモに「東京と一緒に止まらないか」を加えて考えていこう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（クイズの答え・学級の分布）</button></p>' +
       '<details class="src"><summary>資料の出典</summary><ul>' +
       '<li><a href="https://www.stat.go.jp/data/kokusei/2020/">総務省「令和2年国勢調査」</a>（都道府県の人口は各回の国勢調査。1960年の沖縄は琉球政府の調査）</li>' +
       '<li><a href="https://www.stat.go.jp/data/idou/2025np/jissu/youyaku/index.html">総務省「住民基本台帳人口移動報告 2025年結果」</a></li>' +
@@ -678,6 +791,9 @@ const PM = [
 ];
 /* ---------- Chromebookからの判断（数直線）の集計 ---------- */
 // 学校のGoogleアカウントにある Apps Script（記録係）へ送る。名前や番号は送らない。
+const scr = document.getElementById('scr');
+const Q = (sel) => panelBody.querySelector(sel) || scr.querySelector(sel);
+const QA = (sel) => Array.from(panelBody.querySelectorAll(sel)).concat(Array.from(scr.querySelectorAll(sel)));
 const SENSEI = /(^|[?&])sensei(=|&|$)/.test(location.search);
 const VOTE_URL = 'https://script.google.com/a/macros/fujisawa-kng.ed.jp/s/AKfycbwN0AMh7N5CTJEx9wU43X4uXi-p4WeED8KAxDDviLoDiU7XOZd-w3P2fNH2oILpoVk/exec';
 const SIDE = (v) => (v <= 2 ? 0 : v === 3 ? 1 : 2);
@@ -705,7 +821,7 @@ function voteHTML(round) {
     '<p class="vnote">送るのは「組」と「1〜5」だけです。名前や番号は送りません。送り直すと、前の答えと入れかわります。送れないときは、先生の合図で指で1〜5を出そう。</p></div>';
 }
 function sendVote() {
-  const box = panelBody.querySelector('.vote'); if (!box) return;
+  const box = Q('.vote'); if (!box) return;
   const r = +box.dataset.round, v = (saved.vote || {})['r' + r], c = saved.cls, msg = $('#vMsg');
   if (!c) { msg.textContent = '先に、自分の組をえらぼう。'; SFX.ng(); return; }
   if (!v) { msg.textContent = '数直線の1〜5から、1つえらぼう。'; SFX.ng(); return; }
@@ -744,7 +860,7 @@ function pollLive(now) {
 }
 function renderLive() {
   renderBig();
-  const box = panelBody.querySelector('.live'); if (!box) return;
+  const box = Q('.live'); if (!box) return;
   const round = +box.dataset.round, d = liveCache, z = [0, 0, 0, 0, 0];
   const a = d ? d['r' + round] : z, g = d && round === 2 ? d.r1 : null;
   const mx = Math.max(1, ...a, ...(g || [0]));
@@ -761,9 +877,95 @@ function renderLive() {
   }
 }
 
+/* ---------- 画面いっぱいの「ステップ」画面（ワークシートと対応） ---------- */
+function wsMini(page, hl) {
+  const B = (k, cls, inner) => '<div class="wm-b ' + cls + (hl === k ? ' hl' : '') + '">' + (hl === k ? '<span class="wm-here">いまここ</span>' : '') + inner + '</div>';
+  let h = '<div class="wm"><p class="wm-cap">プリント㉖　' + page + 'ページ目</p><div class="wm-page"><div class="wm-head"></div>';
+  if (page === 1) h += '<div class="wm-q">東京への集中は、日本にとって得か損か</div>' +
+    B('s1', 'wm-tab', '<b>１　＋／－表</b><span class="wm-rows"><i></i><i></i><i></i><i></i></span>') +
+    B('r1', 'wm-chart', '<b>資料１</b><span class="wm-bars"><i style="width:18%"></i><i style="width:40%"></i><i style="width:45%"></i><i style="width:80%"></i><i style="width:95%"></i></span>') +
+    B('s2', 'wm-nl', '<b>２　1回目の判断</b><em>1　2　3　4　5</em><span class="wm-box"></span>');
+  else h += B('s3', 'wm-dia', '<b>３　原因をたどる</b><span class="wm-two"><i></i><i></i></span><span class="wm-box"></span>') +
+    B('s4', 'wm-yusa', '<b>４　ゆさぶり</b><span class="wm-two"><i></i><i></i></span><span class="wm-box"></span>') +
+    B('s5', 'wm-nl', '<b>５　2回目の判断・◇４</b><em>1　2　3　4　5</em><span class="wm-box tall"></span>');
+  return h + '</div></div>';
+}
+function timerHTML(min) { return '<div class="sc-timer"><button type="button" class="tmb" data-timer="' + (min * 60) + '">タイマー ' + min + '分</button><output class="tmo"></output></div>'; }
+let tmEnd = 0, tmIv = 0;
+function toggleTimer(sec) {
+  if (tmEnd) { tmEnd = 0; clearInterval(tmIv); document.querySelectorAll('.tmo').forEach((o) => { o.textContent = ''; }); SFX.tick(); return; }
+  tmEnd = Date.now() + sec * 1000; SFX.chime();
+  const tick = () => {
+    const left = Math.max(0, Math.round((tmEnd - Date.now()) / 1000));
+    document.querySelectorAll('.tmo').forEach((o) => { o.textContent = 'のこり ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); o.classList.toggle('end', left <= 30); });
+    if (!left) { clearInterval(tmIv); tmEnd = 0; SFX.chime(); toast('時間です'); }
+  };
+  clearInterval(tmIv); tick(); tmIv = setInterval(tick, 500);
+}
+function scrHyou() {
+  return '<div class="sc-grid"><div class="sc-side">' + wsMini(1, 's1') +
+    '<ol class="sc-steps"><li>教科書とノートを見る</li><li>得と損を、1つずつ書く</li><li>となりと見せ合う</li></ol>' + timerHTML(10) + '</div>' +
+    '<div class="sc-main"><p class="sc-k">ワークシート１</p><h2 class="sc-h">＋／－表にまとめよう</h2>' +
+    '<table class="sc-tab"><tr><th></th><th class="p">＋　良い面（得）</th><th class="m">－　困る面（損）</th></tr>' +
+    PMHINT.map((x, k) => '<tr><th><b>' + x.k + '</b><small>教科書 ' + x.p + '</small><small class="lk">' + x.look + '</small></th>' +
+      [0, 1].map((j) => '<td><span class="sc-write">ワークシートに書く</span><button type="button" class="sc-hb" data-hq="' + k + '-' + j + '">ヒント</button><p class="sc-hq" id="hqc-' + k + '-' + j + '" hidden>' + x.q[j] + '</p></td>').join('') + '</tr>').join('') +
+    '</table></div></div>';
+}
+function scrVote(round) {
+  const head = '<div class="sc-vhead"><p class="sc-k">ワークシート' + (round === 1 ? '２' : '５') + '</p><h2 class="sc-h">' + round + '回目の判断' + (SENSEI ? '（先生用）' : '') + '</h2></div>';
+  return '<div class="sc-vgrid"><div class="sc-vmain">' + head + (SENSEI ? teacherHTML(round) : voteHTML(round)) + '</div><div class="sc-side sm">' + wsMini(round === 1 ? 1 : 2, round === 1 ? 's2' : 's5') + '</div></div>';
+}
+function scrGenin() {
+  const box = (id, ex) => '<div class="gd-box">' + (ex ? '<span class="gd-ex">' + ex + '</span>' : '') + '</div>';
+  return '<div class="sc-grid"><div class="sc-side">' + wsMini(2, 's3') + '<ol class="sc-steps"><li>得の理由・損の理由を出す</li><li>「それは、なぜ起きる？」とたどる</li><li>いちばん下に、共通する原因</li></ol>' + timerHTML(7) + '</div>' +
+    '<div class="sc-main"><p class="sc-k">ワークシート３（◇２）</p><h2 class="sc-h">得と損の原因をたどろう</h2>' +
+    '<div class="gd"><div class="gd-col p"><p class="gd-t">＋　得の理由</p>' + box() + '<p class="gd-a">↓ それは、なぜ起きる？</p>' + box() + '</div>' +
+    '<div class="gd-col m"><p class="gd-t">－　損の理由</p>' + box('gx', '毎朝の通勤ラッシュ') + '<p class="gd-a">↓ それは、なぜ起きる？</p>' + box('gx', 'みんなが、仕事のある東京へ通うから') + '</div></div>' +
+    '<p class="gd-a c">↓　もとをたどると……　↓</p><div class="gd-box last"><span class="gd-q">？　得と損に共通する原因は？</span></div>' +
+    '<p><button type="button" class="sc-exb" data-ex="1">例を1つ見る（損の側）</button></p></div></div>';
+}
+function scrKaku() {
+  return '<div class="sc-grid"><div class="sc-side">' + wsMini(2, 's5') + timerHTML(5) + '</div>' +
+    '<div class="sc-main"><p class="sc-k">ワークシート５（◇４）</p><h2 class="sc-h">話型を使って書こう</h2>' +
+    '<div class="wk"><p>わたしは、東京への集中は（<b>得</b>・<b>損</b>）だと思う。</p><p>根拠は関東（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p>なぜなら、……。</p><p class="wk2">はじめは（　　）だったが、（　　　　）を知って……。</p></div>' +
+    '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">関東①〜④の、具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">得と損の、両方にふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
+    (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">2回目の分布を大きく映す</button></p>' : '') + '</div></div>';
+}
+function renderScreen(s) {
+  document.body.classList.toggle('scron', !!s.screen);
+  if (!s.screen) { scr.hidden = true; scr.innerHTML = ''; return; }
+  scr.innerHTML = s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : scrKaku();
+  scr.hidden = false; scr.scrollTop = 0;
+  scr.classList.remove('enter'); void scr.offsetWidth; if (!reduce) scr.classList.add('enter');
+  if (tmEnd) toggleTimer(0);
+}
+/* ---------- 千代田区の昼と夜（ピクトグラム） ---------- */
+function renderInfo(s) {
+  const el = $('#infocard'); if (!el) return;
+  if (s.id !== 'chiyoda' || !isOpen(s)) { el.hidden = true; return; }
+  const pp = (n, cls) => Array.from({ length: n }, (_, k) => '<svg style="--k:' + k + '" viewBox="-10 -30 20 31" class="' + cls + '"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg>').join('');
+  el.innerHTML = '<p class="ic-h">千代田区にいる人</p>' +
+    '<div class="ic-row n"><span class="ic-l">夜<small>住んでいる人</small></span><span class="ic-p">' + pp(1, 'pn') + '</span><b>約6.7万人</b></div>' +
+    '<div class="ic-row d"><span class="ic-l">昼<small>働く・学ぶ人も</small></span><span class="ic-p">' + pp(17, 'pd') + '<svg style="--k:17" viewBox="-10 -30 20 31" class="pd half"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg></span><b>約117万人</b></div>' +
+    '<p class="ic-f">1人の形＝約6.7万人。昼は夜の約17倍（2020年 国勢調査）</p>';
+  el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+}
+/* ---------- 空の時計（昼と夜） ---------- */
+function updateSky() {
+  const hud = $('#skyhud'); if (!hud) return;
+  const on = STOPS[cur].controls === 'clock' && !document.body.classList.contains('scron');
+  hud.hidden = !on; if (!on) return;
+  const h = state.clock, day = h >= 6 && h < 18, t = day ? (h - 6) / 12 : ((h - 18 + 24) % 24) / 12;
+  const x = 210 - 190 * Math.cos(Math.PI * t), y = 118 - 104 * Math.sin(Math.PI * t);
+  const b = hud.querySelector('.sh-body'); b.className = 'sh-body ' + (day ? 'sun' : 'moon'); b.style.left = (x / 420 * 100) + '%'; b.style.top = (y / 130 * 100) + '%';
+  const ph = h < 5 ? '夜（まだ暗い）' : h < 6.5 ? '夜明け' : h < 10 ? '朝：通勤ラッシュ' : h < 16 ? '昼：都心で仕事中' : h < 17.5 ? '夕方' : h < 20.5 ? '夜：帰宅ラッシュ' : '夜';
+  $('#shTime').textContent = clockText(h); $('#shPhase').textContent = ph;
+  const el = Math.sin(Math.PI * (h - 6) / 12), dayF = clamp((el + 0.15) / 0.5, 0, 1);
+  hud.style.setProperty('--sky', dayF > 0.6 ? 'rgba(80,150,220,.55)' : dayF > 0.15 ? 'rgba(225,130,70,.55)' : 'rgba(10,25,55,.7)');
+}
 /* ---------- 大きく映す（プロジェクター用） ---------- */
 function bigData() {
-  const box = panelBody.querySelector('[data-round]'), round = box ? +box.dataset.round : 1;
+  const box = Q('[data-round]'), round = box ? +box.dataset.round : 1;
   const sum = (x) => x.reduce((p, q) => p + q, 0);
   if (liveCache && sum(liveCache['r' + round])) return { round, a: liveCache['r' + round], g: round === 2 ? liveCache.r1 : null, mv: liveCache.mv, src: '送信' };
   const d = distOf(saved.cls || '21');
@@ -827,7 +1029,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zuka
 const PMHINT = [
   { k: '関東①', p: 'p.234〜239', look: '国会・省庁・大きな会社の本社が、どこにあるか', q: ['それが近くに集まっていると、どんな良いことがある？', 'もし、その場所で何かが起きたら？'] },
   { k: '関東②', p: 'p.240〜241', look: '通勤・通学のようすと、土地や家の値段', q: ['まわりの県から東京へ通えることの良さは？', '朝の電車や家の値段、郊外の住宅地はどうなっている？'] },
-  { k: '関東③', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['会社どうしが近くにあると、何が便利？', '人と情報が集まると、さらに何が集まってくる？'] },
+  { k: '関東③', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['会社どうしが近くにあると、何が便利？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
   { k: '関東④', p: 'p.244〜245、248', look: '東京の近くの農業と、人が減っている村', q: ['大きな東京がすぐそばにあると、農家にとって良いことは？', '若い人はどこへ行く？ 村はどうなっている？'] }
 ];
 function hintHTML(ks) {
@@ -947,9 +1149,7 @@ function renderPanel() {
   if (s.legend) h += '<ul class="legend">' + s.legend + '</ul>';
   if (s.stats) h += '<dl class="stats">' + s.stats().map((x) => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
   if (s.hk !== undefined && state.rev[s.id]) h += '<p class="ws"><span>この時間の「良い面（得）」と「困る面（損）」は何だった？ ワークシート１の＋／－表に書こう</span></p>' + hintHTML([s.hk]);
-  if (s.hintAll) h += hintHTML([0, 1, 2, 3]);
-  if (s.dist) h += SENSEI ? teacherHTML(s.dist) : voteHTML(s.dist);
-  if (s.example) h += '<p><button type="button" class="linkb" data-ex="1" style="margin-left:0">例を1つ見る</button></p><div class="exbox" id="exbox" hidden>例：<span>－ 通勤ラッシュ</span> ← みんなが東京へ通うから ← <span>仕事が東京に集まっているから</span></div>';
+
   if (s.controls === 'sink') h += '<div class="ctl sinkc"><div class="clock"><output id="skY"></output><button type="button" id="skPlay"></button></div><input type="range" id="skR" min="0" max="25" step="0.1" aria-label="年数"><div class="ticks"><span>いま</span><span>5年後</span><span>10年後</span><span>15年後</span><span>20年後</span><span>25年後</span></div><div class="meters"><div><b id="skD"></b><span>沈んだ深さ</span></div><div><b id="skH"></b><span>海面とくらべた地面の高さ</span></div></div></div>';
   if (s.controls === 'world') h += '<button type="button" class="zkb" data-zk="kor"><span>図解</span><em>韓国：ソウルへの集中と、役所が遠くなったえいきょう</em></button><div class="viewsw" role="group" aria-label="見る国"><button type="button" data-view="idn" aria-pressed="' + (state.world === 'idn') + '">インドネシアを見る</button><button type="button" data-view="kor" aria-pressed="' + (state.world === 'kor') + '">韓国を見る</button></div>';
   if (s.voices) h += '<p class="vt">4人の声（例として作った架空の人物です）</p><div class="voices">' + VOICES.map((v) => '<div class="vc"><b>' + v[0] + '</b><p>「' + v[1] + '」</p></div>').join('') + '</div>';
@@ -974,6 +1174,7 @@ function finishPanel(s) {
   panelBody.scrollTop = 0;
   panelBody.classList.remove('enter'); void panelBody.offsetWidth; if (!reduce) panelBody.classList.add('enter');
   $('.plate').style.setProperty('--prog', ((cur + 1) / STOPS.length * 100) + '%');
+  renderScreen(s); renderInfo(s);
   updateDist(); updateSinkUI(); if (SENSEI && $('#lvBody')) { renderLive(); pollLive(true); }
   updateYear(); updateClockUI(); polSum();
   const clkR = $('#clkR'); if (clkR) clkR.value = state.clock;
@@ -990,8 +1191,8 @@ function updateYear() {
 }
 function clockText(h) { const hh = Math.floor(h) % 24, mm = Math.floor((h - Math.floor(h)) * 60 / 5) * 5; return (hh < 12 ? '午前 ' : '午後 ') + (hh % 12 === 0 && hh >= 12 ? 12 : hh % 12) + ':' + String(mm).padStart(2, '0'); }
 function updateClockUI() {
-  const o = $('#clk'); if (!o) return;
-  o.textContent = clockText(state.clock);
+  const o = $('#clk'); if (!o) { updateSky(); return; }
+  o.textContent = clockText(state.clock); updateSky();
   $('#clkPlay').textContent = state.clockPlay ? '止める' : '動かす';
   const f = city ? city.atWork : 0, mv = city ? city.moving : 0;
   $('#mWard').textContent = man(9733276 + (12870173 - 9733276) * f) + '人';
@@ -1006,7 +1207,7 @@ function distHTML(round) {
     '<p class="dsum" id="dsum"></p></div>';
 }
 function updateDist() {
-  const box = panelBody.querySelector('.dist:not(.live)'); if (!box) return;
+  const box = Q('.dist:not(.live)'); if (!box) return;
   const round = +box.dataset.round, d = distOf(saved.cls || '21'), cur2 = d['r' + round], ghost = round === 2 ? d.r1 : null;
   const mx = Math.max(1, ...cur2, ...(ghost || [0]));
   cur2.forEach((v, i) => { $('#df' + i).style.width = (v / mx * 100) + '%'; $('#dn' + i).textContent = v; $('#dg' + i).style.width = ghost ? (ghost[i] / mx * 100) + '%' : '0'; });
@@ -1056,7 +1257,7 @@ function polSum() {
   const on = POLICIES.filter((p) => state.pol[p.k]);
   el.textContent = on.length ? '選んだ対策：' + on.length + 'つ。これで、東京への集中は本当にやわらぐ？ 集中がやわらいだら、東京の便利さやにぎわいはどうなる？ それでもやる？' : 'ボタンをおして、対策をためしてみよう。';
 }
-panelBody.addEventListener('click', (e) => {
+function onUI(e) {
   const y = e.target.closest('[data-yr]'), sh = e.target.closest('[data-share]'), po = e.target.closest('[data-pol]'), an = e.target.closest('[data-ans]');
   if (an && !an.disabled) {
     const s = STOPS[cur], pick = +an.dataset.ans; state.rev[s.id] = { pick }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal();
@@ -1065,12 +1266,18 @@ panelBody.addEventListener('click', (e) => {
     return;
   }
   const dv = e.target.closest('[data-dv]');
-  if (dv) { const d = distOf(saved.cls || '21'), round = +panelBody.querySelector('.dist:not(.live)').dataset.round, arr = d['r' + round], i = +dv.dataset.dv; arr[i] = Math.max(0, arr[i] + (+dv.dataset.dd)); persist(); updateDist(); renderBig(); SFX.count(); return; }
+  if (dv) { const d = distOf(saved.cls || '21'), round = +Q('.dist:not(.live)').dataset.round, arr = d['r' + round], i = +dv.dataset.dv; arr[i] = Math.max(0, arr[i] + (+dv.dataset.dd)); persist(); updateDist(); renderBig(); SFX.count(); return; }
   const cl = e.target.closest('[data-cls]');
-  if (cl) { saved.cls = cl.dataset.cls; persist(); panelBody.querySelectorAll('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === cl.dataset.cls))); updateDist(); liveCache = null; renderLive(); pollLive(true); SFX.tick(); return; }
+  if (cl) { saved.cls = cl.dataset.cls; persist(); QA('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === cl.dataset.cls))); updateDist(); liveCache = null; renderLive(); pollLive(true); SFX.tick(); return; }
   const gt = e.target.closest('[data-go]');
   if (gt) { const i = STOPS.findIndex((x) => x.id === gt.dataset.go); if (i >= 0) go(i); return; }
-  if (e.target.closest('[data-ex]')) { const b = $('#exbox'); if (b) { b.hidden = false; SFX.pop(); } return; }
+  if (e.target.closest('[data-ex]')) { scr.querySelectorAll('.gd-ex').forEach((x, i) => setTimeout(() => x.classList.add('show'), i * 350)); SFX.pop(); return; }
+  const hq = e.target.closest('[data-hq]');
+  if (hq) { const u = $('#hqc-' + hq.dataset.hq); if (u) { u.hidden = !u.hidden; hq.textContent = u.hidden ? 'ヒント' : 'とじる'; if (!u.hidden) SFX.pop(); } return; }
+  const tm = e.target.closest('[data-timer]');
+  if (tm) { toggleTimer(+tm.dataset.timer); return; }
+  const ck = e.target.closest('[data-ck]');
+  if (ck) { ck.setAttribute('aria-pressed', String(ck.getAttribute('aria-pressed') !== 'true')); SFX.tick(); return; }
   const vw = e.target.closest('[data-view]');
   if (vw) { state.world = vw.dataset.view; panelBody.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === vw))); applyStop(STOPS[cur], false); SFX.whoosh(); return; }
   if (e.target.id === 'skPlay') { if (state.sinkYr >= 25) state.sinkYr = 0; state.sinkPlay = !state.sinkPlay; updateSinkUI(); SFX.tick(); return; }
@@ -1083,7 +1290,7 @@ panelBody.addEventListener('click', (e) => {
   const hkb = e.target.closest('[data-hk]');
   if (hkb) { const u = $('#hq' + hkb.dataset.hk); if (u) { u.hidden = !u.hidden; hkb.textContent = u.hidden ? 'ヒントを見る' : 'ヒントをかくす'; if (!u.hidden) SFX.pop(); } return; }
   const nv = e.target.closest('[data-nv]');
-  if (nv) { const r = +panelBody.querySelector('.vote').dataset.round; saved.vote = saved.vote || {}; saved.vote['r' + r] = +nv.dataset.nv; persist(); panelBody.querySelectorAll('[data-nv]').forEach((b) => b.setAttribute('aria-pressed', String(b === nv))); SFX.count(); $('#vMsg').textContent = ''; return; }
+  if (nv) { const r = +Q('.vote').dataset.round; saved.vote = saved.vote || {}; saved.vote['r' + r] = +nv.dataset.nv; persist(); QA('[data-nv]').forEach((b) => b.setAttribute('aria-pressed', String(b === nv))); SFX.count(); $('#vMsg').textContent = ''; return; }
   if (e.target.id === 'vSend') { sendVote(); return; }
   if (e.target.id === 'bigOn') { openBig(); return; }
   if (e.target.id === 'pingB') { pingTest(); return; }
@@ -1102,7 +1309,9 @@ panelBody.addEventListener('click', (e) => {
     const fallback = () => { box.hidden = false; box.value = txt; box.focus(); box.select(); msg.textContent = 'コピーできなかったので、下の文を選んでコピーしてください。'; };
     try { navigator.clipboard.writeText(txt).then(() => { msg.textContent = 'コピーしました。'; }, fallback); } catch (err) { fallback(); }
   }
-});
+}
+panelBody.addEventListener('click', onUI);
+scr.addEventListener('click', onUI);
 panelBody.addEventListener('input', (e) => {
   const t = e.target;
   if (t.dataset.memo) { saved.memo[t.dataset.memo] = t.value; persist(); }
@@ -1167,12 +1376,13 @@ function label(scene, set, text, getPos, dx, dy, cls) {
   const L = { scene, set, el, chip, getPos, on: false }; labels.push(L); return L;
 }
 function sun(scene, pos, box, far) {
-  scene.add(new T.HemisphereLight(0xf2f6f8, 0x8d8a80, 0.55));
+  const hemi = new T.HemisphereLight(0xf2f6f8, 0x8d8a80, 0.55); scene.add(hemi);
   const s = new T.DirectionalLight(0xfff4e2, 1.05);
   s.position.set(pos[0], pos[1], pos[2]); s.castShadow = true;
   const ms = Math.min(window.innerWidth, window.innerHeight) < 700 ? 1024 : 2048; s.shadow.mapSize.set(ms, ms);
   const sc = s.shadow.camera; sc.left = -box; sc.right = box; sc.bottom = -box; sc.top = box; sc.near = 1; sc.far = far;
   s.shadow.bias = -0.0005; s.shadow.normalBias = 0.02; scene.add(s);
+  return { hemi, dir: s };
 }
 function seaPlane(scene, size) {
   const m = new T.Mesh(new T.PlaneGeometry(size, size), mat(COL.sea, { roughness: 0.55 }));
@@ -1396,7 +1606,7 @@ function buildJapan() {
 function buildCity() {
   const scene = new T.Scene();
   scene.background = new T.Color(COL.sky); scene.fog = new T.Fog(lin(COL.sky), 34, 80);
-  sun(scene, [-16, 26, 14], 22, 80);
+  const LT = sun(scene, [-16, 26, 14], 22, 80);
   seaPlane(scene, 140);
   const LON0 = 139.76, LAT0 = 35.68, KXm = 90.4, KZm = 111.0, VE = 4.5 / 1000;    // 1 unit = 1 km; heights x4.5
   const cx = (lon) => (lon - LON0) * KXm, cz = (lat) => -(lat - LAT0) * KZm;
@@ -1553,6 +1763,29 @@ function buildCity() {
   const hiM = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }); hiM.color.copy(lin(0xe8b4b8));
   wardMeshes.filter((w) => toshin3.indexOf(w.name) >= 0).forEach((w) => { const m = extrude(w.rings, 0.004, hiM); m.position.y = WARD_Y + 0.002; m.renderOrder = 1; scene.add(m); });
 
+  /* ---- 千代田区の昼と夜：人の数の柱 ---- */
+  const popG = new T.Group(); popG.visible = false; scene.add(popG);
+  const pX = cx(139.7536), pZ = cz(35.6938), NH = 0.16, DH = NH * 17.5;
+  const pcol = (hex, dx) => { const m = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 1, 40), new T.MeshStandardMaterial({ color: lin(hex), roughness: 0.45, transparent: true, opacity: 0.93 })); m.position.set(pX + dx, 0, pZ); m.castShadow = true; popG.add(m); return m; };
+  const colN = pcol(0x2f6fb3, -0.48), colD = pcol(0xe08a00, 0.48);
+  let popT = 0, curN = 0.001, curD = 0.001;
+  const setCol = (m, hh) => { m.scale.set(1, Math.max(0.001, hh), 1); m.position.y = WARD_Y + hh / 2; };
+  label('city', 'pop', '夜：約6.7万人', () => new T.Vector3(pX - 0.48, WARD_Y + curN + 0.05, pZ), -70, -24, 'hot');
+  label('city', 'pop', '昼：約117万人（夜の約17倍）', () => new T.Vector3(pX + 0.48, WARD_Y + curD + 0.05, pZ), 50, -30, 'hot big');
+  /* ---- 空の色（昼と夜） ---- */
+  const SKY_D = new T.Color(COL.sky), SKY_N = new T.Color(0x0e1b33), SKY_E = new T.Color(0xf0a467), skyC = new T.Color();
+  const bmat = bmesh.material, WIN = lin(0xffcf7a), DIRW = new T.Color(0xfff4e2), DIRE = new T.Color(0xffa060);
+  function daylight(h) {
+    const el = Math.sin(Math.PI * (h - 6) / 12), dayF = clamp((el + 0.12) / 0.45, 0, 1);
+    const dusk = (h > 4.5 && h < 20) ? Math.max(0, 1 - Math.abs(el) / 0.3) : 0;
+    skyC.copy(SKY_N).lerp(SKY_D, dayF).lerp(SKY_E, dusk * 0.6);
+    scene.background.copy(skyC); scene.fog.color.copy(skyC).convertSRGBToLinear();
+    LT.hemi.intensity = 0.1 + 0.45 * dayF; LT.dir.intensity = 0.06 + 0.99 * dayF; LT.dir.color.copy(DIRW).lerp(DIRE, dusk * 0.7);
+    const a = Math.PI * clamp((h - 6) / 12, 0, 1); LT.dir.position.set(-Math.cos(a) * 28, 5 + Math.sin(a) * 22, 14);
+    bmat.emissive.copy(WIN); bmat.emissiveIntensity = (1 - dayF) * 0.55;
+  }
+  function daylightReset() { scene.background.copy(SKY_D); scene.fog.color.copy(lin(COL.sky)); LT.hemi.intensity = 0.55; LT.dir.intensity = 1.05; LT.dir.color.copy(DIRW); LT.dir.position.set(-16, 26, 14); bmat.emissiveIntensity = 0; }
+
   /* ---- labels ---- */
   const L = (set, text, lon, lat, y, dx, dy, cls) => label('city', set, text, () => V(lon, lat, y), dx, dy, cls);
   L('term', '東京駅', 139.7671, 35.6812, 0.3, 50, 30, 'hot'); L('term', '新宿', 139.7005, 35.6909, 0.8, -50, -36); L('term', '渋谷', 139.7016, 35.658, 0.4, -50, 20);
@@ -1594,10 +1827,15 @@ function buildCity() {
   const xz = [0, 0];
   const api = {
     key: 'city', scene, atWork: 0, moving: 0,
-    configure(c) { cfg = Object.assign({}, c); CM.p.visible = !!c.commute; qG.visible = !!c.quake; hiT = c.toshin ? 0.55 : 0; if (!c.quake) bG.position.set(0, 0, 0); if (c.commute) { state.clock = 5; state.clockPlay = !reduce; const r = $('#clkR'); if (r) r.value = 5; } },
+    configure(c) { cfg = Object.assign({}, c); popG.visible = !!c.pop; popT = performance.now(); if (!c.commute) daylightReset(); CM.p.visible = !!c.commute; qG.visible = !!c.quake; hiT = c.toshin ? 0.55 : 0; if (!c.quake) bG.position.set(0, 0, 0); if (c.commute) { state.clock = 5; state.clockPlay = !reduce; const r = $('#clkR'); if (r) r.value = 5; } },
     update(dt) {
       t += dt;
       hiV = approach(hiV, hiT, 3, dt); hiM.opacity = hiV;
+      if (cfg.pop) {
+        const pt = (performance.now() - popT) / 1000, e = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+        curN = NH * e(pt / 0.8); curD = Math.max(curN, DH * e((pt - 1.0) / 1.8)); setCol(colN, curN); setCol(colD, curD);
+      }
+      if (cfg.commute) daylight(state.clock);
       if (cfg.commute) {
         if (state.clockPlay && dt > 0) { state.clock += dt * 1.1; if (state.clock > 24) state.clock = 4; const r = $('#clkR'); if (r) r.value = state.clock; }
         const h = state.clock; let work = 0, mov = 0;
