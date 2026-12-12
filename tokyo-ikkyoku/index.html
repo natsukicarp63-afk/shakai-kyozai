@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>東京一極集中 3Dツアー</title>
-<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。インドネシアの地図とジャカルタの地盤沈下の断面模型から始まり、関東①〜④のふりかえりクイズで＋／－表をつくり、東京への集中が得か損かを判断して、ゆさぶりと韓国の例を経てまとめる。駅をたどる路線図のように進む。">
+<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。インドネシアの地図とジャカルタの地盤沈下の断面模型から始まり、これまでの関東の学習をクイズでふりかえって＋／－表をつくり、東京への集中が得か損かを判断して、ゆさぶりと韓国の例を経てまとめる。駅をたどる路線図のように進む。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -445,7 +445,7 @@ body.scron #labels, body.scron #tip { display: none; }
 .sc-tab th, .sc-tab td { padding: 12px 14px; border-top: 1px solid #c9cfd6; vertical-align: top; text-align: left; }
 .sc-tab tr:first-child th { border-top: 0; font-size: 18px; background: #f3f5f7; }
 .sc-tab th.p { color: #b3172f; } .sc-tab th.m { color: #1f5a99; }
-.sc-tab td { border-left: 1px solid #c9cfd6; width: 38%; }
+.sc-tab td { border-left: 1px solid #c9cfd6; width: 37%; } .sc-tab th:first-child { width: 26%; }
 .sc-tab th b { display: block; font-size: 18px; color: var(--l1); }
 .sc-tab th small { display: block; font-size: 12px; color: var(--soft); font-weight: 400; } .sc-tab th small.lk { margin-top: 4px; font-size: 13px; color: var(--ink); font-weight: 700; line-height: 1.45; }
 .sc-write { display: block; min-height: 38px; padding: 8px; border: 2px dashed #c9cfd6; border-radius: 8px; color: #9aa3ad; font-size: 13px; font-weight: 700; text-align: center; }
@@ -617,7 +617,7 @@ const change = (i) => POP[2020][i] / POP[1960][i] - 1;
 const DOWN = POP[2020].filter((v, i) => v < POP[1960][i]).length;
 
 /* ---------- the tour ---------- */
-const LINES = { s: { name: '導入', c: '#5b6470', hex: '#5b6470' }, a: { name: 'ふりかえる（関東①〜④）', c: 'var(--l1)', hex: '#e60012' }, b: { name: '判断する', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'ゆさぶる・まとめる', c: 'var(--l3)', hex: '#e08a00' } };
+const LINES = { s: { name: '導入', c: '#5b6470', hex: '#5b6470' }, a: { name: 'ふりかえる（これまでの関東）', c: 'var(--l1)', hex: '#e60012' }, b: { name: '判断する', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'ゆさぶる・まとめる', c: 'var(--l3)', hex: '#e08a00' } };
 const sw = (c, t) => '<li><span class="sw" style="background:' + c + '"></span>' + t + '</li>';
 const SHARES = [
   { k: 'pop', t: '人口', v: 0.111, src: '2020年 国勢調査' },
@@ -654,9 +654,9 @@ const STOPS = [
     ws: 'ワークシートの「今日の問い」を確かめよう'
   },
   {
-    id: 'chiyoda', line: 'a', short: '関東①', scene: 'city', title: '答え：約17倍。国の中心が千代田区に集まる',
+    id: 'chiyoda', line: 'a', short: '千代田区', scene: 'city', title: '答え：約17倍。国の中心が千代田区に集まる',
     cam: { t: [-0.7, 0.8, -1.1], r: 15.5, th: 1.32, ph: 0.92 }, labels: ['toshin', 'pop'], preLabels: ['term'],
-    quiz: { q: '関東①のふりかえり。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2, hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
+    quiz: { q: 'プリント㉒「千代田区の昼と夜」のふりかえり。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2, hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
     unlock: ['k1p', 'k1m'],
     pre: {},
     city: { toshin: true, pop: true },
@@ -665,9 +665,9 @@ const STOPS = [
     hk: 0
   },
   {
-    id: 'tsukin', line: 'a', short: '関東②', scene: 'city', title: '答え：約336万人。毎朝、都心へ流れこむ',
+    id: 'tsukin', line: 'a', short: '大都市圏', scene: 'city', title: '答え：約336万人。毎朝、都心へ流れこむ',
     cam: { t: [-1.5, 0, 1.5], r: 30, th: 1.48, ph: 0.82 }, labels: ['edge', 'term'], preLabels: ['term'], controls: 'clock',
-    quiz: { q: '関東②のふりかえり。ほかの県から東京都へ、毎日通勤・通学してくる人は？', ch: ['約34万人', '約336万人', '約3360万人'], a: 1, hint: '神奈川県からだけで、約128万人。' },
+    quiz: { q: 'プリント㉓「東京大都市圏の広がり」のふりかえり。ほかの県から東京都へ、毎日通勤・通学してくる人は？', ch: ['約34万人', '約336万人', '約3360万人'], a: 1, hint: '神奈川県からだけで、約128万人。' },
     unlock: ['k2p', 'k2m1', 'k2m2', 'k2m3'],
     pre: {},
     city: { commute: true },
@@ -675,9 +675,9 @@ const STOPS = [
     hk: 1
   },
   {
-    id: 'kaisha', line: 'a', short: '関東③', scene: 'japan', title: '答え：約5割。会社と情報は、人口以上に東京に集まる',
+    id: 'kaisha', line: 'a', short: '本社・情報', scene: 'japan', title: '答え：約5割。会社と情報は、人口以上に東京に集まる',
     cam: { t: [1.75, 2.8, 0.3], r: 16, th: 1.5, ph: 1.05 }, labels: ['vessel'], preLabels: ['vessel'], controls: 'share',
-    quiz: { q: '関東③のふりかえり。株を売り買いできる大きな会社（上場企業）。本社が東京都にあるのは、全体のどれくらい？', ch: ['約1割', '約3割', '約5割', '約8割'], a: 2, hint: '東京都の人口は日本の約11%。それより多い？ 少ない？' },
+    quiz: { q: 'プリント㉔「東京に集まる本社と情報」のふりかえり。株を売り買いできる大きな会社（上場企業）。本社が東京都にあるのは、全体のどれくらい？', ch: ['約1割', '約3割', '約5割', '約8割'], a: 2, hint: '東京都の人口は日本の約11%。それより多い？ 少ない？' },
     unlock: ['k3p1', 'k3p2'],
     pre: { mode: 'low', color: 'tokyo', vessel: 'empty' },
     japan: { mode: 'low', color: 'tokyo', vessel: 'hq' },
@@ -685,9 +685,9 @@ const STOPS = [
     hk: 2
   },
   {
-    id: 'chiho', line: 'a', short: '関東④', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
+    id: 'chiho', line: 'a', short: '山間部', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
     cam: { t: [0.8, 0, 0.8], r: 28, th: 1.45, ph: 0.75 }, labels: ['jchange'], preLabels: [],
-    quiz: { q: '関東④のふりかえり。2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2, hint: '東京圏の人口の割合は、60年でどうなっていた？' },
+    quiz: { q: 'プリント㉕「東京の近くの農業と山間部」のふりかえり。2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2, hint: '東京圏の人口の割合は、60年でどうなっていた？' },
     unlock: ['k4p', 'k4m1', 'k4m2'],
     pre: { mode: 'pop', yr: 2020, color: 'ken' },
     japan: { mode: 'pop', yr: 2020, color: 'change', flows: 'migrate' },
@@ -699,7 +699,7 @@ const STOPS = [
     id: 'hyou', line: 'b', short: '表にまとめる', scene: 'japan', title: 'まず、ワークシートの表にまとめよう',
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
     japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'hyou',
-    body: '<p>関東①〜④で学んだ「良い面（得）」と「困る面（損）」を、教科書とノートで調べて、ワークシート<b class="k">１</b>の表に書こう。</p><p class="hint">右の表は、ワークシートと同じ形です。こまったら「ヒント」をおそう。答えは出ません。</p>',
+    body: '<p>これまでの関東の学習（プリント㉒〜㉕）でわかった「良い面（得）」と「困る面（損）」を、教科書とノートで調べて、ワークシート<b class="k">１</b>の表に書こう。</p><p class="hint">右の表は、ワークシートと同じ形です。こまったら「ヒント」をおそう。答えは出ません。</p>',
     ws: 'ワークシート１の表に書こう（10分）'
   },
   {
@@ -708,7 +708,7 @@ const STOPS = [
     japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'vote', dist: 1,
     body: ASK + '<p>表を見なおして、得と損のどちらが大きいと思うか決めよう。右の数直線から1つえらんで「送る」。まわりは見ないで、自分で決めよう。</p>',
     ws: 'ワークシート２の数直線に○をつけて、◇１に根拠を書こう',
-    after: '<p class="hint">話型：根拠は関東（　）で学んだ（　）。</p>'
+    after: '<p class="hint">話型：根拠は、プリント（　）で学んだ（　　）。</p>'
   },
   {
     id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得の理由と損の理由。原因をたどると？',
@@ -777,17 +777,17 @@ const STOPS = [
   }
 ];
 const PM = [
-  { id: 'k1p', s: '+', t: '国会・役所・会社など国の中心が集まり、便利', k: '関東①', p: 'p.234〜239' },
-  { id: 'k1m', s: '-', t: '国の大事な機能が一か所に集まっている', k: '関東①', p: 'p.234〜239' },
-  { id: 'k2p', s: '+', t: '鉄道で、まわりの県からも通える', k: '関東②', p: 'p.240〜241' },
-  { id: 'k2m1', s: '-', t: '通勤ラッシュ', k: '関東②', p: 'p.240〜241' },
-  { id: 'k2m2', s: '-', t: '土地や家賃が高い', k: '関東②', p: 'p.240〜241' },
-  { id: 'k2m3', s: '-', t: '郊外の住宅地で高齢化が進む', k: '関東②', p: 'p.240〜241' },
-  { id: 'k3p1', s: '+', t: '仕事や情報が集まる', k: '関東③', p: 'p.242〜243' },
-  { id: 'k3p2', s: '+', t: '会社どうしが近い（集まるから、さらに集まる）', k: '関東③', p: 'p.242〜243' },
-  { id: 'k4p', s: '+', t: '近郊農業で、新鮮な野菜がすぐ届く', k: '関東④', p: 'p.244〜245' },
-  { id: 'k4m1', s: '-', t: '山間部から人がいなくなる', k: '関東④', p: 'p.244〜245、248' },
-  { id: 'k4m2', s: '-', t: '地方から若い人が出ていく', k: '関東④', p: 'p.244〜245、248' }
+  { id: 'k1p', s: '+', t: '国会・役所・会社など国の中心が集まり、便利', k: 'プリント㉒', p: 'p.234〜239' },
+  { id: 'k1m', s: '-', t: '国の大事な機能が一か所に集まっている', k: 'プリント㉒', p: 'p.234〜239' },
+  { id: 'k2p', s: '+', t: '鉄道で、まわりの県からも通える', k: 'プリント㉓', p: 'p.240〜241' },
+  { id: 'k2m1', s: '-', t: '通勤ラッシュ', k: 'プリント㉓', p: 'p.240〜241' },
+  { id: 'k2m2', s: '-', t: '土地や家賃が高い', k: 'プリント㉓', p: 'p.240〜241' },
+  { id: 'k2m3', s: '-', t: '郊外の住宅地で高齢化が進む', k: 'プリント㉓', p: 'p.240〜241' },
+  { id: 'k3p1', s: '+', t: '仕事や情報が集まる', k: 'プリント㉔', p: 'p.242〜243' },
+  { id: 'k3p2', s: '+', t: '人や情報が集まり、新しい仕事が生まれる', k: 'プリント㉔', p: 'p.242〜243' },
+  { id: 'k4p', s: '+', t: '近郊農業で、新鮮な野菜がすぐ届く', k: 'プリント㉕', p: 'p.244〜245' },
+  { id: 'k4m1', s: '-', t: '山間部から人がいなくなる', k: 'プリント㉕', p: 'p.244〜245、248' },
+  { id: 'k4m2', s: '-', t: '地方から若い人が出ていく', k: 'プリント㉕', p: 'p.244〜245、248' }
 ];
 /* ---------- Chromebookからの判断（数直線）の集計 ---------- */
 // 学校のGoogleアカウントにある Apps Script（記録係）へ送る。名前や番号は送らない。
@@ -927,8 +927,8 @@ function scrGenin() {
 function scrKaku() {
   return '<div class="sc-grid"><div class="sc-side">' + wsMini(2, 's5') + timerHTML(5) + '</div>' +
     '<div class="sc-main"><p class="sc-k">ワークシート５（◇４）</p><h2 class="sc-h">話型を使って書こう</h2>' +
-    '<div class="wk"><p>わたしは、東京への集中は（<b>得</b>・<b>損</b>）だと思う。</p><p>根拠は関東（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p>なぜなら、……。</p><p class="wk2">はじめは（　　）だったが、（　　　　）を知って……。</p></div>' +
-    '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">関東①〜④の、具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">得と損の、両方にふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
+    '<div class="wk"><p>わたしは、東京への集中は（<b>得</b>・<b>損</b>）だと思う。</p><p>根拠は、プリント（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p>なぜなら、……。</p><p class="wk2">はじめは（　　）だったが、（　　　　）を知って……。</p></div>' +
+    '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">これまでのプリントの、具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">得と損の、両方にふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
     (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">2回目の分布を大きく映す</button></p>' : '') + '</div></div>';
 }
 function renderScreen(s) {
@@ -1027,10 +1027,10 @@ function openZukai() {
 function closeZukai() { const z = $('#zukai'); if (!z) return; z.classList.remove('on'); setTimeout(() => { z.hidden = true; }, 250); const b = panelBody.querySelector('[data-zk]'); if (b) b.focus(); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zukai') && !$('#zukai').hidden) closeZukai(); });
 const PMHINT = [
-  { k: '関東①', p: 'p.234〜239', look: '国会・省庁・大きな会社の本社が、どこにあるか', q: ['それが近くに集まっていると、どんな良いことがある？', 'もし、その場所で何かが起きたら？'] },
-  { k: '関東②', p: 'p.240〜241', look: '通勤・通学のようすと、土地や家の値段', q: ['まわりの県から東京へ通えることの良さは？', '朝の電車や家の値段、郊外の住宅地はどうなっている？'] },
-  { k: '関東③', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['会社どうしが近くにあると、何が便利？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
-  { k: '関東④', p: 'p.244〜245、248', look: '東京の近くの農業と、人が減っている村', q: ['大きな東京がすぐそばにあると、農家にとって良いことは？', '若い人はどこへ行く？ 村はどうなっている？'] }
+  { k: '㉒ 千代田区の昼と夜', p: 'p.234〜239', look: '国会・省庁・大きな会社の本社が、どこにあるか', q: ['それが近くに集まっていると、どんな良いことがある？', 'もし、その場所で何かが起きたら？'] },
+  { k: '㉓ 東京大都市圏の広がり', p: 'p.240〜241', look: '通勤・通学のようすと、土地や家の値段', q: ['まわりの県から東京へ通えることの良さは？', '朝の電車や家の値段、郊外の住宅地はどうなっている？'] },
+  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['人や情報が集まると、どんな新しい仕事が生まれる？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
+  { k: '㉕ 東京の近くの農業と山間部', p: 'p.244〜245、248', look: '東京の近くの農業と、人が減っている村', q: ['大きな東京がすぐそばにあると、農家にとって良いことは？', '若い人はどこへ行く？ 村はどうなっている？'] }
 ];
 function hintHTML(ks) {
   return '<div class="hints">' + ks.map((k) => { const x = PMHINT[k]; return '<div class="hcard"><p class="hk"><b>' + x.k + '</b><span>教科書 ' + x.p + '</span></p><p class="hl">見るところ：' + x.look + '</p><button type="button" class="linkb" data-hk="' + k + '" style="margin-left:0">ヒントを見る</button><ul class="hq" id="hq' + k + '" hidden>' + x.q.map((q) => '<li>' + q + '</li>').join('') + '</ul></div>'; }).join('') + '</div>';
@@ -1092,7 +1092,7 @@ let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {
 saved.op = saved.op || {}; saved.memo = saved.memo || {}; saved.essay = saved.essay || {}; saved.ui = saved.ui || {}; saved.pick = saved.pick || []; saved.cause = saved.cause || {}; saved.own = saved.own || [];
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* this browser keeps nothing; the page still works */ } };
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ESSAY = [['claim', 'わたしは、東京への集中は（得・損）だと思う。'], ['r1', '根拠は関東（　）で学んだ（　）。教科書のページも書こう'], ['r2', 'そう考えた理由（得と損の原因にもふれられると、なおよい）'], ['moved', 'ゆさぶりのあと、考えは動いた？ 動いた（動かなかった）理由']];
+const ESSAY = [['claim', 'わたしは、東京への集中は（得・損）だと思う。'], ['r1', '根拠は、プリント（　）で学んだ（　）。教科書のページも書こう'], ['r2', 'そう考えた理由（得と損の原因にもふれられると、なおよい）'], ['moved', 'ゆさぶりのあと、考えは動いた？ 動いた（動かなかった）理由']];
 function opinionUI(key) {
   const o = saved.op[key] || {};
   let h = '<div class="op"><p class="opq">' + (key === 'pre' ? '東京への集中は、日本にとって得？ 損？（1回目）' : 'もう一度。東京への集中は、日本にとって得？ 損？（2回目）') + '</p><div class="scale" role="group" aria-label="考え">' +
