@@ -541,7 +541,7 @@ body.scron #labels, body.scron #tip { display: none; }
 @media (prefers-reduced-motion: reduce) { #wipe, .segm button i, #stop.enter > *, .choices button, #toast, .pmi.new { transition: none; animation: none !important; } }
 </style>
 
-<div id="loader"><div class="lcard"><p class="lk">中学2年 地理　関東地方　第5時</p><h2>東京一極集中<br>3Dツアー</h2><p class="lq">東京への集中は、日本にとって得か損か。</p><ol class="lhow"><li><b>地図</b>を見る<small>ドラッグで回す・指で広げると大きく</small></li><li><b>クイズ</b>に答える<small>左の画面。わからなければヒント</small></li><li><b>ワークシート</b>に書く<small>✎ のマークが出たら</small></li></ol><div class="lbar"><i id="lprog"></i></div><p id="lmsg">地図を読みこんでいます…</p><button type="button" id="lstart" disabled>はじめる</button></div></div>
+<div id="loader"><div class="lcard"><p class="lk">中学2年 地理　関東地方　第4時</p><h2>東京一極集中<br>3Dツアー</h2><p class="lq">東京への集中は、日本にとって得か損か。</p><ol class="lhow"><li><b>地図</b>を見る<small>ドラッグで回す・指で広げると大きく</small></li><li><b>クイズ</b>に答える<small>左の画面。わからなければヒント</small></li><li><b>ワークシート</b>に書く<small>✎ のマークが出たら</small></li></ol><div class="lbar"><i id="lprog"></i></div><p id="lmsg">地図を読みこんでいます…</p><button type="button" id="lstart" disabled>はじめる</button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="app">
   <div id="view">
@@ -720,19 +720,19 @@ const STOPS = [
   {
     id: 'chiho', line: 'a', short: '山間部', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
     cam: { t: [0.8, 0, 0.8], r: 28, th: 1.45, ph: 0.75 }, labels: ['jchange'], preLabels: [],
-    quiz: { q: 'プリント㉕「東京の近くの農業と山間部」のふりかえり。2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2, hint: '東京圏の人口の割合は、60年でどうなっていた？' },
+    quiz: { q: 'プリント㉔「東京に集まる本社と情報」のふりかえり（東京のまわりの農村と山村）。2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2, hint: '東京圏の人口の割合は、60年でどうなっていた？' },
     unlock: ['k4p', 'k4m1', 'k4m2'],
     pre: { mode: 'pop', yr: 2020, color: 'ken' },
     japan: { mode: 'pop', yr: 2020, color: 'change', flows: 'migrate' },
     body: '<p>東京圏への転入超過は12万3534人（2025年）。その多くは20〜24歳です。色は1960年から2020年の人口の変化で、青い県は人口が減りました（47都道府県のうち' + DOWN + '県）。東京のすぐそばの山間部にも、人が減っているところがあります。</p>',
     legend: sw('#d7263d', '人口が増えた') + sw('#2f6fb3', '人口が減った'),
-    hk: 3
+    hk: 2
   },
   {
     id: 'hyou', line: 'b', short: '表にまとめる', scene: 'japan', title: 'まず、ワークシートの表にまとめよう',
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
     japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'hyou',
-    body: '<p>これまでの関東の学習（プリント㉒〜㉕）でわかった「良い面（得）」と「困る面（損）」を、教科書とノートで調べて、ワークシート<b class="k">１</b>の表に書こう。</p><p class="hint">右の表は、ワークシートと同じ形です。こまったら「ヒント」をおそう。答えは出ません。</p>',
+    body: '<p>これまでの関東の学習（プリント㉒〜㉔）でわかった「良い面（得）」と「困る面（損）」を、教科書とノートで調べて、ワークシート<b class="k">１</b>の表に書こう。</p><p class="hint">右の表は、ワークシートと同じ形です。こまったら「ヒント」をおそう。答えは出ません。</p>',
     ws: 'ワークシート１の表に書こう（10分）'
   },
   {
@@ -740,8 +740,8 @@ const STOPS = [
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
     japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'vote', dist: 1,
     body: ASK + '<p>表を見なおして、得と損のどちらが大きいと思うか決めよう。右の数直線から1つえらんで「送る」。まわりは見ないで、自分で決めよう。</p>',
-    ws: 'ワークシート２の数直線に○をつけて、◇１に根拠を書こう',
-    after: '<p class="hint">話型：根拠は、プリント（　）で学んだ（　　）。</p>'
+    ws: 'ワークシート２の数直線に○をつけよう。理由は書かずに、となりの人に話そう',
+    after: '<p class="hint">話すときの話型：根拠は、プリント（　）で学んだ（　　）。</p>'
   },
   {
     id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得も損も、もとをたどると同じ',
@@ -756,7 +756,7 @@ const STOPS = [
     body: '<p class="tag">学級の判断が「得」に多いとき</p><p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
     stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']],
     yusaburi: ['建物がこわれなくても、電気や交通が止まったら、国の仕事や会社はどうなる？', '「得」が大きいほど、止まったときの「損」はどうなる？'],
-    ws: 'ワークシート３に、考えたことをメモしよう',
+    ws: '班で話そう（書かなくてよい）',
     after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>'
   },
   {
@@ -765,7 +765,7 @@ const STOPS = [
     japan: { mode: 'low', color: 'tokyo', flows: 'spread' },
     body: '<p class="tag">学級の判断が「損」に多いとき</p><p>東京に集まっている役所や会社を、全国に分けてしまったとしたら。地図の光は、そのイメージです。</p>',
     yusaburi: ['会社どうしが近いから生まれていた便利さは、どうなる？', '分けたら、東京に住む人、地方に住む人、それぞれにとってどう変わる？'],
-    ws: 'ワークシート３に、考えたことをメモしよう'
+    ws: '班で話そう（書かなくてよい）'
   },
   {
     id: 'sekai', line: 'c', short: '世界', scene: 'asia', title: 'インドネシアは首都ごと移す。韓国は役所を移した。日本はどうする？',
@@ -777,7 +777,7 @@ const STOPS = [
     cam: { t: [9.6, 0, -21.0], r: 15, th: 1.5, ph: 0.8 }, labels: ['korBase', 'korMove', 'cKor'], asia: { focus: 'kor', move: true },
     body: '<div class="two"><div><b>インドネシア：首都ごと移す</b><p>ジャカルタからヌサンタラへ（直線で約1200km）。2019年に計画を決め、建設中。正式な首都は、まだジャカルタ。</p></div><div><b>韓国：役所を移した</b><p>首都圏に人口の約半分（約51%）。ソウルの南、約120kmの<b class="k">世宗市</b>へ、2012〜2021年に省庁の多く（公務員約1万4700人）が移った。国会などはソウルに残り、行き来の負担が指摘されている。</p></div></div><p>韓国は2026年10月、外交部や国防部など44の機関・約1万人を、2031年ごろまでにさらに世宗へ移す方針を決めました。国会の世宗議事堂も2033年の完成を予定しています。</p>',
     yusaburi: ['一か所に集まっていることで困らないためには、どうしておけばよいだろう？（班で）'],
-    ws: 'ワークシート３の◇２に、班の考えを書こう'
+    ws: '班で話そう（書かなくてよい）。プリントの資料３も見よう'
   },
   {
     id: 'nikai', line: 'c', short: '2回目の判断', scene: 'city', title: 'もう一度、判断しよう',
@@ -791,7 +791,7 @@ const STOPS = [
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
     city: { overview: true }, screen: 'kaku',
     body: '<p>今日の問いに、話型を使って<b class="k">ノート</b>に答えよう。書けたら、右のチェックで確かめよう。</p>',
-    ws: 'ノートに書こう（◇３・5分）',
+    ws: 'ノートに書こう（◇１・15分）。今日いちばん大事な時間です',
     after: '<p class="hint">次の時間から東北地方。副首都メモに「東京と一緒に止まらないか」を加えて考えていこう。</p><p class="hint"><button type="button" class="linkb" data-clear="1" style="margin-left:0">このパソコンの記録を消す（クイズの答え・学級の分布）</button></p>' +
       '<details class="src"><summary>資料の出典</summary><ul>' +
       '<li><a href="https://www.stat.go.jp/data/kokusei/2020/">総務省「令和2年国勢調査」</a>（都道府県の人口は各回の国勢調査。1960年の沖縄は琉球政府の調査）</li>' +
@@ -816,9 +816,9 @@ const PM = [
   { id: 'k2m3', s: '-', t: '郊外の住宅地で高齢化が進む', k: 'プリント㉓', p: 'p.240〜241' },
   { id: 'k3p1', s: '+', t: '仕事や情報が集まる', k: 'プリント㉔', p: 'p.242〜243' },
   { id: 'k3p2', s: '+', t: '人や情報が集まり、新しい仕事が生まれる', k: 'プリント㉔', p: 'p.242〜243' },
-  { id: 'k4p', s: '+', t: '近郊農業で、新鮮な野菜がすぐ届く', k: 'プリント㉕', p: 'p.244〜245' },
-  { id: 'k4m1', s: '-', t: '山間部から人がいなくなる', k: 'プリント㉕', p: 'p.244〜245、248' },
-  { id: 'k4m2', s: '-', t: '地方から若い人が出ていく', k: 'プリント㉕', p: 'p.244〜245、248' }
+  { id: 'k4p', s: '+', t: '近郊農業で、新鮮な野菜がすぐ届く', k: 'プリント㉔', p: 'p.244〜245' },
+  { id: 'k4m1', s: '-', t: '山間部から人がいなくなる', k: 'プリント㉔', p: 'p.244〜245、248' },
+  { id: 'k4m2', s: '-', t: '地方から若い人が出ていく', k: 'プリント㉔', p: 'p.244〜245、248' }
 ];
 /* ---------- Chromebookからの判断（数直線）の集計 ---------- */
 // 学校のGoogleアカウントにある Apps Script（記録係）へ送る。名前や番号は送らない。
@@ -911,13 +911,13 @@ function renderLive() {
 /* ---------- 画面いっぱいの「ステップ」画面（ワークシートと対応） ---------- */
 function wsMini(page, hl) {
   const B = (k, cls, inner) => '<div class="wm-b ' + cls + (hl === k ? ' hl' : '') + '">' + (hl === k ? '<span class="wm-here">いまここ</span>' : '') + inner + '</div>';
-  let h = '<div class="wm"><p class="wm-cap">プリント㉖　' + page + 'ページ目</p><div class="wm-page"><div class="wm-head"></div>';
+  let h = '<div class="wm"><p class="wm-cap">プリント㉕　' + page + 'ページ目</p><div class="wm-page"><div class="wm-head"></div>';
   if (page === 1) h += '<div class="wm-q">東京への集中は、日本にとって得か損か</div>' +
-    B('s1', 'wm-tab', '<b>１　＋／－表</b><span class="wm-rows"><i></i><i></i><i></i><i></i></span>') +
+    B('s1', 'wm-tab', '<b>１　＋／－表</b><span class="wm-rows"><i></i><i></i><i></i></span>') +
     B('r1', 'wm-chart', '<b>資料１</b><span class="wm-bars"><i style="width:18%"></i><i style="width:40%"></i><i style="width:45%"></i><i style="width:80%"></i><i style="width:95%"></i></span>') +
-    B('s2', 'wm-nl', '<b>２　1回目の判断</b><em>1　2　3　4　5</em><span class="wm-box"></span>');
-  else h += B('s3', 'wm-yusa', '<b>３　ゆさぶり</b><span class="wm-two"><i></i><i></i></span><span class="wm-bars"><i style="width:100%"></i><i style="width:100%"></i><i style="width:100%"></i></span><span class="wm-box"></span>') +
-    B('s4', 'wm-nl', '<b>４　2回目の判断</b><em>1　2　3　4　5</em><span class="wm-ck">◇３はノートへ</span>');
+    B('s2', 'wm-nl', '<b>２　1回目の判断</b><em>1　2　3　4　5</em>');
+  else h += B('s3', 'wm-yusa', '<b>３　ゆさぶり（話す）</b><span class="wm-bars"><i style="width:100%"></i><i style="width:100%"></i><i style="width:100%"></i></span>') +
+    B('s4', 'wm-nl', '<b>４　2回目の判断</b><em>1　2　3　4　5</em><span class="wm-ck">◇１はノートへ</span>');
   return h + '</div></div>';
 }
 function timerHTML(min) { return '<div class="sc-timer"><button type="button" class="tmb" data-timer="' + (min * 60) + '">タイマー ' + min + '分</button><output class="tmo"></output></div>'; }
@@ -963,8 +963,8 @@ function gxShow(n) {
   const c = $('#gxN'); if (c) c.textContent = gxStep + ' / 5';
 }
 function scrKaku() {
-  return '<div class="sc-grid"><div class="sc-side"><div class="wm"><p class="wm-cap">ノート</p><div class="nb-page"><span class="wm-here">ここに書く</span><b>◇３　東京への集中は、日本にとって得か損か</b><i></i><i></i><i></i><i></i><i></i><i></i></div></div>' + timerHTML(5) + '</div>' +
-    '<div class="sc-main"><p class="sc-k">ノート（◇３）</p><h2 class="sc-h">話型を使って、ノートに書こう</h2>' +
+  return '<div class="sc-grid"><div class="sc-side"><div class="wm"><p class="wm-cap">ノート</p><div class="nb-page"><span class="wm-here">ここに書く</span><b>◇１　東京への集中は、日本にとって得か損か</b><i></i><i></i><i></i><i></i><i></i><i></i></div></div>' + timerHTML(15) + '</div>' +
+    '<div class="sc-main"><p class="sc-k">ノート（◇１）　今日いちばん大事な時間</p><h2 class="sc-h">話型を使って、ノートに書こう</h2>' +
     '<div class="wk"><p>わたしは、東京への集中は（<b>得</b>・<b>損</b>）だと思う。</p><p>根拠は、プリント（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p>なぜなら、……。</p><p class="wk2">はじめは（　　）だったが、（　　　　）を知って……。</p></div>' +
     '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">これまでのプリントの、具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">得と損の、両方にふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
     (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">2回目の分布を大きく映す</button></p>' : '') + '</div></div>';
@@ -1084,8 +1084,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zuka
 const PMHINT = [
   { k: '㉒ 千代田区の昼と夜', p: 'p.234〜239', look: '国会・省庁・大きな会社の本社が、どこにあるか', q: ['それが近くに集まっていると、どんな良いことがある？', 'もし、その場所で何かが起きたら？'] },
   { k: '㉓ 東京大都市圏の広がり', p: 'p.240〜241', look: '通勤・通学のようすと、土地や家の値段', q: ['まわりの県から東京へ通えることの良さは？', '朝の電車や家の値段、郊外の住宅地はどうなっている？'] },
-  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜243', look: '本社や情報の会社が、東京に集まるわけ', q: ['「資料」の駅（アニメの例・発明の届け出）を思い出そう。集まると、何が生まれる？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？'] },
-  { k: '㉕ 東京の近くの農業と山間部', p: 'p.244〜245、248', look: '東京の近くの農業と、人が減っている村', q: ['大きな東京がすぐそばにあると、農家にとって良いことは？', '若い人はどこへ行く？ 村はどうなっている？'] }
+  { k: '㉔ 東京に集まる本社と情報', p: 'p.242〜245', look: '本社や情報の会社が東京に集まるわけ／東京のまわりの農村と山村', q: ['「資料」の駅（アニメの例・発明の届け出）を思い出そう。集まると、何が生まれる？ 東京のすぐそばの農家にとっての良さは？', '本社や情報の仕事が東京に集まると、地方の仕事はどうなる？ 山間部の村はどうなっている？'] }
 ];
 function hintHTML(ks) {
   return '<div class="hints">' + ks.map((k) => { const x = PMHINT[k]; return '<div class="hcard"><p class="hk"><b>' + x.k + '</b><span>教科書 ' + x.p + '</span></p><p class="hl">見るところ：' + x.look + '</p><button type="button" class="linkb" data-hk="' + k + '" style="margin-left:0">ヒントを見る</button><ul class="hq" id="hq' + k + '" hidden>' + x.q.map((q) => '<li>' + q + '</li>').join('') + '</ul></div>'; }).join('') + '</div>';
