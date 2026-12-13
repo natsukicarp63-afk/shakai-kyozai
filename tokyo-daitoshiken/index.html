@@ -66,6 +66,37 @@ h1{font-size:25px;line-height:1.45;margin:0 0 12px}p{margin:0 0 12px}.k{color:#b
 #toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:30}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 body.big{font-size:19px}body.big h1{font-size:29px}
+ruby{ruby-align:center}rt{font-size:.5em;font-weight:400}body:not(.furi) rt{display:none}
+.tools button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#panel{left:20px;top:20px;bottom:106px;width:440px;border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 44px rgba(27,36,48,.18);overflow:hidden}
+.plate{display:flex;align-items:center;gap:4px}.plate small{margin-left:auto;text-align:right}
+.kicker{margin:0 0 6px;font-weight:700;font-size:14px}.kicker span{color:var(--soft);font-weight:400;margin-left:8px}
+.bars{margin:14px 0}.bar{display:grid;grid-template-columns:8.2em 1fr 5.2em;gap:8px;align-items:center;margin:7px 0;font-size:14px;font-weight:700}
+.bar .tr{height:20px;background:#e8edf1;border-radius:5px;overflow:hidden}.bar .fl{height:100%;width:0;border-radius:5px;transition:width 1s cubic-bezier(.2,.9,.25,1)}
+.bar output{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:12.5px;color:var(--soft);margin-top:4px}
+.meter{height:16px;background:#e8edf1;border-radius:8px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ac74f,#f5a623,#e60012);transition:width .35s}
+.pyr{margin:12px 0}.pyr .row{display:grid;grid-template-columns:5.5em 1fr 4em;gap:8px;align-items:center;margin:6px 0;font-weight:700;font-size:14px}
+.pyr .tr{height:22px;background:#e8edf1;border-radius:5px;overflow:hidden}.pyr .fl{height:100%;transition:width .3s}
+.check{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.check li{background:#f5f7f9;border-radius:10px;padding:10px 12px;font-weight:700}
+.check button{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:2px 12px;font-weight:700;margin-left:8px}
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.terms button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700}
+.terms button.open{background:#e6f4e6;border-color:#2e7d32}
+#teacherBar{position:absolute;left:50%;transform:translateX(-50%);top:14px;z-index:8;display:none;gap:6px;align-items:center;background:rgba(27,36,48,.94);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 8px 28px rgba(0,0,0,.25);flex-wrap:wrap;justify-content:center;max-width:96vw}
+body.teacher #teacherBar{display:flex}
+#teacherBar button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:4px 11px;font-weight:700}
+#teacherBar button:hover{background:rgba(255,255,255,.16)}
+#bigScr{position:fixed;inset:0;z-index:40;background:#10161f;color:#fff;display:none;place-items:center;padding:4vw}
+#bigScr.on{display:grid}
+#bigScr .in{max-width:1100px;text-align:center}
+#bigScr .bk{color:#ffd23f;font-weight:700;font-size:clamp(18px,2.4vw,28px)}
+#bigScr h2{font-size:clamp(34px,5.6vw,72px);line-height:1.3;margin:14px 0}
+#bigScr .bws{font-size:clamp(20px,3vw,34px);background:rgba(255,255,255,.1);border-radius:16px;padding:18px 24px;font-weight:700}
+#bigScr button{position:absolute;right:22px;top:20px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:9px 20px;font-weight:700;font-size:17px}
+#prog{position:absolute;left:0;top:0;height:4px;background:var(--l1);z-index:9;width:0;transition:width .5s}
+.lab{transition:opacity .35s}.lab span{transition:transform .35s}
+@media(prefers-reduced-motion:reduce){#stop.enter>*,.flow li{animation:none!important}.bar .fl{transition:none}}
+@media(max-width:820px){#panel{left:0;right:0;top:auto;bottom:86px;width:auto;border-radius:16px 16px 0 0;max-height:56%}#teacherBar{top:52px;border-radius:16px}}
 @media(max-width:820px){#panel{top:auto;bottom:86px;left:0;right:0;width:auto;max-height:52%}.plate{padding:9px 14px 6px;font-size:16px}#stop{padding:12px 16px}h1{font-size:21px}#hud{top:52px;right:8px;min-width:110px;padding:6px 10px}#hud b{font-size:22px}.tools{right:8px;top:8px}}
 </style></head><body>
 <div id="loader"><div class="lcard"><p class="lk">中学2年 地理　関東地方②　プリント㉓</p><h2>東京大都市圏の広がり<br>3Dツアー</h2>
@@ -79,7 +110,10 @@ body.big{font-size:19px}body.big h1{font-size:29px}
 <div id="app"><div id="view">
 <canvas id="gl" aria-label="東京大都市圏の3D模型。ドラッグで回転、ホイールやピンチで拡大できます。"></canvas>
 <div id="labels"></div><div id="hud" hidden><b id="hudV"></b><small id="hudL"></small></div><div id="wipe"></div>
-<div class="tools"><button id="tBig">文字を大きく</button><button id="tSound">音</button><button id="tFull">全画面</button><button id="pause">一時停止</button><button id="reset">視点をもどす</button></div>
+<div id="prog"></div>
+<div class="tools"><button id="tFuri" aria-pressed="false">ふりがな</button><button id="tBig" aria-pressed="false">文字を大きく</button><button id="tLite" aria-pressed="false">動きを軽く</button><button id="tSound" aria-pressed="true">音</button><button id="tFull">全画面</button><button id="pause" aria-pressed="false">一時停止</button><button id="reset">視点をもどす</button><button id="tTeacher" aria-pressed="false">先生用</button></div>
+<div id="teacherBar"><span>先生用</span><button data-timer="60">タイマー1分</button><button data-timer="180">3分</button><button data-timer="300">5分</button><b id="timerOut"></b><button id="bigOn">大きく映す</button><button id="revealAll">答えを全部見る</button><button id="resetQuiz">クイズ記録を消す</button><span id="scoreOut"></span></div>
+<div id="bigScr"><button id="bigOff">× もとの画面にもどる</button><div class="in"><p class="bk" id="bigK"></p><h2 id="bigT"></h2><p class="bws" id="bigWs"></p></div></div>
 </div>
 <aside id="panel"><div class="plate"><span class="mk" id="mk">1</span>東京大都市圏の広がり<small>中学2年 地理　教科書 p.240〜241</small></div>
 <div id="stop"></div><div class="pager"><button id="prev">← 前へ</button><button id="next">次へ →</button></div></aside>
@@ -87,12 +121,13 @@ body.big{font-size:19px}body.big h1{font-size:29px}
 </div>
 <script src="three.min.js"></script>
 <script src="city.js"></script>
+<script src="furi.js"></script>
 <script>
 'use strict';
 const T=window.THREE,$=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
-const ease=t=>1-Math.pow(1-t,3);
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const rng=seed=>{let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
 const lin=h=>new T.Color(h).convertSRGBToLinear();
 const mat=(h,o)=>{const m=new T.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0},o||{}));m.color.copy(lin(h));return m};
@@ -376,40 +411,43 @@ LAB.fuji=addLabel('富士山',138.727,35.361,7.8,36,-40);
 }
 /* ================= tour stops ================= */
 const LINES=[{name:'広がる都市圏',c:'#e60012'},{name:'過密と対策',c:'#0079c2'},{name:'郊外と都心、そして横浜',c:'#e08a00'}];
+const bars=(rows,unit)=>'<div class="bars">'+rows.map(r=>'<div class="bar"><span>'+r[0]+'</span><div class="tr"><div class="fl" data-w="'+r[2]+'" style="background:'+r[3]+'"></div></div><output>'+r[1]+unit+'</output></div>').join('')+'</div>';
 const sw=(c,t)=>'<li><span class="sw" style="background:'+c+'"></span>'+t+'</li>';
 const STOPS=[
 {id:'intro',line:0,short:'藤沢から',title:'藤沢から東京へ、毎朝の流れ',
 cam:{t:[-16,0,20],r:78,th:-0.55,ph:.92},labels:['fujisawa','yokohama','tokyo'],mode:'intro',hud:['約50km','藤沢→東京'],
 body:'<div class="ask">学習課題：藤沢の人は、なぜ時間をかけて東京へ通うのか。</div><p>模型の手前が<b>藤沢</b>、奥の高いビルが集まる所が<b>東京の都心</b>です。電車が走る線にそって、まちが広がっているのが見えます。</p><p>前の時間、千代田区は昼の人口が夜の約18倍でした。働く場所は都心に集まっているのに、住む場所はなぜこんなに遠くまで広がったのでしょう。</p>',
+body2:'<div class="stats"><div><b>約50km</b><span>藤沢から東京まで</span></div><div><b>約18倍</b><span>千代田区の昼の人口（夜と比べて）</span></div></div>',
 ws:'ワークシートの「今日の問い」を確かめよう'},
 {id:'chika',line:0,short:'地価',title:'答え：地価。都心の土地は高くて、住めない',
 cam:{t:[0,0,2],r:46,th:-0.45,ph:.85},labels:['tokyo'],mode:'price',hud:['地価','土地の値段'],
 quiz:{q:'高度経済成長期、地方から多くの人が東京へ移り住みました。住宅地が足りなくなると、土地の値段はどうなった？',ch:['安くなった','高くなった','変わらなかった'],a:1,hint:'ほしい人が増えると、値段は…。'},
-body:'<p>赤い柱の高さは<b class="k">地価（土地の値段）</b>のイメージです。都心に近いほど高く、離れるほど低くなります。</p><p>人口が集中して住宅地が足りなくなると地価が上がり、都心の近くには住めなくなりました。そこで人々は、地価の安い周辺部へ住む場所を移していきます。</p>',
+body:'<p>赤い柱の高さは<b class="k">地価（土地の値段）</b>のイメージです。都心に近いほど高く、離れるほど低くなります。</p><p>人口が集中して住宅地が足りなくなると地価が上がり、都心の近くには住めなくなりました。そこで人々は、地価の安い周辺部へ住む場所を移していきます。</p>'+bars([['千代田区（住宅地）','約407万',100,'#e60012'],['藤沢市（住宅地）','約23万',6,'#0079c2']],'円/㎡')+'<p class="src">公示地価2026年。千代田区は住宅地の中央値、藤沢市は平均。100㎡の土地なら、千代田区は約4億円、藤沢市は約2,300万円の計算になります。</p>',
 ws:'①に「地価」と書こう'},
 {id:'kakudai',line:0,short:'沿線へ拡大',title:'市街地は、鉄道の路線にそって広がった',
 cam:{t:[-4,0,4],r:118,th:-0.5,ph:.72},labels:['tokyo','fujisawa','yokohama','saitama','chiba'],mode:'expand',controls:'year',
 quiz:{q:'1960年から2020年にかけて、市街地はどこへ、何にそって広がった？',ch:['海の上へ、船の航路にそって','東京の周辺部へ、鉄道の路線にそって','山の上へ、登山道にそって'],a:1,hint:'模型で、家が増えていく場所に注目。'},
-body:'<p>年を進めてみよう。家（屋根のある小さな建物）は、都心から放射状にのびる<b class="k">鉄道の路線</b>にそって、次々に増えていきます。</p><p>通勤・通学に便利な駅の近くから住宅地ができ、神奈川・埼玉・千葉・茨城の県まで広がりました。</p>',
+body:'<p>年を進めてみよう。家（屋根のある小さな建物）は、都心から放射状にのびる<b class="k">鉄道の路線</b>にそって、次々に増えていきます。</p><p>通勤・通学に便利な駅の近くから住宅地ができ、神奈川・埼玉・千葉・茨城の県まで広がりました。</p><p class="hint" id="yearNote"></p>',
 ws:'資料１を見て、◇１(2)をノートに書こう'},
 {id:'daitoshiken',line:0,short:'大都市圏',title:'答え：東京大都市圏。人口の約3割が集まる',
 cam:{t:[0,0,2],r:150,th:-0.35,ph:.62},labels:['tokyo','fujisawa','ring50','ring70','yokohama','saitama','chiba'],mode:'metro',hud:['約3割','日本の人口'],
-quiz:{q:'神奈川・埼玉・千葉・茨城まで広がった、日本最大の都市圏を何という？',ch:['東京大都市圏','関東平野','首都圏整備地域'],a:0,hint:'プリント②に入る言葉。'},
-body:'<p>赤い円は都心から<b>50km</b>、オレンジは<b>70km</b>。この範囲で鉄道網にそって市街地が広がった地域が<b class="k">東京大都市圏</b>です。藤沢市もこの中に入ります。</p><div class="stats"><div><b>約3割</b><span>日本の人口が集まる</span></div><div><b>50〜70km</b><span>都心からの範囲</span></div></div><p>光の粒は、毎朝都心へ向かう通勤・通学の流れのイメージです。</p>',
-ws:'②に「東京大都市圏」と書こう。◇１(1)も資料１で確かめよう'},
+quiz:{q:'資料１：東京23区へ通勤・通学する人がいちばん多い県はどこ？',ch:['埼玉県','神奈川県','千葉県'],a:1,hint:'藤沢市がある県です。'},
+body:'<p>赤い円は都心から<b>50km</b>、オレンジは<b>70km</b>。この範囲で鉄道網にそって市街地が広がった地域が<b class="k">東京大都市圏</b>です。藤沢市もこの中に入ります。</p><div class="stats"><div><b>約3割</b><span>日本の人口が集まる</span></div><div><b>50〜70km</b><span>都心からの範囲</span></div></div><p>光の粒は、毎朝都心へ向かう通勤・通学の流れのイメージです。県ごとの人数は資料１の実数です。</p>'+bars([['神奈川県','122.7',100,'#e60012'],['埼玉県','108.3',88,'#0079c2'],['千葉県','84.2',69,'#e08a00'],['東京23区の外','55.1',45,'#7ac74f'],['茨城県','6.8',6,'#8a939c']],'万人')+'<p class="src">東京23区への通勤・通学者数（2020年国勢調査）。3県合わせて約315万人が、毎日23区へ通っています。</p>',
+ws:'②に「東京大都市圏」と書こう。◇１(1)は「神奈川県・約122.7万人」とノートに書こう'},
 {id:'kamitsu',line:1,short:'過密',title:'答え：過密。集まりすぎて、混む',
 cam:{t:[0,0,4],r:52,th:-0.7,ph:.8},labels:['tokyo'],mode:'crowd',controls:'clock',
 quiz:{q:'人口が集まりすぎて、電車の混雑や道路の渋滞などが起きることを何という？',ch:['過疎','過密','ドーナツ化現象'],a:1,hint:'「密」は、すきまなく集まること。'},
-body:'<p>時計を動かしてみよう。朝7〜9時は、都心へ向かう人と電車でいっぱいになります。</p><p>人口が集まりすぎる<b class="k">過密</b>によって、通勤時間帯の電車の混雑、道路の渋滞、ごみの増加などの都市問題が起きてきました。</p>',
+body:'<p>時計を動かしてみよう。朝7〜9時は、都心へ向かう人と電車でいっぱいになります。</p><p>人口が集まりすぎる<b class="k">過密</b>によって、通勤時間帯の電車の混雑、道路の渋滞、ごみの増加などの都市問題が起きてきました。</p><p><b>混みぐあい（イメージ）</b></p><div class="meter"><i id="crowdMeter"></i></div><p class="hint" id="crowdNote"></p><div class="stats"><div><b>約315万人</b><span>神奈川・埼玉・千葉から23区へ通う人</span></div><div><b>朝7〜9時</b><span>いちばん混む時間帯</span></div></div>',
 ws:'③に「過密」と書こう'},
 {id:'taisaku',line:1,short:'対策',title:'対策：時間をずらす、道をつくる、機能を分ける',
 cam:{t:[2,0,0],r:132,th:-0.3,ph:.66},labels:['tokyo','makuhari','saitama','keno'],mode:'measures',controls:'stagger',
+quiz:{q:'通勤ラッシュの時間帯をさけて通勤することを何という？',ch:['時差通勤','都心回帰','過密'],a:0,hint:'プリント④に入る言葉。'},
 body:'<ul class="flow"><li><b>鉄道網・地下鉄の整備</b></li><li><b>時差通勤</b></li><li><b>圏央道などの環状道路</b></li><li><b>新都心</b></li></ul><p>スライダーで<b class="k">時差通勤</b>を進めると、朝の流れが時間に分散します。外側を回る大きな輪が<b>圏央道</b>などの環状道路です。</p><p>都心に集まった機能を分けるために、<b class="k">幕張新都心</b>や<b class="k">さいたま新都心</b>がつくられ、オフィスや商業施設が集まっています。模型でビルが立ち上がる場所を見てみよう。</p>',
 ws:'④「時差通勤」⑤「新都心」と書こう。資料１で2つの新都心の場所を探そう'},
 {id:'tama',line:2,short:'ニュータウン',title:'郊外のニュータウンは、住む人と一緒に年をとる',
 cam:{t:[-29,0,6],r:44,th:-0.8,ph:.85},labels:['tama','tokyo'],mode:'tama',controls:'aging',
 quiz:{q:'多摩市の65歳以上の人の割合は、1980年から2020年にどう変わった？',ch:['大きく増えた','大きく減った','ほぼ同じ'],a:0,hint:'同じころに、同じくらいの年の家族がいっせいに住み始めた。'},
-body:'<p>住宅の不足に対して、郊外には<b>多摩ニュータウン</b>などの大きな住宅地がつくられ、都心へ通う人々が住みました。</p><p>年を進めると、人の色が変わります。同じころに住み始めた家族が同時に年をとり、子どもの数が減るため、<b class="k">高齢化・少子化</b>と建物の老朽化が問題になっています。</p>',
+body:'<p>住宅の不足に対して、郊外には<b>多摩ニュータウン</b>などの大きな住宅地がつくられ、都心へ通う人々が住みました。</p><p>年を進めると、人の色が変わります。同じころに住み始めた家族が同時に年をとり、子どもの数が減るため、<b class="k">高齢化・少子化</b>と建物の老朽化が問題になっています。</p><div class="pyr"><div class="row"><span>65歳以上</span><div class="tr"><div class="fl" id="pyrOld" style="background:#8a939c"></div></div><output id="pyrOldV"></output></div><div class="row"><span>15〜64歳</span><div class="tr"><div class="fl" id="pyrMid" style="background:#0079c2"></div></div><output id="pyrMidV"></output></div><div class="row"><span>0〜14歳</span><div class="tr"><div class="fl" id="pyrYoung" style="background:#f5a623"></div></div><output id="pyrYoungV"></output></div></div><p class="src">多摩市の年齢の割合（国勢調査）。1980年は65歳以上が4.5%でしたが、2020年は29.0%になりました。</p>',
 ws:'◇２をノートに書こう（資料２の人口ピラミッドも見よう）'},
 {id:'toshinkaiki',line:2,short:'都心回帰',title:'答え：都心回帰。人口が都心にもどってくる',
 cam:{t:[3,0,8],r:54,th:-0.95,ph:.82},labels:['bay','tokyo'],mode:'bay',
@@ -418,15 +456,17 @@ body:'<p>一方、都心部や湾岸地域では、工場の跡地や古くな�
 ws:'⑥「再開発」⑦「都心回帰」と書こう'},
 {id:'yokohama',line:2,short:'横浜',title:'横浜：全国第2位の大都市',
 cam:{t:[-12,0,26],r:52,th:-0.7,ph:.85},labels:['yokohama','minato','kawasaki','fujisawa'],mode:'yokohama',hud:['370万人以上','横浜市の人口'],
-body:'<p>東京大都市圏には、横浜市・川崎市・さいたま市・千葉市・相模原市の<b>五つの政令指定都市</b>があります。</p><p><b>横浜市</b>は370万人以上が暮らす全国第2位の大都市。造船所の跡地を再開発した<b class="k">みなとみらい21</b>地区（観覧車のあたり）や、港北ニュータウンなどの住宅地が発展しました。</p><p class="hint">大都市圏の中にも、都心とは別の中心がいくつもあることが分かります。</p>'},
+quiz:{q:'東京大都市圏にある政令指定都市は、いくつ？',ch:['3つ','5つ','7つ'],a:1,hint:'横浜・川崎・さいたま・千葉・相模原。'},
+body:'<p>東京大都市圏には、横浜市・川崎市・さいたま市・千葉市・相模原市の<b>五つの政令指定都市</b>があります。</p><p><b>横浜市</b>は370万人以上が暮らす全国第2位の大都市。造船所の跡地を再開発した<b class="k">みなとみらい21</b>地区（観覧車のあたり）や、港北ニュータウンなどの住宅地が発展しました。</p><p class="hint">大都市圏の中にも、都心とは別の中心がいくつもあることが分かります。</p>'+bars([['横浜市','約378',100,'#e60012'],['大阪市','約275',73,'#0079c2'],['名古屋市','約233',62,'#e08a00'],['札幌市','約197',52,'#7ac74f'],['福岡市','約161',43,'#8a939c']],'万人')+'<p class="src">市の人口の多い順（2020年国勢調査）。横浜市は全国第2位です。</p>',
+ws:'資料１の地図で、五つの政令指定都市の場所を指で確かめよう'},
 {id:'matome',line:2,short:'まとめ',title:'まとめ：藤沢の人は、なぜ東京へ通うのか',
 cam:{t:[-10,0,14],r:105,th:-0.55,ph:.7},labels:['fujisawa','tokyo','yokohama'],mode:'summary',
-body:'<div class="ask">藤沢の人は、なぜ時間をかけて東京へ通うのか。</div><ul class="flow"><li><b>都心に仕事が集まる</b></li><li><b>都心の地価が高い</b></li><li><b>鉄道沿線の郊外に住む</b></li><li><b>東京大都市圏</b></li></ul><p>資料の番号を使って、自分の言葉で答えよう。</p>',
+body:'<div class="ask">藤沢の人は、なぜ時間をかけて東京へ通うのか。</div><ul class="flow"><li><b>都心に仕事が集まる</b></li><li><b>都心の地価が高い</b></li><li><b>鉄道沿線の郊外に住む</b></li><li><b>東京大都市圏</b></li></ul><p>資料の番号を使って、自分の言葉で答えよう。</p><ul class="check"><li>◇３　今日の問いへの答え（資料の番号を使う）</li><li>◇４　「良い面／困る面」の表に書き足す</li></ul><p><b>用語チェック</b>（押すと答えが出ます）</p><div class="terms" id="terms"></div><p class="hint" id="scoreLine"></p>',
 ws:'◇３をノートに書こう。◇４「良い面／困る面」の表にも書き足そう',
 after:'<p class="hint">次の時間：大企業の本社や情報の会社は、なぜ東京に集まるのか（教科書 p.242〜243）</p><details><summary>資料の出典</summary><p class="hint">プリント㉓「東京大都市圏の広がり」（教科書 p.240〜241）。地図：dataofjapan/land（国土数値情報）をもとに簡略化。地価の柱、人の流れ、家やビルの増え方は、わかりやすくするためのイメージです。</p></details>'}
 ];
 /* ================= UI / camera / animation ================= */
-let cur=0,started=false,paused=false,stopT=0,answered={},year=2020,clockH=8,stagger=0,aging=1980;
+let cur=0,started=false,paused=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),stopT=0,answered={},year=2020,clockH=8,stagger=0,aging=1980;
 const cam={t:new T.Vector3(-16,0,20),r:78,th:-0.55,ph:.92};
 const camGoal={t:cam.t.clone(),r:cam.r,th:cam.th,ph:cam.ph};
 let camAnim=null;
@@ -447,6 +487,13 @@ if(kind==='clock')return '<div class="ctl"><label><span>時計を動かそう</s
 if(kind==='stagger')return '<div class="ctl"><label><span>時差通勤を進めよう</span><output id="stagOut">0%</output></label><input type="range" id="stagRange" min="0" max="100" step="1" value="0"></div>';
 if(kind==='aging')return '<div class="ctl"><label><span>年を動かそう</span><output id="ageOut">1980年</output></label><input type="range" id="ageRange" min="1980" max="2020" step="1" value="1980"></div>';
 return ''}
+const SAVE_KEY='daitoshiken-tour-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')}catch(e){saved={}}
+saved.answered=saved.answered||{};saved.ui=saved.ui||{};
+answered=saved.answered;
+const persist=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved))}catch(e){}};
+function quizScore(){const qs=STOPS.filter(x=>x.quiz);return{n:qs.length,ok:qs.filter(x=>answered[x.id]).length}}
+function updateScore(){const q=quizScore();const t='クイズ '+q.ok+'/'+q.n+' 正解';const so=$('#scoreOut');if(so)so.textContent=t;const sl=$('#scoreLine');if(sl)sl.textContent='今日のクイズ：'+t+'。まちがえた駅は、路線図からもどって確かめよう。'}
 function renderStop(){const s=STOPS[cur];$('#mk').textContent=cur+1;
 $('#lineName').textContent=LINES[s.line].name;$('#lineName').style.color=LINES[s.line].c;
 STOPS.forEach((x,i)=>{x._btn.classList.toggle('cur',i===cur);x._btn.classList.toggle('done',i<cur)});
@@ -454,32 +501,43 @@ let html='';
 if(s.quiz&&!answered[s.id]){html+='<p class="qq">'+s.quiz.q+'</p><div class="choices">'+
 s.quiz.ch.map((c,i)=>'<button data-ch="'+i+'">'+c+'</button>').join('')+'</div>'+
 '<button class="hintb" id="hintB">ヒントを見る</button><p class="hint" id="hintTx" hidden>'+s.quiz.hint+'</p><p class="verdict" id="verdict"></p>'}
-html+='<h1>'+s.title+'</h1>'+s.body+controlsHTML(s.controls);
+html+='<p class="kicker" style="color:'+LINES[s.line].c+'">'+LINES[s.line].name+'<span>'+(cur+1)+' / '+STOPS.length+' 駅</span></p><h1>'+s.title+'</h1>'+s.body+(s.body2||'')+controlsHTML(s.controls);
 if(s.ws)html+='<div class="ws">'+s.ws+'</div>';
 if(s.after)html+=s.after;
-const el=$('#stop');el.innerHTML=html;el.scrollTop=0;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');
+const el=$('#stop');el.innerHTML=html;
+requestAnimationFrame(()=>el.querySelectorAll('.bar .fl').forEach(f=>f.style.width=f.dataset.w+'%'));
+const termsEl=$('#terms');if(termsEl){[['①','地価'],['②','東京大都市圏'],['③','過密'],['④','時差通勤'],['⑤','新都心'],['⑥','再開発'],['⑦','都心回帰']].forEach(t=>{const b=document.createElement('button');b.textContent=t[0]+' ？';b.addEventListener('click',()=>{b.textContent=t[0]+' '+t[1];b.classList.add('open');SFX.pop()});termsEl.appendChild(b)})}
+updateScore();
+$('#prog').style.width=((cur+1)/STOPS.length*100)+'%';$('#prog').style.background=LINES[s.line].c;el.scrollTop=0;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');
 el.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{
 const i=+b.dataset.ch;
-if(i===s.quiz.a){b.classList.add('ok');answered[s.id]=true;SFX.ok();toast('正解！');
+if(i===s.quiz.a){b.classList.add('ok');answered[s.id]=true;persist();updateScore();SFX.ok();toast('正解！');
 const v=$('#verdict');if(v)v.textContent='正解です。模型を見ながら確かめよう。';
 el.querySelectorAll('[data-ch]').forEach(x=>x.disabled=true)}
 else{b.classList.add('ng');SFX.ng();const v=$('#verdict');if(v)v.textContent='ちがいます。もう一度考えてみよう。'}}));
 const hb=$('#hintB');if(hb)hb.addEventListener('click',()=>{$('#hintTx').hidden=false;SFX.pop()});
 const yr=$('#yearRange');if(yr){year=1960;const upd=()=>{year=+yr.value;$('#yearOut').textContent=year+'年';hud(year+'年','市街地の広がり')};
-yr.addEventListener('input',upd);upd();
+const updNote=()=>{const n=$('#yearNote');if(n)n.textContent=year<1975?'高度経済成長期：都心の近くから住宅地が広がり始めます。':year<1995?'沿線の駅のまわりに、次々に住宅地ができていきます。':year<2015?'神奈川・埼玉・千葉・茨城まで、市街地が広がりました。':'2020年：鉄道の路線にそった広がりが、はっきり見えます。'};
+yr.addEventListener('input',()=>{upd();updNote()});upd();updNote();
 let auto=setInterval(()=>{if(cur!==STOPS.indexOf(s)||+yr.value>=2020){clearInterval(auto);return}
-yr.value=+yr.value+1;upd()},140);yr.addEventListener('pointerdown',()=>clearInterval(auto))}
+yr.value=+yr.value+1;upd();updNote()},140);yr.addEventListener('pointerdown',()=>clearInterval(auto))}
 const cr=$('#clockRange');if(cr){const upd=()=>{clockH=+cr.value;const h=Math.floor(clockH),m=Math.round((clockH-h)*60);
 $('#clockOut').textContent=h+'時'+(m?String(m).padStart(2,'0')+'分':'');hud(h+':'+String(m).padStart(2,'0'),clockH<9.5?'朝の通勤ラッシュ':'昼間のまち')};
-cr.addEventListener('input',upd);upd()}
+const updCrowd=()=>{const m=$('#crowdMeter'),n=$('#crowdNote');const k=clamp(1-Math.abs(clockH-8)/3.2,.12,1);
+if(m)m.style.width=(k*100)+'%';if(n)n.textContent=clockH<6.5?'まだ静かな朝です。':clockH<9.5?'朝の通勤ラッシュ。電車も道路もいっぱいです。':clockH<16?'昼間は落ち着いています。':clockH<19.5?'夕方は、家へ帰る人の流れで混みます。':'夜は静かになりました。'};
+cr.addEventListener('input',()=>{upd();updCrowd()});upd();updCrowd()}
 const sr=$('#stagRange');if(sr){stagger=0;const upd=()=>{stagger=+sr.value/100;$('#stagOut').textContent=sr.value+'%';
 hud(sr.value+'%','時差通勤の進みぐあい')};sr.addEventListener('input',upd);upd();
 let auto=setInterval(()=>{if(cur!==STOPS.indexOf(s)||+sr.value>=100){clearInterval(auto);return}
 sr.value=+sr.value+2;upd()},120);sr.addEventListener('pointerdown',()=>clearInterval(auto))}
 const ar=$('#ageRange');if(ar){aging=1980;const upd=()=>{aging=+ar.value;$('#ageOut').textContent=aging+'年';
-hud(aging+'年','ニュータウンの住む人')};ar.addEventListener('input',upd);upd();
+hud(aging+'年','ニュータウンの住む人')};const updPyr=()=>{const t=clamp((aging-1980)/40,0,1);
+const old=lerp(4.5,29.0,t),young=lerp(30.8,11.3,t),mid=100-old-young;
+const set=(id,vid,v)=>{const f=$(id),o=$(vid);if(f)f.style.width=v+'%';if(o)o.textContent=v.toFixed(1)+'%'};
+set('#pyrOld','#pyrOldV',old);set('#pyrMid','#pyrMidV',mid);set('#pyrYoung','#pyrYoungV',young)};
+ar.addEventListener('input',()=>{upd();updPyr()});upd();updPyr();
 let auto=setInterval(()=>{if(cur!==STOPS.indexOf(s)||+ar.value>=2020){clearInterval(auto);return}
-ar.value=+ar.value+1;upd()},160);ar.addEventListener('pointerdown',()=>clearInterval(auto))}
+ar.value=+ar.value+1;upd();updPyr()},160);ar.addEventListener('pointerdown',()=>clearInterval(auto))}
 if(s.hud)hud(s.hud[0],s.hud[1]);else if(!s.controls)$('#hud').hidden=true;
 Object.keys(LAB).forEach(k=>LAB[k].on=(s.labels||[]).includes(k));
 $('#prev').disabled=cur===0;$('#next').textContent=cur===STOPS.length-1?'最初にもどる ↺':'次へ →';
@@ -516,11 +574,22 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.k
 $('#next').addEventListener('click',()=>go(cur+1));
 $('#prev').addEventListener('click',()=>go(cur-1));
 $('#reset').addEventListener('click',()=>flyTo(STOPS[cur].cam,1.6));
-$('#pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'再生':'一時停止'});
-$('#tBig').addEventListener('click',()=>document.body.classList.toggle('big'));
-$('#tSound').addEventListener('click',e=>{SFX.set(!SFX.on);e.target.textContent=SFX.on?'音':'音なし'});
+$('#pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'再生':'一時停止';e.target.setAttribute('aria-pressed',paused)});
+const tool=(id,cls,key)=>{const b=$(id);b.addEventListener('click',()=>{const on=document.body.classList.toggle(cls);b.setAttribute('aria-pressed',on);saved.ui[key]=on;persist()})};
+tool('#tBig','big','big');tool('#tFuri','furi','furi');tool('#tTeacher','teacher','teacher');
+$('#tLite').addEventListener('click',e=>{const on=document.body.classList.toggle('lite');e.target.setAttribute('aria-pressed',on);saved.ui.lite=on;persist();applyLite(on)});
+['big','furi','teacher'].forEach(k=>{if(saved.ui[k]){document.body.classList.add(k);const b=$('#t'+{big:'Big',furi:'Furi',teacher:'Teacher'}[k]);if(b)b.setAttribute('aria-pressed','true')}});
+if(saved.ui.lite){document.body.classList.add('lite');$('#tLite').setAttribute('aria-pressed','true')}
+initTeacher();
+$('#tSound').addEventListener('click',e=>{SFX.set(!SFX.on);e.target.textContent=SFX.on?'音':'音なし';e.target.setAttribute('aria-pressed',SFX.on)});
 $('#tFull').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(err){toast('この画面では全画面にできません')}});
 }
+function applyLite(on){if(!renderer)return;
+renderer.setPixelRatio(on?1:Math.min(devicePixelRatio||1,1.6));
+renderer.shadowMap.enabled=!on;
+if(G.clouds)G.clouds.visible=!on;
+scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});
+resize()}
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);
 camera.aspect=w/h;camera.updateProjectionMatrix();
 pointUniforms.uS.value=h*0.42}
@@ -531,7 +600,7 @@ if(!paused&&started)simT+=dt;
 const t=simT,s=STOPS[cur];
 if(camAnim){const k=clamp((now-camAnim.t0)/camAnim.dur,0,1),e=ease(k);
 cam.t.lerpVectors(camAnim.from.t,camAnim.to.t,e);
-cam.r=lerp(camAnim.from.r,camAnim.to.r,e);
+cam.r=lerp(camAnim.from.r,camAnim.to.r,e)+Math.sin(e*Math.PI)*Math.min(26,Math.abs(camAnim.to.r-camAnim.from.r)*.35+6);
 let dth=camAnim.to.th-camAnim.from.th;while(dth>Math.PI)dth-=Math.PI*2;while(dth<-Math.PI)dth+=Math.PI*2;
 cam.th=camAnim.from.th+dth*e;cam.ph=lerp(camAnim.from.ph,camAnim.to.ph,e);
 if(k>=1)camAnim=null}
@@ -540,6 +609,11 @@ camera.position.set(cam.t.x+cam.r*Math.sin(cam.ph)*Math.sin(cam.th+idle),
 cam.r*Math.cos(cam.ph),cam.t.z+cam.r*Math.sin(cam.ph)*Math.cos(cam.th+idle));
 camera.lookAt(cam.t.x,0,cam.t.z);
 /* trains */
+if(s.mode==='crowd'){const day=clamp(1-Math.abs(clockH-13)/7,.25,1);
+scene.background.copy(lin(0xdfe7ec)).lerp(lin(0xf2c99a),clamp(1-Math.abs(clockH-7.5)/2,0,1)*.55);
+if(scene.fog)scene.fog.color.copy(scene.background);
+sunLight.intensity=.55+day*.6;hemi.intensity=.38+day*.3}
+else{scene.background.copy(lin(COL.sky));if(scene.fog)scene.fog.color.copy(lin(COL.sky));sunLight.intensity=1.05;hemi.intensity=.6}
 const rush=s.mode==='crowd'?clamp(1-Math.abs(clockH-8)/2.2,.25,1):1;
 G.trains.forEach(tr=>{tr.u=(tr.u+tr.dir*tr.speed*rush*(paused?0:dt)*3+1)%1;
 const p=tr.curve.getPointAt(tr.u),tan=tr.curve.getTangentAt(tr.u);
@@ -600,6 +674,49 @@ L.el.style.display='block';
 L.el.style.transform='translate('+((v.x*.5+.5)*w)+'px,'+((-v.y*.5+.5)*h)+'px)'});
 renderer.render(scene,camera);
 }
+/* furigana (same engine/dictionary as tokyo-ikkyoku) */
+const FURIGANA=(()=>{const F=window.FURI||{w:{},c:{}};
+const KAN=/[一-鿿々〆ヶ]/,DIG=/[0-9０-９]/,BIG='万億千百十';
+const idx=d=>{const m=new Map();Object.keys(d).forEach(k=>{const a=m.get(k[0])||[];a.push(k);m.set(k[0],a)});m.forEach(a=>a.sort((x,y)=>y.length-x.length));return m};
+const W=idx(F.w),C=idx(F.c);
+const find=(m,d,t,i)=>{const a=m.get(t[i]);if(!a)return null;for(const k of a)if(t.startsWith(k,i))return[k,d[k]];return null};
+const segs=t=>{const out=[];let i=0,plain='';
+while(i<t.length){const ch=t[i];
+const cnt=KAN.test(ch)&&i>0&&(DIG.test(t[i-1])||(BIG.includes(t[i-1])&&i>1&&DIG.test(t[i-2])));
+const hit=(cnt&&find(C,F.c,t,i))||find(W,F.w,t,i);
+if(hit&&(KAN.test(ch)||hit[1].some(x=>x[1]))){if(plain){out.push([plain,null]);plain=''}hit[1].forEach(x=>out.push(x));i+=hit[0].length}
+else{plain+=ch;i+=1}}
+if(plain)out.push([plain,null]);return out};
+const SKIP=/^(RUBY|RT|RP|SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|TITLE|CODE)$/;
+const skip=n=>{for(let e=n.parentNode;e&&e!==document.body;e=e.parentNode){if(e.nodeType===1&&(SKIP.test(e.nodeName)||e.namespaceURI==='http://www.w3.org/2000/svg'||e.hasAttribute('data-nofuri')))return true}return false};
+const doText=n=>{if(!n.parentNode||!KAN.test(n.nodeValue)||skip(n))return;
+const sg=segs(n.nodeValue);if(!sg.some(x=>x[1]))return;
+const pd=getComputedStyle(n.parentNode).display,f=/flex|grid/.test(pd)?document.createElement('span'):document.createDocumentFragment();
+sg.forEach(([b,r])=>{if(r==null)f.appendChild(document.createTextNode(b));else{const rb=document.createElement('ruby');rb.appendChild(document.createTextNode(b));const rt=document.createElement('rt');rt.textContent=r;rb.appendChild(rt);f.appendChild(rb)}});
+n.parentNode.replaceChild(f,n)};
+const walk=root=>{if(root.nodeType===3){doText(root);return}
+if(root.nodeType!==1||SKIP.test(root.nodeName))return;
+const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];let n;while((n=tw.nextNode()))if(KAN.test(n.nodeValue))list.push(n);
+list.forEach(doText)};
+const mo=new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')doText(m.target);else m.addedNodes.forEach(walk)})});
+return{start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}}})();
+/* teacher tools */
+let timerInt=null;
+function setTimer(sec){clearInterval(timerInt);const out=$('#timerOut');let left=sec;
+const show=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};show();
+timerInt=setInterval(()=>{left--;if(left<=0){clearInterval(timerInt);out.textContent='時間です';SFX.chime();toast('時間です')}else show()},1000)}
+function initTeacher(){
+document.querySelectorAll('[data-timer]').forEach(b=>b.addEventListener('click',()=>setTimer(+b.dataset.timer)));
+$('#bigOn').addEventListener('click',()=>{const s=STOPS[cur];
+$('#bigK').textContent=LINES[s.line].name+'　'+(cur+1)+' / '+STOPS.length+' 駅';
+$('#bigT').textContent=s.title;
+$('#bigWs').textContent=s.ws?('✎ '+s.ws):'模型を見てみよう';
+$('#bigScr').classList.add('on')});
+$('#bigOff').addEventListener('click',()=>$('#bigScr').classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#bigScr').classList.remove('on')});
+$('#revealAll').addEventListener('click',()=>{STOPS.forEach(x=>{if(x.quiz)answered[x.id]=true});persist();renderStop();toast('答えを表示しました')});
+$('#resetQuiz').addEventListener('click',()=>{answered={};saved.answered=answered;persist();renderStop();toast('クイズの記録を消しました')});
+}
 /* boot */
 function boot(){
 renderer=new T.WebGLRenderer({canvas:$('#gl'),antialias:true});
@@ -609,7 +726,7 @@ renderer.outputEncoding=T.sRGBEncoding;
 $('#lprog').style.width='35%';
 buildScene();$('#lprog').style.width='75%';
 G.setBuildings(2020);G.setHouses(2020);
-buildStrip();initControls();resize();addEventListener('resize',resize);
+buildStrip();initControls();resize();FURIGANA.start();if(saved.ui.lite)applyLite(true);addEventListener('resize',resize);
 const hi=STOPS.findIndex(x=>'#'+x.id===location.hash);if(hi>0)cur=hi;
 renderStop();applyMode(STOPS[cur]);
 cam.t.set(STOPS[cur].cam.t[0],0,STOPS[cur].cam.t[2]);cam.r=STOPS[cur].cam.r;cam.th=STOPS[cur].cam.th;cam.ph=STOPS[cur].cam.ph;
@@ -618,6 +735,7 @@ const btn=$('#lstart');btn.disabled=false;
 btn.addEventListener('click',()=>{SFX.unlock();SFX.chime();started=true;
 $('#loader').style.transition='opacity .5s';$('#loader').style.opacity='0';
 setTimeout(()=>$('#loader').remove(),550);flyTo(STOPS[cur].cam,2.2)});
+if(/[?&]start=1/.test(location.search))setTimeout(()=>btn.click(),60);
 requestAnimationFrame(frame);
 }
 if(window.THREE)boot();else{$('#lmsg').textContent='3Dの読み込みに失敗しました。通信を確認して再読み込みしてください。'}
