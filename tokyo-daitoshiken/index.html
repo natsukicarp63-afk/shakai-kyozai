@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>東京大都市圏の広がり 3Dツアー</title>
+<meta name="description" content="中学2年 地理 関東地方 プリント23 東京大都市圏の広がり 授業用3Dツアー">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{--ink:#17202a;--muted:#5b6b7a;--blue:#2563eb;--sky:#eaf2ff;--line:#d7e2ee;--good:#15803d;--bad:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#eef4f8}
+#app{display:grid;grid-template-columns:minmax(320px,430px) 1fr;height:100dvh}
+#panel{background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:18px 18px 28px;z-index:2}
+.kicker{font-size:12px;letter-spacing:.08em;color:var(--blue);font-weight:700}
+h1{font-size:26px;line-height:1.25;margin:6px 0 8px}
+.question{background:var(--sky);border:1px solid #c7dcff;border-radius:14px;padding:12px 14px;font-weight:700;line-height:1.6}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0;font-size:12px;color:var(--muted)}
+.how div{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:8px;line-height:1.5}
+.how b{color:var(--ink);display:block;font-size:13px}
+.progress{height:8px;background:#e5edf5;border-radius:99px;overflow:hidden;margin:16px 0 8px}
+#bar{height:100%;width:0;background:var(--blue);transition:width .4s}
+#stepLabel{font-size:12px;color:var(--muted);font-weight:700}
+h2{font-size:21px;line-height:1.35;margin:8px 0}
+.lead{line-height:1.75;font-size:15px}
+.facts{margin:12px 0;padding:0;list-style:none}
+.facts li{line-height:1.65;padding:8px 0 8px 20px;position:relative;border-bottom:1px dashed var(--line);font-size:14px}
+.facts li:before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.term{background:#fff7e6;border:1px solid #f2d49b;border-radius:12px;padding:11px 13px;line-height:1.65;font-size:14px;margin:12px 0}
+.term b{color:var(--amber)}
+.write{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:11px 13px;line-height:1.65;font-size:14px;margin:12px 0}
+.quiz{border:1px solid var(--line);border-radius:14px;padding:13px;margin:14px 0}
+.quiz h3{margin:0 0 8px;font-size:15px}
+.choice{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer;line-height:1.5}
+.choice:hover{border-color:var(--blue);background:var(--sky)}
+.choice.correct{border-color:var(--good);background:#f0fdf4;font-weight:700}
+.choice.wrong{border-color:var(--bad);background:#fef2f2}
+#feedback{min-height:24px;line-height:1.6;font-size:14px;margin-top:8px}
+.hintBtn{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:4px 0}
+#hint{display:none;color:var(--muted);font-size:13px;line-height:1.6;background:#f7fafc;border-radius:9px;padding:8px}
+.nav{display:flex;gap:10px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding:10px 0 2px}
+.nav button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:15px}
+#next{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--muted)}
+.dot.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+#mapWrap{position:relative;min-height:320px}
+#map{position:absolute;inset:0}
+.maplibregl-popup-content{font-family:inherit;border-radius:10px;line-height:1.55;padding:10px 12px}
+#fallback{display:none;position:absolute;inset:18px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;padding:22px;z-index:5;line-height:1.8;overflow:auto}
+#fallback.show{display:block}
+.legend{position:absolute;left:12px;bottom:28px;z-index:4;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:11px;padding:8px 11px;font-size:12px;line-height:1.7}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:46dvh 54dvh}#mapWrap{order:-1}#panel{border-right:0;border-top:1px solid var(--line);padding:14px}h1{font-size:22px}.how{display:none}.legend{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<main id="panel">
+<div class="kicker">中学2年 地理 ・ 関東地方② ・ プリント23</div>
+<h1>東京大都市圏の広がり<br>3Dツアー</h1>
+<div class="question">今日の問い<br>藤沢の人は、なぜ時間をかけて東京へ通うのか。</div>
+<div class="how">
+<div><b>1. 地図を見る</b>ドラッグで回す・指で広げると大きく</div>
+<div><b>2. クイズに答える</b>わからなければヒント</div>
+<div><b>3. ワークシートに書く</b>✎ のマークが出たら</div>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="stepLabel"></div>
+<section id="card" aria-live="polite"></section>
+<div class="nav">
+<button id="prev" type="button">← 前へ</button>
+<button id="next" type="button">次へ →</button>
+</div>
+<div class="dots" id="dots" aria-label="ステップ選択"></div>
+</main>
+<div id="mapWrap">
+<div id="map" aria-label="東京大都市圏の3D地図"></div>
+<div class="legend"><i style="background:#dc2626"></i>都心<br><i style="background:#2563eb"></i>郊外・新都心<br><i style="background:#059669"></i>横浜・藤沢</div>
+<div id="fallback">
+<h2>地図を読みこめませんでした</h2>
+<p>通信を確認して、ページを再読み込みしてください。左（スマホでは下）の資料カードとクイズは、そのまま使えます。</p>
+<p>東京大都市圏は、東京の都心から50〜70kmの範囲に、鉄道網にそって市街地が広がった地域です。藤沢市もこの中にあります。</p>
+</div>
+</div>
+</div>
+<script>
+const steps=[
+{
+title:"出発：都心に集まる人",
+place:"東京・千代田区",
+center:[139.753,35.685],zoom:11.2,pitch:58,bearing:-18,
+lead:"前の時間のふりかえりです。千代田区には政治・経済・情報の中心となる機関が集まり、鉄道網で周りから多くの人が通ってきます。昼間人口は夜間人口の約18倍になります。",
+facts:["働く場所や学校は都心に集まっている","でも、住む場所は都心だけではない","なぜ働く場所の近くに住まないのかを、地図で追います"],
+term:"<b>昼間人口</b>：昼にその地域にいる人の数。通勤・通学で来る人を含みます。",
+quiz:{q:"千代田区で昼間人口がとても多くなる理由は？",choices:["周りから通勤・通学する人が多いから","夜だけ人が集まるから","住宅しかないから"],answer:0,hint:"政治・経済・情報の中心に、何が集まっていましたか。",ok:"その通りです。働く場所・学ぶ場所に人が集まります。"}
+},
+{
+title:"地価が上がり、住宅地は外へ",
+place:"都心から郊外へ",
+center:[139.70,35.72],zoom:9.4,pitch:52,bearing:0,
+lead:"高度経済成長期から、日本の各地方から多くの人が東京へ移り住みました。人口が集中して住宅地が足りなくなると、土地の値段が高くなりました。",
+facts:["都心では住宅を建てる土地が少なく、値段も高い","住宅地は鉄道の路線にそって広がった","より地価の安い東京の周辺部へ住む人が増えた"],
+term:"<b>地価</b>：土地の値段のこと。都心に近いほど高くなりやすいです。",
+write:"✎ ワークシート①「地価」を書きましょう。",
+quiz:{q:"住宅地が鉄道沿線にそって郊外へ広がった理由は？",choices:["都心の地価が高く、郊外の方が安かったから","鉄道に乗ると家賃が無料になるから","都心に学校がなかったから"],answer:0,hint:"土地の値段と、都心へ通える交通手段を組み合わせましょう。",ok:"正解です。安く住めて、鉄道で都心へ通える場所へ広がりました。"}
+},
+{
+title:"東京大都市圏は50〜70km",
+place:"神奈川・埼玉・千葉・茨城へ",
+center:[139.75,35.75],zoom:8.2,pitch:48,bearing:0,
+lead:"こうして神奈川・埼玉・千葉・茨城などの県にまで広がったのが東京大都市圏です。日本の人口の約3割が集まる、日本最大の都市圏です。",
+facts:["都心から50〜70kmの範囲","鉄道網にそって市街地が広がった","藤沢市も東京大都市圏の中にある"],
+term:"<b>東京大都市圏</b>：東京を中心に、通勤・通学などで結ばれた大きな都市のまとまり。",
+write:"✎ ワークシート②「東京大都市圏」を書きましょう。資料1で、市街地が何にそって広がったかも確認しましょう。",
+quiz:{q:"東京大都市圏の広がりとして正しいものは？",choices:["都心から50〜70km、鉄道網にそって広がる","東京23区の中だけ","海の上だけに広がる"],answer:0,hint:"地図の大きな円と、放射状の線を見ましょう。",ok:"正解です。藤沢もこの大きな圏内に入ります。"}
+},
+{
+title:"過密がつくる都市問題",
+place:"通勤路線と道路",
+center:[139.72,35.68],zoom:9.8,pitch:60,bearing:-25,
+lead:"東京大都市圏では人口が集まりすぎることで、通勤時間帯の電車の混雑や道路の渋滞、ごみの増加などの都市問題が起きてきました。",
+facts:["朝の電車が混む","道路が渋滞する","ごみが増える"],
+term:"<b>過密</b>：人口が集まりすぎること。",
+write:"✎ ワークシート③「過密」を書きましょう。",
+quiz:{q:"過密によって起きる問題はどれですか。",choices:["電車の混雑や道路の渋滞","人口が減りすぎること","鉄道がなくなること"],answer:0,hint:"朝の通勤時間帯を思い浮かべましょう。",ok:"その通りです。人が集まるほど、交通やごみの負担も大きくなります。"}
+},
+{
+title:"対策：時間をずらす・機能を分ける",
+place:"幕張新都心・さいたま新都心",
+center:[139.85,35.82],zoom:8.7,pitch:50,bearing:18,
+lead:"対策として、鉄道網や地下鉄の整備、圏央道などの環状道路の整備が進められてきました。都心に集まった機能を分けるために、幕張新都心やさいたま新都心もつくられました。",
+facts:["通勤ラッシュをさけて通勤する呼びかけがある","幕張新都心・さいたま新都心にオフィスや商業施設が集まる","環状道路で都心を通らずに移動できる"],
+term:"<b>時差通勤</b>：ラッシュの時間帯をさけて通勤すること。<br><b>新都心</b>：都心の機能の一部を受け持つ、新しい中心地。",
+write:"✎ ワークシート④「時差通勤」、⑤「新都心」を書きましょう。",
+quiz:{q:"幕張新都心やさいたま新都心がつくられた目的は？",choices:["都心に集まった機能を分けるため","都心の人を全員移すため","鉄道を止めるため"],answer:0,hint:"会社のオフィスや商業施設を、どこに集めましたか。",ok:"正解です。仕事や買い物の場所を分散させます。"}
+},
+{
+title:"郊外のニュータウンと高齢化",
+place:"多摩ニュータウン",
+center:[139.42,35.63],zoom:11,pitch:58,bearing:-12,
+lead:"住宅の不足に対して、東京の郊外には多摩ニュータウンなどの大きな住宅地がつくられ、都心へ通う人々が住みました。近年は、住む人の高齢化や少子化、建物が古くなることが問題になっています。",
+facts:["同じころに、同じくらいの年の家族が一斉に住み始めた","住む人が同時に年をとる","子どもが少なくなり、建物も古くなる"],
+term:"<b>ニュータウン</b>：郊外に計画的につくられた大きな住宅地。",
+write:"✎ 資料2を見て、多摩市の65歳以上の割合が1980年から2020年にどう変わったか、ノートに書きましょう。",
+quiz:{q:"ニュータウンで高齢化が進みやすい理由は？",choices:["同じ年代の家族が同時期に住み始めたから","若い人だけが住み続けるから","建物が新しくなるから"],answer:0,hint:"住み始めた時期と、家族の年代に注目しましょう。",ok:"その通りです。時間がたつと、住民全体が同時に年をとります。"}
+},
+{
+title:"都心・湾岸では再開発と都心回帰",
+place:"東京湾岸",
+center:[139.78,35.63],zoom:10.8,pitch:62,bearing:24,
+lead:"一方、都心部や湾岸地域では、工場の跡地や古くなった地区をつくり直す再開発が進み、タワーマンションが建って人口が増えています。",
+facts:["工場の跡地などが新しくつくり直される","タワーマンションに住む人が増える","人口が再び都心にもどってくる"],
+term:"<b>再開発</b>：古くなった地区や跡地をつくり直すこと。<br><b>都心回帰</b>：人口が再び都心にもどってくること。<br><b>ドーナツ化現象</b>：人口が都心から郊外へ移っていくこと。都心回帰はその反対です。",
+write:"✎ ワークシート⑥「再開発」、⑦「都心回帰」を書きましょう。",
+quiz:{q:"都心回帰とは、どんな動きですか。",choices:["人口が再び都心にもどってくること","人口が都心から郊外へ移ること","工場だけが増えること"],answer:0,hint:"ドーナツ化現象の反対です。",ok:"正解です。郊外へ広がったあと、都心に住む人も増えています。"}
+},
+{
+title:"全国第2位の大都市・横浜",
+place:"横浜・みなとみらい21",
+center:[139.63,35.45],zoom:10.6,pitch:58,bearing:-20,
+lead:"東京大都市圏には、横浜市・川崎市・さいたま市・千葉市・相模原市の五つの政令指定都市があります。横浜市は370万人以上が暮らす全国第2位の大都市です。",
+facts:["造船所の跡地を再開発した「みなとみらい21」","港北ニュータウンなどの住宅地も発展した","東京の郊外でありながら、大きな中心都市でもある"],
+term:"<b>政令指定都市</b>：人口が多く、県に近い仕事を任されている大きな市。",
+quiz:{q:"横浜市について正しいものはどれですか。",choices:["370万人以上が暮らす全国第2位の大都市","東京大都市圏の外にある","政令指定都市ではない"],answer:0,hint:"人口の多さに注目しましょう。",ok:"正解です。横浜自体も大きな中心になっています。"}
+},
+{
+title:"まとめ：藤沢から東京へ",
+place:"藤沢市",
+center:[139.49,35.34],zoom:9.2,pitch:54,bearing:8,
+lead:"藤沢市は東京大都市圏の中にあります。都心には働く場所や学ぶ場所が集まり、郊外には地価が比較的安く住める住宅地が、鉄道沿線にそって広がりました。",
+facts:["都心：仕事・学校・情報が集まる","郊外：住宅地が鉄道沿線に広がる","藤沢と東京は鉄道で結ばれている"],
+term:"今日の言葉：<b>地価・東京大都市圏・過密・時差通勤・新都心・再開発・都心回帰</b>",
+write:"✎ 今日の問い「藤沢の人は、なぜ時間をかけて東京へ通うのか」に、資料の番号を使ってノートに答えましょう。",
+quiz:{q:"今日のまとめとして一番合うものは？",choices:["都心に仕事が集まり、住む場所は鉄道沿線の郊外へ広がったから","藤沢には鉄道がないから","都心の地価が一番安いから"],answer:0,hint:"働く場所と住む場所が、なぜ離れたのかを思い出しましょう。",ok:"よくできました。これが今日の問いの答えの中心です。"}
+}
+];
+const points=[
+{name:"千代田区（都心）",coord:[139.753,35.685],color:"#dc2626",text:"政治・経済・情報の中心。昼間人口は夜間人口の約18倍。"},
+{name:"さいたま新都心",coord:[139.634,35.893],color:"#2563eb",text:"都心の機能を分けるために作られた新都心。"},
+{name:"幕張新都心",coord:[140.034,35.648],color:"#2563eb",text:"オフィスや商業施設が集まる新都心。"},
+{name:"多摩ニュータウン",coord:[139.42,35.63],color:"#2563eb",text:"郊外の大規模住宅地。高齢化・少子化・老朽化が課題。"},
+{name:"東京湾岸",coord:[139.78,35.63],color:"#7c3aed",text:"再開発とタワーマンションで都心回帰が進む。"},
+{name:"横浜・みなとみらい21",coord:[139.632,35.457],color:"#059669",text:"370万人以上、全国第2位の大都市。"},
+{name:"藤沢市",coord:[139.49,35.34],color:"#059669",text:"東京大都市圏の中。鉄道で東京へ通う人がいる。"}
+];
+let current=0,map=null,mapReady=false;
+const card=document.getElementById('card'),bar=document.getElementById('bar'),label=document.getElementById('stepLabel');
+const prev=document.getElementById('prev'),next=document.getElementById('next'),dots=document.getElementById('dots');
+steps.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.textContent=i+1;b.title=s.title;b.onclick=()=>go(i);dots.appendChild(b);});
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function render(){
+ const s=steps[current];
+ bar.style.width=((current+1)/steps.length*100)+'%';
+ label.textContent=`ステップ ${current+1} / ${steps.length}　・　${s.place}`;
+ card.innerHTML=`<h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>
+ <ul class="facts">${s.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+ <div class="term">${s.term}</div>
+ ${s.write?`<div class="write">${esc(s.write)}</div>`:''}
+ <div class="quiz"><h3>確認クイズ</h3><p>${esc(s.quiz.q)}</p>
+ ${s.quiz.choices.map((c,i)=>`<button type="button" class="choice" data-i="${i}">${'ABC'[i]}. ${esc(c)}</button>`).join('')}
+ <button type="button" class="hintBtn">ヒントを見る</button><div id="hint">${esc(s.quiz.hint)}</div>
+ <div id="feedback" aria-live="polite"></div></div>`;
+ card.querySelector('.hintBtn').onclick=e=>{const h=document.getElementById('hint');h.style.display=h.style.display==='block'?'none':'block';};
+ card.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
+   const i=+btn.dataset.i,fb=document.getElementById('feedback');
+   card.querySelectorAll('.choice').forEach(b=>b.classList.remove('correct','wrong'));
+   if(i===s.quiz.answer){btn.classList.add('correct');fb.innerHTML='⭕ '+esc(s.quiz.ok);}
+   else{btn.classList.add('wrong');fb.textContent='もう一度考えてみましょう。ヒントも使えます。';}
+ });
+ prev.disabled=current===0;
+ next.textContent=current===steps.length-1?'最初にもどる':'次へ →';
+ [...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current));
+ if(mapReady&&map){map.flyTo({center:s.center,zoom:s.zoom,pitch:s.pitch,bearing:s.bearing,duration:1800,essential:true});}
+ document.getElementById('panel').scrollTo({top:0,behavior:'smooth'});
+}
+function go(i){current=Math.max(0,Math.min(steps.length-1,i));render();}
+prev.onclick=()=>go(current-1);
+next.onclick=()=>go(current===steps.length-1?0:current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click();});
+function circle(center,radiusKm){
+ const pts=[];for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;const lat=center[1]+(radiusKm/111)*Math.sin(a);const lng=center[0]+(radiusKm/(111*Math.cos(center[1]*Math.PI/180)))*Math.cos(a);pts.push([lng,lat]);}
+ return {type:'Feature',geometry:{type:'Polygon',coordinates:[pts]},properties:{}};
+}
+function line(coords){return {type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{}};}
+function initMap(){
+ if(typeof maplibregl==='undefined'){document.getElementById('fallback').classList.add('show');return;}
+ try{
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:steps[0].center,zoom:steps[0].zoom,pitch:steps[0].pitch,bearing:steps[0].bearing,attributionControl:true});
+ map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+ let loaded=false;
+ const failTimer=setTimeout(()=>{if(!loaded)document.getElementById('fallback').classList.add('show');},9000);
+ map.on('error',()=>{if(!loaded)document.getElementById('fallback').classList.add('show');});
+ map.on('load',()=>{
+  loaded=true;clearTimeout(failTimer);document.getElementById('fallback').classList.remove('show');mapReady=true;
+  map.addSource('range',{type:'geojson',data:{type:'FeatureCollection',features:[circle([139.753,35.685],50),circle([139.753,35.685],70)]}});
+  map.addLayer({id:'range-fill',type:'fill',source:'range',paint:{'fill-color':'#2563eb','fill-opacity':0.06}});
+  map.addLayer({id:'range-line',type:'line',source:'range',paint:{'line-color':'#2563eb','line-width':2,'line-dasharray':[2,2],'line-opacity':0.75}});
+  const center=[139.753,35.685];
+  const routes=points.slice(1).map(p=>line([center,p.coord]));
+  map.addSource('routes',{type:'geojson',data:{type:'FeatureCollection',features:routes}});
+  map.addLayer({id:'routes-line',type:'line',source:'routes',paint:{'line-color':'#f59e0b','line-width':3,'line-opacity':0.8}});
+  points.forEach(p=>{
+   const el=document.createElement('div');
+   el.style.cssText=`width:18px;height:18px;border-radius:50%;background:${p.color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer`;
+   el.title=p.name;
+   new maplibregl.Marker({element:el}).setLngLat(p.coord)
+    .setPopup(new maplibregl.Popup({offset:18}).setHTML(`<b>${esc(p.name)}</b><br>${esc(p.text)}`)).addTo(map);
+  });
+  render();
+ });
+ }catch(e){document.getElementById('fallback').classList.add('show');}
+}
+render();
+initMap();
+</script>
+</body>
+</html>
