@@ -1,259 +1,625 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>東京大都市圏の広がり 3Dツアー</title>
-<meta name="description" content="中学2年 地理 関東地方 プリント23 東京大都市圏の広がり 授業用3Dツアー">
-<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17202a;--muted:#5b6b7a;--blue:#2563eb;--sky:#eaf2ff;--line:#d7e2ee;--good:#15803d;--bad:#b91c1c;--amber:#b45309}
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#eef4f8}
-#app{display:grid;grid-template-columns:minmax(320px,430px) 1fr;height:100dvh}
-#panel{background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:18px 18px 28px;z-index:2}
-.kicker{font-size:12px;letter-spacing:.08em;color:var(--blue);font-weight:700}
-h1{font-size:26px;line-height:1.25;margin:6px 0 8px}
-.question{background:var(--sky);border:1px solid #c7dcff;border-radius:14px;padding:12px 14px;font-weight:700;line-height:1.6}
-.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0;font-size:12px;color:var(--muted)}
-.how div{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:8px;line-height:1.5}
-.how b{color:var(--ink);display:block;font-size:13px}
-.progress{height:8px;background:#e5edf5;border-radius:99px;overflow:hidden;margin:16px 0 8px}
-#bar{height:100%;width:0;background:var(--blue);transition:width .4s}
-#stepLabel{font-size:12px;color:var(--muted);font-weight:700}
-h2{font-size:21px;line-height:1.35;margin:8px 0}
-.lead{line-height:1.75;font-size:15px}
-.facts{margin:12px 0;padding:0;list-style:none}
-.facts li{line-height:1.65;padding:8px 0 8px 20px;position:relative;border-bottom:1px dashed var(--line);font-size:14px}
-.facts li:before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.term{background:#fff7e6;border:1px solid #f2d49b;border-radius:12px;padding:11px 13px;line-height:1.65;font-size:14px;margin:12px 0}
-.term b{color:var(--amber)}
-.write{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:11px 13px;line-height:1.65;font-size:14px;margin:12px 0}
-.quiz{border:1px solid var(--line);border-radius:14px;padding:13px;margin:14px 0}
-.quiz h3{margin:0 0 8px;font-size:15px}
-.choice{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer;line-height:1.5}
-.choice:hover{border-color:var(--blue);background:var(--sky)}
-.choice.correct{border-color:var(--good);background:#f0fdf4;font-weight:700}
-.choice.wrong{border-color:var(--bad);background:#fef2f2}
-#feedback{min-height:24px;line-height:1.6;font-size:14px;margin-top:8px}
-.hintBtn{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:4px 0}
-#hint{display:none;color:var(--muted);font-size:13px;line-height:1.6;background:#f7fafc;border-radius:9px;padding:8px}
-.nav{display:flex;gap:10px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding:10px 0 2px}
-.nav button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:15px}
-#next{background:var(--blue);border-color:var(--blue);color:#fff}
-.nav button:disabled{opacity:.4;cursor:default}
-.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--muted)}
-.dot.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-#mapWrap{position:relative;min-height:320px}
-#map{position:absolute;inset:0}
-.maplibregl-popup-content{font-family:inherit;border-radius:10px;line-height:1.55;padding:10px 12px}
-#fallback{display:none;position:absolute;inset:18px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;padding:22px;z-index:5;line-height:1.8;overflow:auto}
-#fallback.show{display:block}
-.legend{position:absolute;left:12px;bottom:28px;z-index:4;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:11px;padding:8px 11px;font-size:12px;line-height:1.7}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-@media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:46dvh 54dvh}#mapWrap{order:-1}#panel{border-right:0;border-top:1px solid var(--line);padding:14px}h1{font-size:22px}.how{display:none}.legend{display:none}}
-</style>
-</head>
-<body>
-<div id="app">
-<main id="panel">
-<div class="kicker">中学2年 地理 ・ 関東地方② ・ プリント23</div>
-<h1>東京大都市圏の広がり<br>3Dツアー</h1>
-<div class="question">今日の問い<br>藤沢の人は、なぜ時間をかけて東京へ通うのか。</div>
-<div class="how">
-<div><b>1. 地図を見る</b>ドラッグで回す・指で広げると大きく</div>
-<div><b>2. クイズに答える</b>わからなければヒント</div>
-<div><b>3. ワークシートに書く</b>✎ のマークが出たら</div>
+:root{--sky:#dfe7ec;--ink:#1b2430;--soft:#4f5b69;--rule:rgba(27,36,48,.15);--l1:#e60012;--l2:#0079c2;--l3:#e08a00;--font:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}body{background:var(--sky);color:var(--ink);font:400 16.5px/1.7 var(--font);overflow:hidden}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--l2);outline-offset:2px}
+#app{position:relative;height:100%}#view{position:absolute;inset:0}#gl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#gl.drag{cursor:grabbing}
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lab{position:absolute;left:0;top:0;display:none}.lab svg{position:absolute;overflow:visible}.lab line{stroke:var(--ink);stroke-width:1.2;opacity:.65}
+.lab i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.lab span{position:absolute;white-space:nowrap;font:700 13px/1.3 var(--font);padding:4px 9px;background:rgba(255,255,255,.95);border:1px solid var(--rule);border-radius:4px;box-shadow:0 1px 6px rgba(27,36,48,.14)}
+.lab.hot span{background:var(--ink);color:#fff}
+#wipe{position:absolute;inset:0;background:var(--sky);opacity:0;pointer-events:none;transition:opacity .22s}#wipe.on{opacity:1}
+.tools{position:absolute;right:14px;top:14px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{border:1px solid var(--rule);background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+#hud{position:absolute;right:16px;top:58px;z-index:4;background:rgba(255,255,255,.9);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;text-align:center;min-width:150px;box-shadow:0 4px 18px rgba(27,36,48,.12)}
+#hud b{font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}#hud small{display:block;color:var(--soft);font-weight:700}
+#panel{position:absolute;left:0;top:0;bottom:86px;width:430px;max-width:92vw;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-right:1px solid var(--rule);display:flex;flex-direction:column;z-index:6}
+.plate{padding:14px 20px 10px;border-bottom:3px solid var(--ink);font-weight:700;font-size:19px}.plate small{display:block;color:var(--soft);font-size:13px}
+.mk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;margin-right:9px;font-size:16px;vertical-align:-6px}
+#stop{flex:1;overflow-y:auto;padding:16px 20px}#stop.enter>*{animation:up .5s ease both}#stop.enter>*:nth-child(2){animation-delay:.06s}#stop.enter>*:nth-child(3){animation-delay:.12s}#stop.enter>*:nth-child(4){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:25px;line-height:1.45;margin:0 0 12px}p{margin:0 0 12px}.k{color:#b3172f}.hint{color:var(--soft);font-size:14px}
+.ask{background:#fff7e8;border-left:5px solid var(--l3);padding:10px 12px;font-weight:700;margin:0 0 14px}
+.ws{display:flex;gap:10px;align-items:center;background:#eef6ee;border:1px solid #bcd8bc;border-radius:10px;padding:10px 12px;font-weight:700;margin:14px 0}
+.ws::before{content:"✎";flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2e7d32;color:#fff}
+.qq{font-size:20px;font-weight:700;line-height:1.55;margin:6px 0 12px}.choices{display:grid;gap:8px}
+.choices button{text-align:left;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:11px 13px;font-weight:700;transition:transform .15s,background .15s}
+.choices button:hover{transform:translateX(4px)}.choices button.ok{background:#e6f4e6;border-color:#2e7d32}.choices button.ng{background:#fdecec;border-color:#c62828;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hintb{margin-top:10px;border:0;background:none;color:var(--l2);font-weight:700;text-decoration:underline}
+.verdict{font-weight:700;font-size:18px;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stats div{background:#f5f7f9;border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px;line-height:1.2}.stats span{font-size:13px;color:var(--soft);font-weight:700}
+.legend{list-style:none;padding:0;margin:10px 0}.legend li{display:flex;gap:8px;align-items:center;margin:5px 0;font-weight:700;font-size:14px}
+.sw{width:18px;height:12px;border-radius:3px;border:1px solid var(--rule)}
+.ctl{background:#f5f7f9;border-radius:12px;padding:12px;margin:12px 0}.ctl label{font-weight:700;display:flex;justify-content:space-between}
+.ctl input[type=range]{width:100%;height:36px;accent-color:var(--l2)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;padding:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:6px;animation:pop .4s ease both}.flow b{background:#fff4e0;border:2px solid var(--l3);border-radius:10px;padding:8px 10px}
+.flow li:not(:last-child)::after{content:"→";font-weight:800;color:var(--soft)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.pager{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--rule)}
+.pager button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
+#next{flex:1;background:var(--ink);color:#fff}
+#line{position:absolute;left:0;right:0;bottom:0;height:86px;background:rgba(255,255,255,.95);border-top:1px solid var(--rule);z-index:7;overflow-x:auto;overflow-y:hidden}
+#strip{position:relative;height:100%;min-width:980px}
+.seg{position:absolute;top:34px;height:7px;border-radius:4px}
+.stn{position:absolute;top:8px;transform:translateX(-50%);background:none;border:0;text-align:center;width:86px;padding:0}
+.stn i{display:block;width:19px;height:19px;margin:20px auto 2px;border-radius:50%;background:#fff;border:5px solid var(--c);transition:transform .25s}
+.stn span{font-size:11.5px;font-weight:700;color:var(--soft);white-space:nowrap}
+.stn.cur i{transform:scale(1.45);background:var(--c)}.stn.cur span{color:var(--ink);font-size:12.5px}
+.stn.done i{background:var(--c)}
+#lineName{position:absolute;left:12px;top:6px;font-size:12px;font-weight:700;color:var(--soft)}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(180deg,#cfe0ea,var(--sky))}
+.lcard{background:#fff;border-radius:18px;padding:30px 36px;max-width:520px;width:92vw;box-shadow:0 18px 50px rgba(27,36,48,.2);text-align:center}
+.lk{color:var(--soft);font-weight:700;margin:0}.lcard h2{font-size:38px;line-height:1.35;margin:10px 0}.lq{font-size:19px;font-weight:700}
+.lhow{text-align:left;display:grid;gap:8px;margin:18px 0;padding-left:22px}.lhow small{display:block;color:var(--soft)}
+.lbar{height:10px;background:#e3e8ec;border-radius:6px;overflow:hidden}.lbar i{display:block;height:100%;width:0;background:var(--l2);transition:width .3s}
+#lstart{margin-top:14px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;padding:12px 44px}
+#lstart:disabled{opacity:.35}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:30}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+body.big{font-size:19px}body.big h1{font-size:29px}
+@media(max-width:820px){#panel{top:auto;bottom:86px;left:0;right:0;width:auto;max-height:52%}.plate{padding:9px 14px 6px;font-size:16px}#stop{padding:12px 16px}h1{font-size:21px}#hud{top:52px;right:8px;min-width:110px;padding:6px 10px}#hud b{font-size:22px}.tools{right:8px;top:8px}}
+</style></head><body>
+<div id="loader"><div class="lcard"><p class="lk">中学2年 地理　関東地方②　プリント㉓</p><h2>東京大都市圏の広がり<br>3Dツアー</h2>
+<p class="lq">藤沢の人は、なぜ時間をかけて東京へ通うのか。</p>
+<ol class="lhow"><li><b>模型</b>を見る<small>ドラッグで回す・指で広げると大きく</small></li>
+<li><b>クイズ</b>に答える<small>わからなければヒント</small></li>
+<li><b>ワークシート</b>に書く<small>✎ のマークが出たら</small></li></ol>
+<div class="lbar"><i id="lprog"></i></div><p id="lmsg">まちの模型を組み立てています…</p>
+<button id="lstart" disabled>はじめる</button></div></div>
+<div id="toast"></div>
+<div id="app"><div id="view">
+<canvas id="gl" aria-label="東京大都市圏の3D模型。ドラッグで回転、ホイールやピンチで拡大できます。"></canvas>
+<div id="labels"></div><div id="hud" hidden><b id="hudV"></b><small id="hudL"></small></div><div id="wipe"></div>
+<div class="tools"><button id="tBig">文字を大きく</button><button id="tSound">音</button><button id="tFull">全画面</button><button id="pause">一時停止</button><button id="reset">視点をもどす</button></div>
 </div>
-<div class="progress"><div id="bar"></div></div>
-<div id="stepLabel"></div>
-<section id="card" aria-live="polite"></section>
-<div class="nav">
-<button id="prev" type="button">← 前へ</button>
-<button id="next" type="button">次へ →</button>
+<aside id="panel"><div class="plate"><span class="mk" id="mk">1</span>東京大都市圏の広がり<small>中学2年 地理　教科書 p.240〜241</small></div>
+<div id="stop"></div><div class="pager"><button id="prev">← 前へ</button><button id="next">次へ →</button></div></aside>
+<nav id="line" aria-label="ツアーの駅"><div id="strip"><span id="lineName"></span></div></nav>
 </div>
-<div class="dots" id="dots" aria-label="ステップ選択"></div>
-</main>
-<div id="mapWrap">
-<div id="map" aria-label="東京大都市圏の3D地図"></div>
-<div class="legend"><i style="background:#dc2626"></i>都心<br><i style="background:#2563eb"></i>郊外・新都心<br><i style="background:#059669"></i>横浜・藤沢</div>
-<div id="fallback">
-<h2>地図を読みこめませんでした</h2>
-<p>通信を確認して、ページを再読み込みしてください。左（スマホでは下）の資料カードとクイズは、そのまま使えます。</p>
-<p>東京大都市圏は、東京の都心から50〜70kmの範囲に、鉄道網にそって市街地が広がった地域です。藤沢市もこの中にあります。</p>
-</div>
-</div>
-</div>
+<script src="three.min.js"></script>
+<script src="city.js"></script>
 <script>
-const steps=[
-{
-title:"出発：都心に集まる人",
-place:"東京・千代田区",
-center:[139.753,35.685],zoom:11.2,pitch:58,bearing:-18,
-lead:"前の時間のふりかえりです。千代田区には政治・経済・情報の中心となる機関が集まり、鉄道網で周りから多くの人が通ってきます。昼間人口は夜間人口の約18倍になります。",
-facts:["働く場所や学校は都心に集まっている","でも、住む場所は都心だけではない","なぜ働く場所の近くに住まないのかを、地図で追います"],
-term:"<b>昼間人口</b>：昼にその地域にいる人の数。通勤・通学で来る人を含みます。",
-quiz:{q:"千代田区で昼間人口がとても多くなる理由は？",choices:["周りから通勤・通学する人が多いから","夜だけ人が集まるから","住宅しかないから"],answer:0,hint:"政治・経済・情報の中心に、何が集まっていましたか。",ok:"その通りです。働く場所・学ぶ場所に人が集まります。"}
-},
-{
-title:"地価が上がり、住宅地は外へ",
-place:"都心から郊外へ",
-center:[139.70,35.72],zoom:9.4,pitch:52,bearing:0,
-lead:"高度経済成長期から、日本の各地方から多くの人が東京へ移り住みました。人口が集中して住宅地が足りなくなると、土地の値段が高くなりました。",
-facts:["都心では住宅を建てる土地が少なく、値段も高い","住宅地は鉄道の路線にそって広がった","より地価の安い東京の周辺部へ住む人が増えた"],
-term:"<b>地価</b>：土地の値段のこと。都心に近いほど高くなりやすいです。",
-write:"✎ ワークシート①「地価」を書きましょう。",
-quiz:{q:"住宅地が鉄道沿線にそって郊外へ広がった理由は？",choices:["都心の地価が高く、郊外の方が安かったから","鉄道に乗ると家賃が無料になるから","都心に学校がなかったから"],answer:0,hint:"土地の値段と、都心へ通える交通手段を組み合わせましょう。",ok:"正解です。安く住めて、鉄道で都心へ通える場所へ広がりました。"}
-},
-{
-title:"東京大都市圏は50〜70km",
-place:"神奈川・埼玉・千葉・茨城へ",
-center:[139.75,35.75],zoom:8.2,pitch:48,bearing:0,
-lead:"こうして神奈川・埼玉・千葉・茨城などの県にまで広がったのが東京大都市圏です。日本の人口の約3割が集まる、日本最大の都市圏です。",
-facts:["都心から50〜70kmの範囲","鉄道網にそって市街地が広がった","藤沢市も東京大都市圏の中にある"],
-term:"<b>東京大都市圏</b>：東京を中心に、通勤・通学などで結ばれた大きな都市のまとまり。",
-write:"✎ ワークシート②「東京大都市圏」を書きましょう。資料1で、市街地が何にそって広がったかも確認しましょう。",
-quiz:{q:"東京大都市圏の広がりとして正しいものは？",choices:["都心から50〜70km、鉄道網にそって広がる","東京23区の中だけ","海の上だけに広がる"],answer:0,hint:"地図の大きな円と、放射状の線を見ましょう。",ok:"正解です。藤沢もこの大きな圏内に入ります。"}
-},
-{
-title:"過密がつくる都市問題",
-place:"通勤路線と道路",
-center:[139.72,35.68],zoom:9.8,pitch:60,bearing:-25,
-lead:"東京大都市圏では人口が集まりすぎることで、通勤時間帯の電車の混雑や道路の渋滞、ごみの増加などの都市問題が起きてきました。",
-facts:["朝の電車が混む","道路が渋滞する","ごみが増える"],
-term:"<b>過密</b>：人口が集まりすぎること。",
-write:"✎ ワークシート③「過密」を書きましょう。",
-quiz:{q:"過密によって起きる問題はどれですか。",choices:["電車の混雑や道路の渋滞","人口が減りすぎること","鉄道がなくなること"],answer:0,hint:"朝の通勤時間帯を思い浮かべましょう。",ok:"その通りです。人が集まるほど、交通やごみの負担も大きくなります。"}
-},
-{
-title:"対策：時間をずらす・機能を分ける",
-place:"幕張新都心・さいたま新都心",
-center:[139.85,35.82],zoom:8.7,pitch:50,bearing:18,
-lead:"対策として、鉄道網や地下鉄の整備、圏央道などの環状道路の整備が進められてきました。都心に集まった機能を分けるために、幕張新都心やさいたま新都心もつくられました。",
-facts:["通勤ラッシュをさけて通勤する呼びかけがある","幕張新都心・さいたま新都心にオフィスや商業施設が集まる","環状道路で都心を通らずに移動できる"],
-term:"<b>時差通勤</b>：ラッシュの時間帯をさけて通勤すること。<br><b>新都心</b>：都心の機能の一部を受け持つ、新しい中心地。",
-write:"✎ ワークシート④「時差通勤」、⑤「新都心」を書きましょう。",
-quiz:{q:"幕張新都心やさいたま新都心がつくられた目的は？",choices:["都心に集まった機能を分けるため","都心の人を全員移すため","鉄道を止めるため"],answer:0,hint:"会社のオフィスや商業施設を、どこに集めましたか。",ok:"正解です。仕事や買い物の場所を分散させます。"}
-},
-{
-title:"郊外のニュータウンと高齢化",
-place:"多摩ニュータウン",
-center:[139.42,35.63],zoom:11,pitch:58,bearing:-12,
-lead:"住宅の不足に対して、東京の郊外には多摩ニュータウンなどの大きな住宅地がつくられ、都心へ通う人々が住みました。近年は、住む人の高齢化や少子化、建物が古くなることが問題になっています。",
-facts:["同じころに、同じくらいの年の家族が一斉に住み始めた","住む人が同時に年をとる","子どもが少なくなり、建物も古くなる"],
-term:"<b>ニュータウン</b>：郊外に計画的につくられた大きな住宅地。",
-write:"✎ 資料2を見て、多摩市の65歳以上の割合が1980年から2020年にどう変わったか、ノートに書きましょう。",
-quiz:{q:"ニュータウンで高齢化が進みやすい理由は？",choices:["同じ年代の家族が同時期に住み始めたから","若い人だけが住み続けるから","建物が新しくなるから"],answer:0,hint:"住み始めた時期と、家族の年代に注目しましょう。",ok:"その通りです。時間がたつと、住民全体が同時に年をとります。"}
-},
-{
-title:"都心・湾岸では再開発と都心回帰",
-place:"東京湾岸",
-center:[139.78,35.63],zoom:10.8,pitch:62,bearing:24,
-lead:"一方、都心部や湾岸地域では、工場の跡地や古くなった地区をつくり直す再開発が進み、タワーマンションが建って人口が増えています。",
-facts:["工場の跡地などが新しくつくり直される","タワーマンションに住む人が増える","人口が再び都心にもどってくる"],
-term:"<b>再開発</b>：古くなった地区や跡地をつくり直すこと。<br><b>都心回帰</b>：人口が再び都心にもどってくること。<br><b>ドーナツ化現象</b>：人口が都心から郊外へ移っていくこと。都心回帰はその反対です。",
-write:"✎ ワークシート⑥「再開発」、⑦「都心回帰」を書きましょう。",
-quiz:{q:"都心回帰とは、どんな動きですか。",choices:["人口が再び都心にもどってくること","人口が都心から郊外へ移ること","工場だけが増えること"],answer:0,hint:"ドーナツ化現象の反対です。",ok:"正解です。郊外へ広がったあと、都心に住む人も増えています。"}
-},
-{
-title:"全国第2位の大都市・横浜",
-place:"横浜・みなとみらい21",
-center:[139.63,35.45],zoom:10.6,pitch:58,bearing:-20,
-lead:"東京大都市圏には、横浜市・川崎市・さいたま市・千葉市・相模原市の五つの政令指定都市があります。横浜市は370万人以上が暮らす全国第2位の大都市です。",
-facts:["造船所の跡地を再開発した「みなとみらい21」","港北ニュータウンなどの住宅地も発展した","東京の郊外でありながら、大きな中心都市でもある"],
-term:"<b>政令指定都市</b>：人口が多く、県に近い仕事を任されている大きな市。",
-quiz:{q:"横浜市について正しいものはどれですか。",choices:["370万人以上が暮らす全国第2位の大都市","東京大都市圏の外にある","政令指定都市ではない"],answer:0,hint:"人口の多さに注目しましょう。",ok:"正解です。横浜自体も大きな中心になっています。"}
-},
-{
-title:"まとめ：藤沢から東京へ",
-place:"藤沢市",
-center:[139.49,35.34],zoom:9.2,pitch:54,bearing:8,
-lead:"藤沢市は東京大都市圏の中にあります。都心には働く場所や学ぶ場所が集まり、郊外には地価が比較的安く住める住宅地が、鉄道沿線にそって広がりました。",
-facts:["都心：仕事・学校・情報が集まる","郊外：住宅地が鉄道沿線に広がる","藤沢と東京は鉄道で結ばれている"],
-term:"今日の言葉：<b>地価・東京大都市圏・過密・時差通勤・新都心・再開発・都心回帰</b>",
-write:"✎ 今日の問い「藤沢の人は、なぜ時間をかけて東京へ通うのか」に、資料の番号を使ってノートに答えましょう。",
-quiz:{q:"今日のまとめとして一番合うものは？",choices:["都心に仕事が集まり、住む場所は鉄道沿線の郊外へ広がったから","藤沢には鉄道がないから","都心の地価が一番安いから"],answer:0,hint:"働く場所と住む場所が、なぜ離れたのかを思い出しましょう。",ok:"よくできました。これが今日の問いの答えの中心です。"}
+'use strict';
+const T=window.THREE,$=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+const ease=t=>1-Math.pow(1-t,3);
+const rng=seed=>{let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
+const lin=h=>new T.Color(h).convertSRGBToLinear();
+const mat=(h,o)=>{const m=new T.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0},o||{}));m.color.copy(lin(h));return m};
+const basic=(h,o)=>{const m=new T.MeshBasicMaterial(o||{});m.color.copy(lin(h));return m};
+const SFX=(()=>{let ac=null,on=true;const ctx=()=>{if(!on)return null;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac};
+const tone=(f,t0,d,type,v,f2)=>{const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)};
+const noise=(t0,d,v,f,q,sw)=>{const a=ctx();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+t0;s.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(sw)fl.frequency.exponentialRampToValueAtTime(sw,t+d);fl.Q.value=q||1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.25);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(a.destination);s.start(t)};
+return{get on(){return on},set(v){on=v;if(on)ctx()},unlock(){ctx()},tick(){tone(1400,0,.05,'triangle',.05)},whoosh(){noise(0,.5,.1,500,.8,2400)},
+ok(){tone(784,0,.16,'triangle',.14);tone(1047,.11,.18,'triangle',.14);tone(1568,.22,.35,'sine',.1)},
+ng(){tone(220,0,.18,'square',.05,180);tone(196,.15,.28,'square',.05,150)},
+pop(){tone(660,0,.08,'sine',.1,990)},chime(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.5,'sine',.08))},
+train(){noise(0,1.4,.07,700,.6,1600)}}})();
+let toastT=0;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
+/* ================= 3D scene: Kanto diorama ================= */
+const COL={sky:0xdfe7ec,sea:0x86b3c9,land:0xf2efe6,land2:0xe6e1d2,park:0xa9cf8f,river:0x7fb3cc};
+const LON0=139.767,LAT0=35.681,KX=90.4,KZ=111; // 1 unit = 1km, origin Tokyo station
+const cx=lon=>(lon-LON0)*KX, cz=lat=>-(lat-LAT0)*KZ;
+const P=(lon,lat)=>[cx(lon),cz(lat)], V=(lon,lat,y)=>new T.Vector3(cx(lon),y||0,cz(lat));
+const dec=polys=>polys.map(poly=>poly.map(r=>{const o=[];for(let k=0;k<r.length;k+=2)o.push([cx(139+r[k]/1e4),cz(35+r[k+1]/1e4)]);return o}));
+function extrude(rings,depth,material){const shapes=rings.map(poly=>{const s=new T.Shape(poly[0].map(p=>new T.Vector2(p[0],-p[1])));poly.slice(1).forEach(h=>s.holes.push(new T.Path(h.map(p=>new T.Vector2(p[0],-p[1])))));return s});
+const g=new T.ExtrudeGeometry(shapes,{depth,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);return new T.Mesh(g,material)}
+function ringLines(rings,y,color,op){const pts=[];rings.forEach(poly=>poly.forEach(r=>{for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];pts.push(a[0],y,a[1],b[0],y,b[1])}}));
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+const m=new T.LineBasicMaterial({transparent:true,opacity:op});m.color.copy(lin(color));return new T.LineSegments(g,m)}
+function ribbon(pts,w,y,material){const pos=[],idx=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
+let dx=b[0]-a[0],dz=b[1]-a[1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;
+pos.push(pts[i][0]-dz*w/2,y,pts[i][1]+dx*w/2,pts[i][0]+dz*w/2,y,pts[i][1]-dx*w/2);
+if(i){const k=i*2;idx.push(k-2,k-1,k,k-1,k+1,k)}}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+const m=new T.Mesh(g,material);m.material.side=T.DoubleSide;return m}
+const ptVS='attribute float size;attribute float alpha;attribute vec3 pcol;uniform float uS;varying float vA;varying vec3 vC;void main(){vA=alpha;vC=pcol;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=size*uS/-mv.z;gl_Position=projectionMatrix*mv;}';
+const ptFS='varying float vA;varying vec3 vC;void main(){vec2 p=gl_PointCoord-0.5;float d=length(p);if(d>0.5)discard;float e=smoothstep(0.5,0.28,d);gl_FragColor=vec4(mix(vec3(1.0),vC,smoothstep(0.0,0.22,d)),vA*e);}';
+const pointUniforms={uS:{value:700}};
+function pointCloud(n){const g=new T.BufferGeometry();const pos=new Float32Array(n*3),size=new Float32Array(n),alpha=new Float32Array(n),col=new Float32Array(n*3);
+g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('size',new T.BufferAttribute(size,1));
+g.setAttribute('alpha',new T.BufferAttribute(alpha,1));g.setAttribute('pcol',new T.BufferAttribute(col,3));
+const m=new T.ShaderMaterial({uniforms:pointUniforms,vertexShader:ptVS,fragmentShader:ptFS,transparent:true,depthWrite:false});
+const p=new T.Points(g,m);p.frustumCulled=false;p.renderOrder=6;
+return{p,pos,size,alpha,col,n,dirty(){g.attributes.position.needsUpdate=g.attributes.size.needsUpdate=g.attributes.alpha.needsUpdate=g.attributes.pcol.needsUpdate=true}}}
+const inPoly=(ring,x,y)=>{let c=false;for(let a=0,b=ring.length-1;a<ring.length;b=a++){const xa=ring[a][0],ya=ring[a][1],xb=ring[b][0],yb=ring[b][1];if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)c=!c}return c};
+const inPolys=(polys,x,y)=>polys.some(p=>inPoly(p[0],x,y)&&!p.slice(1).some(h=>inPoly(h,x,y)));
+
+let scene,camera,renderer,sunLight,hemi;
+const G={}; // animated groups
+const labels=[];
+function addLabel(text,lon,lat,y,dx,dy,hot){const el=document.createElement('div');el.className='lab'+(hot?' hot':'');
+dx=dx===undefined?34:dx;dy=dy===undefined?-30:dy;
+el.innerHTML='<svg width="2" height="2"><line x1="0" y1="0" x2="'+dx+'" y2="'+dy+'"/></svg><i></i><span></span>';
+const chip=el.querySelector('span');chip.textContent=text;chip.style.left=dx+'px';chip.style.top=dy+'px';
+chip.style.transform='translate('+(dx<0?'-100%':'0')+','+(dy<0?'-100%':'0')+')';
+$('#labels').appendChild(el);const L={el,pos:V(lon,lat,y||0.4),on:false};labels.push(L);return L}
+const LAB={};
+function buildScene(){
+scene=new T.Scene();scene.background=new T.Color(COL.sky);scene.fog=new T.Fog(lin(COL.sky),90,240);
+camera=new T.PerspectiveCamera(42,1,0.1,600);
+hemi=new T.HemisphereLight(0xf2f6f8,0x8d8a80,0.6);scene.add(hemi);
+sunLight=new T.DirectionalLight(0xfff4e2,1.05);sunLight.position.set(-40,70,35);sunLight.castShadow=true;
+sunLight.shadow.mapSize.set(1024,1024);const sc=sunLight.shadow.camera;sc.left=-85;sc.right=85;sc.bottom=-85;sc.top=85;sc.near=1;sc.far=220;
+sunLight.shadow.bias=-0.0005;sunLight.shadow.normalBias=0.05;scene.add(sunLight);
+const sea=new T.Mesh(new T.PlaneGeometry(520,520),mat(COL.sea,{roughness:.45}));sea.rotation.x=-Math.PI/2;sea.position.y=-0.05;sea.receiveShadow=true;scene.add(sea);G.sea=sea;
+/* land */
+const landPolys=[];
+(window.KANTO||[]).forEach(k=>{const rings=dec(k[1]);landPolys.push(rings);const m=extrude(rings,0.14,mat(COL.land2,{roughness:.95}));m.receiveShadow=true;scene.add(m)});
+const wardPolys=[];
+(window.WARDS||[]).forEach(w=>{const rings=dec(w[1]);wardPolys.push(rings);const m=extrude(rings,0.2,mat(COL.land,{roughness:.9}));m.receiveShadow=true;scene.add(m);
+scene.add(ringLines(rings.map(p=>[p[0]]),0.21,0x8c8f96,0.5))});
+(window.WARDX||[]).forEach(u=>{const rings=dec(u);wardPolys.push(rings);const m=extrude(rings,0.2,mat(COL.land,{roughness:.9}));m.receiveShadow=true;scene.add(m)});
+G.landPolys=landPolys;G.wardPolys=wardPolys;
+const onLand=(x,z)=>landPolys.some(r=>inPolys(r,x,z))||wardPolys.some(r=>inPolys(r,x,z));
+G.onLand=onLand;
+/* Mt Fuji + hills */
+const fuji=new T.Group();fuji.position.copy(V(138.727,35.361,0));
+const cone=new T.Mesh(new T.ConeGeometry(13,7.5,48),mat(0x7d94a8,{roughness:1}));cone.position.y=3.75;cone.castShadow=true;fuji.add(cone);
+const snow=new T.Mesh(new T.ConeGeometry(4.6,2.7,48),mat(0xffffff,{roughness:.6}));snow.position.y=6.2;fuji.add(snow);scene.add(fuji);
+const rh=rng(77);
+for(let i=0;i<26;i++){const lon=138.75+rh()*0.75,lat=35.72+rh()*0.55;const h=new T.Mesh(new T.ConeGeometry(3+rh()*5,1.2+rh()*2.2,20),mat(0x9db98d,{roughness:1}));
+h.position.copy(V(lon,lat,0.4));h.castShadow=true;scene.add(h)}
+/* clouds */
+G.clouds=new T.Group();const cm=basic(0xffffff,{transparent:true,opacity:.72});
+for(let i=0;i<22;i++){const c=new T.Group();const n=3+Math.floor(rh()*3);
+for(let j=0;j<n;j++){const s=new T.Mesh(new T.SphereGeometry(1.6+rh()*2.2,14,10),cm);s.scale.y=.45;s.position.set(j*2.4-n,0,(rh()-.5)*2);c.add(s)}
+c.position.set(-90+rh()*190,22+rh()*10,-95+rh()*170);c.scale.setScalar(.62);c.userData.v=.35+rh()*.7;G.clouds.add(c)}
+scene.add(G.clouds);
+/* rail lines (extended to suburbs) */
+const LN={
+tokaido:{c:0xf68b1e,s:[[139.490,35.338],[139.550,35.370],[139.620,35.400],[139.671,35.430],[139.697,35.465],[139.728,35.503],[139.695,35.515],[139.716,35.563],[139.735,35.607],[139.739,35.629],[139.748,35.646],[139.757,35.655],[139.767,35.681]]},
+odakyu:{c:0x1d6ab9,s:[[139.470,35.340],[139.490,35.338],[139.556,35.372],[139.600,35.420],[139.620,35.500],[139.600,35.600],[139.637,35.651],[139.668,35.662],[139.701,35.691]]},
+chuoline:{c:0xf15a22,s:[[139.310,35.650],[139.420,35.675],[139.500,35.700],[139.555,35.703],[139.620,35.705],[139.650,35.705],[139.701,35.691],[139.730,35.686],[139.767,35.681]]},
+keio:{c:0xd4006a,s:[[139.330,35.635],[139.430,35.640],[139.540,35.655],[139.637,35.651],[139.700,35.690]]},
+tobu:{c:0x00418e,s:[[139.650,35.920],[139.680,35.840],[139.710,35.760],[139.711,35.730],[139.740,35.700],[139.771,35.728]]},
+keihin:{c:0x00b2e5,s:[[139.660,35.910],[139.690,35.845],[139.717,35.802],[139.739,35.752],[139.761,35.738],[139.777,35.714],[139.767,35.681]]},
+joban:{c:0x00b261,s:[[140.030,35.900],[139.970,35.830],[139.925,35.786],[139.848,35.766],[139.805,35.750],[139.777,35.714]]},
+sobu:{c:0xd8b400,s:[[140.120,35.650],[140.030,35.680],[139.945,35.727],[139.883,35.733],[139.842,35.706],[139.786,35.697],[139.767,35.681]]},
+keiyo:{c:0xc9242f,s:[[140.100,35.600],[140.030,35.625],[139.930,35.640],[139.862,35.645],[139.827,35.646],[139.767,35.681]]},
+seibu:{c:0x009ad6,s:[[139.450,35.790],[139.550,35.770],[139.630,35.760],[139.711,35.730]]},
+toyoko:{c:0xda0442,s:[[139.620,35.450],[139.668,35.505],[139.668,35.560],[139.668,35.608],[139.702,35.658]]},
+yamanote:{c:0x80c241,s:[[139.767,35.681],[139.773,35.698],[139.778,35.722],[139.767,35.732],[139.747,35.737],[139.729,35.732],[139.711,35.730],[139.704,35.713],[139.700,35.691],[139.702,35.670],[139.710,35.647],[139.724,35.626],[139.739,35.629],[139.748,35.646],[139.757,35.655],[139.767,35.681]]}
+};
+G.LN=LN;
+Object.keys(LN).forEach(k=>{const L=LN[k];L.pts=L.s.map(p=>P(p[0],p[1]));
+L.curve=new T.CatmullRomCurve3(L.s.map(p=>V(p[0],p[1],0.34)));
+const m=ribbon(L.pts,k==='yamanote'?0.3:0.22,0.3,mat(L.c,{roughness:.5}));scene.add(m);
+L.s.forEach(p=>{const st=new T.Mesh(new T.CylinderGeometry(.32,.32,.16,18),mat(0xffffff));st.position.copy(V(p[0],p[1],0.34));st.castShadow=true;scene.add(st)})});
+/* trains */
+G.trains=[];
+const trainCols={tokaido:0xf68b1e,odakyu:0x1d6ab9,chuoline:0xf15a22,keio:0xd4006a,tobu:0x00418e,keihin:0x00b2e5,joban:0x00b261,sobu:0xffd400,keiyo:0xc9242f,seibu:0x009ad6,toyoko:0xda0442,yamanote:0x80c241};
+Object.keys(LN).forEach((k,ki)=>{for(let i=0;i<2;i++){const g=new T.Group();
+for(let car=0;car<4;car++){const body=new T.Mesh(new T.BoxGeometry(.55,.5,1.5),mat(0xf4f6f8,{roughness:.35,metalness:.25}));body.castShadow=true;
+const stripe=new T.Mesh(new T.BoxGeometry(.57,.16,1.52),mat(trainCols[k],{roughness:.4}));stripe.position.y=.05;
+const win=new T.Mesh(new T.BoxGeometry(.57,.18,1.3),mat(0x2b3a46,{roughness:.2,metalness:.4}));win.position.y=.17;
+const c=new T.Group();c.add(body,stripe,win);c.position.z=car*1.62;g.add(c)}
+scene.add(g);G.trains.push({g,curve:LN[k].curve,u:(ki*.13+i*.5)%1,dir:i?1:-1,speed:.028+((ki*7)%5)*.004,key:k})}});
+/* ring roads */
+function ringRoad(radius,color,y){const pts=[];for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;pts.push([Math.cos(a)*radius*1.02,Math.sin(a)*radius*0.94])}
+const m=ribbon(pts,.55,y,mat(color,{roughness:.6}));scene.add(m);return pts}
+G.kenoPts=ringRoad(52,0x5b6470,0.26);G.gaikanPts=ringRoad(30,0x8a939c,0.25);
+/* cars on ring roads */
+G.cars=[];const carGeo=new T.BoxGeometry(.5,.32,1.05);
+for(let i=0;i<46;i++){const c=new T.Mesh(carGeo,mat([0xe23b4e,0x3c7fd0,0xf2f2f2,0xf5a623,0x7ac74f][i%5],{roughness:.35,metalness:.2}));
+c.castShadow=true;scene.add(c);G.cars.push({m:c,u:Math.random(),r:i<30?52:30,speed:(i<30?.014:.02)*(i%2?1:-1)})}
+/* 50/70km rings (dashed glow) */
+G.rings=new T.Group();
+[50,70].forEach((r,ri)=>{const pts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;pts.push(new T.Vector3(Math.cos(a)*r,0.5,Math.sin(a)*r))}
+const g=new T.BufferGeometry().setFromPoints(pts);
+const line=new T.Line(g,new T.LineDashedMaterial({color:ri?0xe08a00:0xe60012,dashSize:2.2,gapSize:1.4,transparent:true,opacity:.95}));
+line.computeLineDistances();G.rings.add(line);
+const disc=new T.Mesh(new T.CircleGeometry(r,72),basic(ri?0xe08a00:0xe60012,{transparent:true,opacity:.05,depthWrite:false}));
+disc.rotation.x=-Math.PI/2;disc.position.y=0.22;G.rings.add(disc)});
+G.rings.visible=false;scene.add(G.rings);
+/* ---- city buildings (instanced, grow-in) ---- */
+const CENTRES=[
+{k:'otemachi',p:[139.7655,35.685],h:2.6,s:2.2},{k:'shinjuku',p:[139.6935,35.6905],h:3.0,s:1.8},
+{k:'shibuya',p:[139.702,35.6585],h:2.2,s:1.5},{k:'ikebukuro',p:[139.713,35.729],h:2.0,s:1.5},
+{k:'toranomon',p:[139.744,35.666],h:2.8,s:1.8},{k:'shiodome',p:[139.761,35.665],h:2.3,s:1.3},
+{k:'shinagawa',p:[139.742,35.628],h:1.9,s:1.4},{k:'toyosu',p:[139.79,35.65],h:2.0,s:1.8},
+{k:'odaiba',p:[139.776,35.627],h:1.3,s:1.4},{k:'yokohama',p:[139.638,35.466],h:2.4,s:2.4},
+{k:'minatomirai',p:[139.632,35.457],h:3.0,s:1.6},{k:'kawasaki',p:[139.697,35.531],h:1.7,s:1.7},
+{k:'saitama',p:[139.634,35.906],h:1.9,s:2.0},{k:'chiba',p:[140.113,35.607],h:1.7,s:2.0},
+{k:'makuhari',p:[140.034,35.648],h:2.1,s:1.5},{k:'sagamihara',p:[139.373,35.571],h:1.2,s:1.8},
+{k:'tachikawa',p:[139.414,35.698],h:1.4,s:1.6},{k:'fujisawa',p:[139.49,35.338],h:1.1,s:1.6},
+{k:'tama',p:[139.447,35.632],h:1.0,s:2.2},{k:'omiya',p:[139.624,35.906],h:1.6,s:1.6}
+].map(c=>Object.assign(c,{x:cx(c.p[0]),z:cz(c.p[1])}));
+G.CENTRES=CENTRES;
+const rb=rng(20261213),B=[];
+for(let x=-62;x<52;x+=1.15)for(let z=-46;z<52;z+=1.15){
+const px=x+(rb()-.5)*.7,pz=z+(rb()-.5)*.7,d0=Math.hypot(px,pz);
+let dense=0,peak=0;CENTRES.forEach(c=>{const d2=((px-c.x)**2+(pz-c.z)**2)/(c.s*c.s*4);const w=Math.exp(-d2);dense=Math.max(dense,w);peak=Math.max(peak,c.h*w)});
+const keep=.10+.55*Math.exp(-d0/26)+dense*.5;
+if(rb()>keep)continue;if(!onLand(px,pz))continue;
+let h=.22+rb()*.35+peak*(0.35+0.85*Math.pow(rb(),1.7));
+B.push({x:px,z:pz,w:.55+rb()*.6,d:.55+rb()*.6,h,rot:(rb()-.5)*.5,tone:.82+rb()*.16,glass:h>1.2&&rb()<.65,birth:1955+clamp(d0,0,70)*.75+rb()*14})}
+const bgeo=new T.BoxGeometry(1,1,1);bgeo.translate(0,.5,0);
+G.bmesh=new T.InstancedMesh(bgeo,mat(0xffffff,{roughness:.65}),B.length);
+G.bmesh.castShadow=true;G.bmesh.receiveShadow=true;G.bmesh.frustumCulled=false;scene.add(G.bmesh);
+G.B=B;
+{const bc=new T.Color();B.forEach((b,k)=>{if(b.glass)bc.setRGB(.55*b.tone,.7*b.tone,.85*b.tone);else bc.setRGB(b.tone,b.tone*.985,b.tone*.95);G.bmesh.setColorAt(k,bc)});
+if(G.bmesh.instanceColor)G.bmesh.instanceColor.needsUpdate=true}
+const dmy=new T.Object3D();
+G.setBuildings=function(year,grow){B.forEach((b,k)=>{let s=1;
+if(year!==null&&year!==undefined)s=smooth(b.birth,b.birth+7,year);
+if(grow!==undefined)s*=grow;
+dmy.position.set(b.x,.2,b.z);dmy.rotation.set(0,b.rot,0);dmy.scale.set(b.w,Math.max(.001,b.h*s),b.d);dmy.updateMatrix();G.bmesh.setMatrixAt(k,dmy.matrix)});
+G.bmesh.instanceMatrix.needsUpdate=true};
+/* ---- suburban houses along rail corridors ---- */
+const H=[];const rh2=rng(555);
+Object.keys(LN).forEach(k=>{if(k==='yamanote')return;const curve=LN[k].curve;
+for(let i=0;i<260;i++){const u=Math.pow(rh2(),.8);const pt=curve.getPointAt(u);
+const side=rh2()<.5?-1:1,off=.7+Math.pow(rh2(),1.6)*4.2;
+const tan=curve.getTangentAt(u);const px=pt.x+(-tan.z)*side*off+(rh2()-.5)*1.2,pz=pt.z+(tan.x)*side*off+(rh2()-.5)*1.2;
+const d0=Math.hypot(px,pz);if(d0<7||d0>72)continue;if(!onLand(px,pz))continue;
+H.push({x:px,z:pz,rot:rh2()*Math.PI,birth:1958+d0*.72+rh2()*12,tone:.85+rh2()*.15,
+roof:[0xb5543c,0x5b7a99,0x707880,0x9c6644,0x4f7a5a][Math.floor(rh2()*5)]})}});
+const hgeo=new T.BoxGeometry(1,1,1);hgeo.translate(0,.5,0);
+G.hmesh=new T.InstancedMesh(hgeo,mat(0xffffff,{roughness:.9}),H.length);
+G.hmesh.castShadow=true;G.hmesh.frustumCulled=false;scene.add(G.hmesh);
+const rgeo=new T.ConeGeometry(.78,.5,4);rgeo.translate(0,.25,0);rgeo.rotateY(Math.PI/4);
+G.rmesh=new T.InstancedMesh(rgeo,mat(0xffffff,{roughness:.9}),H.length);
+G.rmesh.castShadow=true;G.rmesh.frustumCulled=false;scene.add(G.rmesh);
+G.H=H;
+{const c=new T.Color();H.forEach((h,k)=>{c.setRGB(h.tone,h.tone*.97,h.tone*.92);G.hmesh.setColorAt(k,c);
+c.copy(lin(h.roof));G.rmesh.setColorAt(k,c)});
+if(G.hmesh.instanceColor)G.hmesh.instanceColor.needsUpdate=true;
+if(G.rmesh.instanceColor)G.rmesh.instanceColor.needsUpdate=true}
+G.setHouses=function(year){H.forEach((h,k)=>{const s=year===null||year===undefined?1:smooth(h.birth,h.birth+4,year);
+const pop=s<=0?0.001:(s<1?Math.sin(s*Math.PI*.5)*1.12:1);
+dmy.position.set(h.x,.16,h.z);dmy.rotation.set(0,h.rot,0);dmy.scale.set(.58*pop,.48*pop,.58*pop);dmy.updateMatrix();G.hmesh.setMatrixAt(k,dmy.matrix);
+dmy.position.y=.16+.48*pop;dmy.scale.set(.62*pop,.8*pop,.62*pop);dmy.updateMatrix();G.rmesh.setMatrixAt(k,dmy.matrix)});
+G.hmesh.instanceMatrix.needsUpdate=true;G.rmesh.instanceMatrix.needsUpdate=true};
+/* ---- landmarks ---- */
+const lm=new T.Group();scene.add(lm);
+function at(lon,lat){const g=new T.Group();g.position.copy(V(lon,lat,.2));lm.add(g);return g}
+function box(g,w,h,d,x,y,z,color,ry){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(color,{roughness:.55}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
+/* Tokyo Tower */
+{const g=at(139.7454,35.6586);const red=mat(0xe4572e,{roughness:.5});
+for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;const leg=new T.Mesh(new T.CylinderGeometry(.06,.1,2.6,8),red);
+leg.position.set(Math.cos(a)*.42,1.3,Math.sin(a)*.42);leg.rotation.z=Math.cos(a)*.17;leg.rotation.x=-Math.sin(a)*.17;leg.castShadow=true;g.add(leg)}
+[0.9,1.7,2.45].forEach((y,i)=>{const ring=new T.Mesh(new T.TorusGeometry(.62-i*.17,.05,8,24),red);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring)});
+box(g,.75,.3,.75,0,1.55,0,0xf4f6f8);const ant=new T.Mesh(new T.CylinderGeometry(.02,.05,1.1,8),red);ant.position.y=3.1;g.add(ant)}
+/* Skytree */
+{const g=at(139.8107,35.7101);const steel=mat(0xc9d3db,{roughness:.3,metalness:.35});
+const body=new T.Mesh(new T.CylinderGeometry(.14,.55,4.4,10),steel);body.position.y=2.2;body.castShadow=true;g.add(body);
+[2.6,3.5].forEach(y=>{const d=new T.Mesh(new T.CylinderGeometry(.42,.42,.28,16),mat(0xe8eef2));d.position.y=y;d.castShadow=true;g.add(d)});
+const ant=new T.Mesh(new T.CylinderGeometry(.015,.06,1.2,8),steel);ant.position.y=4.9;g.add(ant)}
+/* Tokyo station brick */
+{const g=at(139.7671,35.6812);box(g,.5,.55,2.6,0,.28,0,0x9c4a38);box(g,.62,.18,2.8,0,.62,0,0x3f5a52);
+[-1,0,1].forEach(z=>box(g,.7,.8,.5,0,.4,z,0xa8553f))}
+/* Rainbow bridge */
+{const g=new T.Group();scene.add(g);const a=V(139.763,35.640,.2),b=V(139.776,35.627,.2);
+const mid=a.clone().add(b).multiplyScalar(.5);mid.y=1.5;
+const curve=new T.QuadraticBezierCurve3(a,mid,b);
+const deck=new T.Mesh(new T.TubeGeometry(curve,24,.09,8),mat(0xf0f3f5,{roughness:.4}));deck.castShadow=true;g.add(deck);
+[.25,.75].forEach(u=>{const p=curve.getPoint(u);const tw=new T.Mesh(new T.BoxGeometry(.14,1.5,.3),mat(0xf0f3f5));tw.position.set(p.x,.75,p.z);tw.castShadow=true;g.add(tw)})}
+/* Yokohama ferris wheel (rotates) */
+G.wheel=new T.Group();{const g=at(139.636,35.455);
+const rim=new T.Mesh(new T.TorusGeometry(1.15,.06,10,40),mat(0xffffff,{roughness:.4}));rim.castShadow=true;G.wheel.add(rim);
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const cab=box(G.wheel,.3,.34,.3,Math.cos(a)*1.15,Math.sin(a)*1.15,0,[0xe23b4e,0xf5a623,0x3c7fd0,0x7ac74f][i%4]);cab.userData.a=a;
+const spoke=new T.Mesh(new T.CylinderGeometry(.025,.025,1.15,6),mat(0xdde3e8));spoke.position.set(Math.cos(a)*.57,Math.sin(a)*.57,0);spoke.rotation.z=a+Math.PI/2;G.wheel.add(spoke)}
+G.wheel.position.y=1.45;g.add(G.wheel);
+[-.5,.5].forEach(x=>{const leg=new T.Mesh(new T.CylinderGeometry(.07,.07,1.7,8),mat(0xdde3e8));leg.position.set(x,.8,0);leg.rotation.z=x>0?-.3:.3;g.add(leg)})}
+/* Landmark tower Yokohama */
+{const g=at(139.631,35.455);box(g,.9,3.6,.9,0,1.8,0,0xb9c8d4);box(g,.6,.5,.6,0,3.85,0,0x9fb4c4)}
+/* Makuhari / Saitama new center towers (rise on step) */
+G.newCenters=new T.Group();scene.add(G.newCenters);
+[[140.034,35.648],[139.634,35.906]].forEach((p,ci)=>{const g=new T.Group();g.position.copy(V(p[0],p[1],.2));G.newCenters.add(g);
+const rr=rng(900+ci);for(let i=0;i<16;i++){const h=1+rr()*2.4;const m=box(g,.7+rr()*.5,h,.7+rr()*.5,(rr()-.5)*4.5,h/2,(rr()-.5)*4.5,rr()<.5?0xa9c4d8:0xe8e2d4,rr()*.6);m.userData.h=h}
+g.userData.rise=0});
+/* Tama new town apartment slabs */
+G.tama=new T.Group();scene.add(G.tama);
+{const rr=rng(4242);for(let i=0;i<42;i++){const lon=139.425+rr()*.05,lat=35.615+rr()*.035;
+const g=new T.Group();g.position.copy(V(lon,lat,.2));g.rotation.y=(rr()-.5)*.7;G.tama.add(g);
+const h=.9+rr()*.7;box(g,1.7,h,.55,0,h/2,0,0xe9e4d8);
+for(let f=0;f<4;f++)box(g,1.72,.07,.57,0,.25+f*h/4.2,0,0xcbbfa8);
+const tree=new T.Mesh(new T.SphereGeometry(.42,10,8),mat(0x7fae6a));tree.position.set(1.15,.55,.4);tree.castShadow=true;g.add(tree)}}
+/* Bay towers (rise) */
+G.bay=new T.Group();scene.add(G.bay);
+{const rr=rng(3131);[[139.79,35.65],[139.776,35.627],[139.745,35.62],[139.70,35.60]].forEach(p=>{
+for(let i=0;i<9;i++){const g=new T.Group();g.position.copy(V(p[0]+(rr()-.5)*.018,p[1]+(rr()-.5)*.014,.2));G.bay.add(g);
+const h=1.6+rr()*2.2;const m=box(g,.62,h,.62,0,h/2,0,0xc7d6e2,rr()*.5);m.userData.h=h;
+box(g,.66,.12,.66,0,h+.06,0,0x8fa9bc)}})}
+/* land-price columns at center */
+G.price=new T.Group();scene.add(G.price);G.priceCols=[];
+{const rr=rng(2024);for(let i=0;i<34;i++){const a=rr()*Math.PI*2,r=Math.pow(rr(),1.4)*7;
+const lon=LON0+Math.cos(a)*r/KX,lat=LAT0-Math.sin(a)*r/KZ;
+const g=new T.Group();g.position.copy(V(lon,lat,.2));G.price.add(g);
+const h=4.6*Math.exp(-r/3.2)+.5;
+const col=new T.Mesh(new T.CylinderGeometry(.34,.42,1,14),mat(0xe60012,{transparent:true,opacity:.82,roughness:.35}));
+col.position.y=.5;col.castShadow=true;g.add(col);
+const cap=new T.Mesh(new T.SphereGeometry(.4,14,10),basic(0xffd23f));cap.position.y=1;g.add(cap);
+G.priceCols.push({g,col,cap,h,r})}}
+G.price.visible=false;
+/* commuter flow particles */
+G.flow=pointCloud(2600);scene.add(G.flow.p);G.flowData=[];
+{const rr=rng(8080);const keys=Object.keys(LN).filter(k=>k!=='yamanote');
+for(let i=0;i<G.flow.n;i++){const k=keys[Math.floor(rr()*keys.length)];
+G.flowData.push({curve:LN[k].curve,u:rr(),speed:.05+rr()*.09,off:(rr()-.5)*.8,col:new T.Color(LN[k].c)})}}
+/* people dots for crowding / aging */
+G.people=pointCloud(1600);scene.add(G.people.p);G.peopleData=[];
+{const rr=rng(6060);for(let i=0;i<G.people.n;i++){const a=rr()*Math.PI*2,r=Math.pow(rr(),.6)*10;
+G.peopleData.push({x:Math.cos(a)*r,z:Math.sin(a)*r*.8,y:.5+rr()*1.6,ph:rr()*6.28,old:rr()})}}
+/* ships in bay */
+G.ships=[];
+for(let i=0;i<5;i++){const g=new T.Group();const hull=box(g,2.6,.5,.8,0,.25,0,0x37474f);box(g,.7,.8,.7,-.8,.85,0,0xf4f6f8);
+[0xe23b4e,0x3c7fd0,0xf5a623].forEach((c,j)=>box(g,.8,.45,.72,.2+j*.02,.7,0,c));
+g.position.copy(V(139.72+i*.035,35.52-(i%3)*.025,0));g.rotation.y=.5+i*.3;scene.add(g);G.ships.push({g,ph:i*1.7})}
+/* labels */
+LAB.tokyo=addLabel('東京駅・都心',139.767,35.681,2.2,40,-46,true);
+LAB.fujisawa=addLabel('藤沢市',139.49,35.338,1.6,-70,-40,true);
+LAB.yokohama=addLabel('横浜市',139.638,35.466,2.6,44,-50,true);
+LAB.minato=addLabel('みなとみらい21',139.632,35.455,2.4,-120,-70);
+LAB.makuhari=addLabel('幕張新都心',140.034,35.648,2.6,40,-46);
+LAB.saitama=addLabel('さいたま新都心',139.634,35.906,2.6,40,-46);
+LAB.tama=addLabel('多摩ニュータウン',139.447,35.632,1.8,-60,-56);
+LAB.bay=addLabel('湾岸・豊洲',139.79,35.65,2.6,44,-44);
+LAB.chiba=addLabel('千葉市',140.113,35.607,2.0,40,-40);
+LAB.sagamihara=addLabel('相模原市',139.373,35.571,1.6,-80,-40);
+LAB.kawasaki=addLabel('川崎市',139.697,35.531,1.9,44,-42);
+LAB.ring50=addLabel('都心から50km',139.767+50/KX,35.681,1.2,30,-36);
+LAB.ring70=addLabel('70km',139.767,35.681+70/KZ,1.2,30,-36);
+LAB.keno=addLabel('圏央道',139.30,35.95,1.4,-40,-44);
+LAB.fuji=addLabel('富士山',138.727,35.361,7.8,36,-40);
 }
+/* ================= tour stops ================= */
+const LINES=[{name:'広がる都市圏',c:'#e60012'},{name:'過密と対策',c:'#0079c2'},{name:'郊外と都心、そして横浜',c:'#e08a00'}];
+const sw=(c,t)=>'<li><span class="sw" style="background:'+c+'"></span>'+t+'</li>';
+const STOPS=[
+{id:'intro',line:0,short:'藤沢から',title:'藤沢から東京へ、毎朝の流れ',
+cam:{t:[-16,0,20],r:78,th:-0.55,ph:.92},labels:['fujisawa','yokohama','tokyo'],mode:'intro',hud:['約50km','藤沢→東京'],
+body:'<div class="ask">学習課題：藤沢の人は、なぜ時間をかけて東京へ通うのか。</div><p>模型の手前が<b>藤沢</b>、奥の高いビルが集まる所が<b>東京の都心</b>です。電車が走る線にそって、まちが広がっているのが見えます。</p><p>前の時間、千代田区は昼の人口が夜の約18倍でした。働く場所は都心に集まっているのに、住む場所はなぜこんなに遠くまで広がったのでしょう。</p>',
+ws:'ワークシートの「今日の問い」を確かめよう'},
+{id:'chika',line:0,short:'地価',title:'答え：地価。都心の土地は高くて、住めない',
+cam:{t:[0,0,2],r:46,th:-0.45,ph:.85},labels:['tokyo'],mode:'price',hud:['地価','土地の値段'],
+quiz:{q:'高度経済成長期、地方から多くの人が東京へ移り住みました。住宅地が足りなくなると、土地の値段はどうなった？',ch:['安くなった','高くなった','変わらなかった'],a:1,hint:'ほしい人が増えると、値段は…。'},
+body:'<p>赤い柱の高さは<b class="k">地価（土地の値段）</b>のイメージです。都心に近いほど高く、離れるほど低くなります。</p><p>人口が集中して住宅地が足りなくなると地価が上がり、都心の近くには住めなくなりました。そこで人々は、地価の安い周辺部へ住む場所を移していきます。</p>',
+ws:'①に「地価」と書こう'},
+{id:'kakudai',line:0,short:'沿線へ拡大',title:'市街地は、鉄道の路線にそって広がった',
+cam:{t:[-4,0,4],r:118,th:-0.5,ph:.72},labels:['tokyo','fujisawa','yokohama','saitama','chiba'],mode:'expand',controls:'year',
+quiz:{q:'1960年から2020年にかけて、市街地はどこへ、何にそって広がった？',ch:['海の上へ、船の航路にそって','東京の周辺部へ、鉄道の路線にそって','山の上へ、登山道にそって'],a:1,hint:'模型で、家が増えていく場所に注目。'},
+body:'<p>年を進めてみよう。家（屋根のある小さな建物）は、都心から放射状にのびる<b class="k">鉄道の路線</b>にそって、次々に増えていきます。</p><p>通勤・通学に便利な駅の近くから住宅地ができ、神奈川・埼玉・千葉・茨城の県まで広がりました。</p>',
+ws:'資料１を見て、◇１(2)をノートに書こう'},
+{id:'daitoshiken',line:0,short:'大都市圏',title:'答え：東京大都市圏。人口の約3割が集まる',
+cam:{t:[0,0,2],r:150,th:-0.35,ph:.62},labels:['tokyo','fujisawa','ring50','ring70','yokohama','saitama','chiba'],mode:'metro',hud:['約3割','日本の人口'],
+quiz:{q:'神奈川・埼玉・千葉・茨城まで広がった、日本最大の都市圏を何という？',ch:['東京大都市圏','関東平野','首都圏整備地域'],a:0,hint:'プリント②に入る言葉。'},
+body:'<p>赤い円は都心から<b>50km</b>、オレンジは<b>70km</b>。この範囲で鉄道網にそって市街地が広がった地域が<b class="k">東京大都市圏</b>です。藤沢市もこの中に入ります。</p><div class="stats"><div><b>約3割</b><span>日本の人口が集まる</span></div><div><b>50〜70km</b><span>都心からの範囲</span></div></div><p>光の粒は、毎朝都心へ向かう通勤・通学の流れのイメージです。</p>',
+ws:'②に「東京大都市圏」と書こう。◇１(1)も資料１で確かめよう'},
+{id:'kamitsu',line:1,short:'過密',title:'答え：過密。集まりすぎて、混む',
+cam:{t:[0,0,4],r:52,th:-0.7,ph:.8},labels:['tokyo'],mode:'crowd',controls:'clock',
+quiz:{q:'人口が集まりすぎて、電車の混雑や道路の渋滞などが起きることを何という？',ch:['過疎','過密','ドーナツ化現象'],a:1,hint:'「密」は、すきまなく集まること。'},
+body:'<p>時計を動かしてみよう。朝7〜9時は、都心へ向かう人と電車でいっぱいになります。</p><p>人口が集まりすぎる<b class="k">過密</b>によって、通勤時間帯の電車の混雑、道路の渋滞、ごみの増加などの都市問題が起きてきました。</p>',
+ws:'③に「過密」と書こう'},
+{id:'taisaku',line:1,short:'対策',title:'対策：時間をずらす、道をつくる、機能を分ける',
+cam:{t:[2,0,0],r:132,th:-0.3,ph:.66},labels:['tokyo','makuhari','saitama','keno'],mode:'measures',controls:'stagger',
+body:'<ul class="flow"><li><b>鉄道網・地下鉄の整備</b></li><li><b>時差通勤</b></li><li><b>圏央道などの環状道路</b></li><li><b>新都心</b></li></ul><p>スライダーで<b class="k">時差通勤</b>を進めると、朝の流れが時間に分散します。外側を回る大きな輪が<b>圏央道</b>などの環状道路です。</p><p>都心に集まった機能を分けるために、<b class="k">幕張新都心</b>や<b class="k">さいたま新都心</b>がつくられ、オフィスや商業施設が集まっています。模型でビルが立ち上がる場所を見てみよう。</p>',
+ws:'④「時差通勤」⑤「新都心」と書こう。資料１で2つの新都心の場所を探そう'},
+{id:'tama',line:2,short:'ニュータウン',title:'郊外のニュータウンは、住む人と一緒に年をとる',
+cam:{t:[-29,0,6],r:44,th:-0.8,ph:.85},labels:['tama','tokyo'],mode:'tama',controls:'aging',
+quiz:{q:'多摩市の65歳以上の人の割合は、1980年から2020年にどう変わった？',ch:['大きく増えた','大きく減った','ほぼ同じ'],a:0,hint:'同じころに、同じくらいの年の家族がいっせいに住み始めた。'},
+body:'<p>住宅の不足に対して、郊外には<b>多摩ニュータウン</b>などの大きな住宅地がつくられ、都心へ通う人々が住みました。</p><p>年を進めると、人の色が変わります。同じころに住み始めた家族が同時に年をとり、子どもの数が減るため、<b class="k">高齢化・少子化</b>と建物の老朽化が問題になっています。</p>',
+ws:'◇２をノートに書こう（資料２の人口ピラミッドも見よう）'},
+{id:'toshinkaiki',line:2,short:'都心回帰',title:'答え：都心回帰。人口が都心にもどってくる',
+cam:{t:[3,0,8],r:54,th:-0.95,ph:.82},labels:['bay','tokyo'],mode:'bay',
+quiz:{q:'人口が郊外へ移る「ドーナツ化現象」の反対で、人口が再び都心にもどることを何という？',ch:['都心回帰','過密','時差通勤'],a:0,hint:'「回帰」は、もとの所へもどること。'},
+body:'<p>一方、都心部や湾岸地域では、工場の跡地や古くなった地区をつくり直す<b class="k">再開発</b>が進み、タワーマンションが建って人口が増えています。</p><p>模型の湾岸で、塔が次々に立ち上がるのを見てみよう。人口が再び都心にもどってくることを<b class="k">都心回帰</b>といいます。</p>',
+ws:'⑥「再開発」⑦「都心回帰」と書こう'},
+{id:'yokohama',line:2,short:'横浜',title:'横浜：全国第2位の大都市',
+cam:{t:[-12,0,26],r:52,th:-0.7,ph:.85},labels:['yokohama','minato','kawasaki','fujisawa'],mode:'yokohama',hud:['370万人以上','横浜市の人口'],
+body:'<p>東京大都市圏には、横浜市・川崎市・さいたま市・千葉市・相模原市の<b>五つの政令指定都市</b>があります。</p><p><b>横浜市</b>は370万人以上が暮らす全国第2位の大都市。造船所の跡地を再開発した<b class="k">みなとみらい21</b>地区（観覧車のあたり）や、港北ニュータウンなどの住宅地が発展しました。</p><p class="hint">大都市圏の中にも、都心とは別の中心がいくつもあることが分かります。</p>'},
+{id:'matome',line:2,short:'まとめ',title:'まとめ：藤沢の人は、なぜ東京へ通うのか',
+cam:{t:[-10,0,14],r:105,th:-0.55,ph:.7},labels:['fujisawa','tokyo','yokohama'],mode:'summary',
+body:'<div class="ask">藤沢の人は、なぜ時間をかけて東京へ通うのか。</div><ul class="flow"><li><b>都心に仕事が集まる</b></li><li><b>都心の地価が高い</b></li><li><b>鉄道沿線の郊外に住む</b></li><li><b>東京大都市圏</b></li></ul><p>資料の番号を使って、自分の言葉で答えよう。</p>',
+ws:'◇３をノートに書こう。◇４「良い面／困る面」の表にも書き足そう',
+after:'<p class="hint">次の時間：大企業の本社や情報の会社は、なぜ東京に集まるのか（教科書 p.242〜243）</p><details><summary>資料の出典</summary><p class="hint">プリント㉓「東京大都市圏の広がり」（教科書 p.240〜241）。地図：dataofjapan/land（国土数値情報）をもとに簡略化。地価の柱、人の流れ、家やビルの増え方は、わかりやすくするためのイメージです。</p></details>'}
 ];
-const points=[
-{name:"千代田区（都心）",coord:[139.753,35.685],color:"#dc2626",text:"政治・経済・情報の中心。昼間人口は夜間人口の約18倍。"},
-{name:"さいたま新都心",coord:[139.634,35.893],color:"#2563eb",text:"都心の機能を分けるために作られた新都心。"},
-{name:"幕張新都心",coord:[140.034,35.648],color:"#2563eb",text:"オフィスや商業施設が集まる新都心。"},
-{name:"多摩ニュータウン",coord:[139.42,35.63],color:"#2563eb",text:"郊外の大規模住宅地。高齢化・少子化・老朽化が課題。"},
-{name:"東京湾岸",coord:[139.78,35.63],color:"#7c3aed",text:"再開発とタワーマンションで都心回帰が進む。"},
-{name:"横浜・みなとみらい21",coord:[139.632,35.457],color:"#059669",text:"370万人以上、全国第2位の大都市。"},
-{name:"藤沢市",coord:[139.49,35.34],color:"#059669",text:"東京大都市圏の中。鉄道で東京へ通う人がいる。"}
-];
-let current=0,map=null,mapReady=false;
-const card=document.getElementById('card'),bar=document.getElementById('bar'),label=document.getElementById('stepLabel');
-const prev=document.getElementById('prev'),next=document.getElementById('next'),dots=document.getElementById('dots');
-steps.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.textContent=i+1;b.title=s.title;b.onclick=()=>go(i);dots.appendChild(b);});
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function render(){
- const s=steps[current];
- bar.style.width=((current+1)/steps.length*100)+'%';
- label.textContent=`ステップ ${current+1} / ${steps.length}　・　${s.place}`;
- card.innerHTML=`<h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>
- <ul class="facts">${s.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
- <div class="term">${s.term}</div>
- ${s.write?`<div class="write">${esc(s.write)}</div>`:''}
- <div class="quiz"><h3>確認クイズ</h3><p>${esc(s.quiz.q)}</p>
- ${s.quiz.choices.map((c,i)=>`<button type="button" class="choice" data-i="${i}">${'ABC'[i]}. ${esc(c)}</button>`).join('')}
- <button type="button" class="hintBtn">ヒントを見る</button><div id="hint">${esc(s.quiz.hint)}</div>
- <div id="feedback" aria-live="polite"></div></div>`;
- card.querySelector('.hintBtn').onclick=e=>{const h=document.getElementById('hint');h.style.display=h.style.display==='block'?'none':'block';};
- card.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
-   const i=+btn.dataset.i,fb=document.getElementById('feedback');
-   card.querySelectorAll('.choice').forEach(b=>b.classList.remove('correct','wrong'));
-   if(i===s.quiz.answer){btn.classList.add('correct');fb.innerHTML='⭕ '+esc(s.quiz.ok);}
-   else{btn.classList.add('wrong');fb.textContent='もう一度考えてみましょう。ヒントも使えます。';}
- });
- prev.disabled=current===0;
- next.textContent=current===steps.length-1?'最初にもどる':'次へ →';
- [...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current));
- if(mapReady&&map){map.flyTo({center:s.center,zoom:s.zoom,pitch:s.pitch,bearing:s.bearing,duration:1800,essential:true});}
- document.getElementById('panel').scrollTo({top:0,behavior:'smooth'});
+/* ================= UI / camera / animation ================= */
+let cur=0,started=false,paused=false,stopT=0,answered={},year=2020,clockH=8,stagger=0,aging=1980;
+const cam={t:new T.Vector3(-16,0,20),r:78,th:-0.55,ph:.92};
+const camGoal={t:cam.t.clone(),r:cam.r,th:cam.th,ph:cam.ph};
+let camAnim=null;
+function flyTo(c,dur){camAnim={t0:performance.now(),dur:(dur||2.4)*1000,
+from:{t:cam.t.clone(),r:cam.r,th:cam.th,ph:cam.ph},
+to:{t:new T.Vector3(c.t[0],c.t[1],c.t[2]),r:c.r,th:c.th,ph:c.ph}};SFX.whoosh()}
+function buildStrip(){const strip=$('#strip');const n=STOPS.length;
+STOPS.forEach((s,i)=>{const x=6+i*(88/(n-1));
+if(i<n-1){const seg=document.createElement('div');seg.className='seg';
+seg.style.left=x+'%';seg.style.width=(88/(n-1))+'%';
+seg.style.background=LINES[STOPS[i+1].line===s.line?s.line:s.line].c;strip.appendChild(seg)}
+const b=document.createElement('button');b.className='stn';b.style.left=x+'%';b.style.setProperty('--c',LINES[s.line].c);
+b.innerHTML='<i></i><span>'+s.short+'</span>';b.title=s.title;
+b.addEventListener('click',()=>go(i));strip.appendChild(b);s._btn=b})}
+function controlsHTML(kind){
+if(kind==='year')return '<div class="ctl"><label><span>年を動かそう</span><output id="yearOut">1960年</output></label><input type="range" id="yearRange" min="1960" max="2020" step="1" value="1960"></div>';
+if(kind==='clock')return '<div class="ctl"><label><span>時計を動かそう</span><output id="clockOut">8時</output></label><input type="range" id="clockRange" min="5" max="22" step="0.25" value="8"></div>';
+if(kind==='stagger')return '<div class="ctl"><label><span>時差通勤を進めよう</span><output id="stagOut">0%</output></label><input type="range" id="stagRange" min="0" max="100" step="1" value="0"></div>';
+if(kind==='aging')return '<div class="ctl"><label><span>年を動かそう</span><output id="ageOut">1980年</output></label><input type="range" id="ageRange" min="1980" max="2020" step="1" value="1980"></div>';
+return ''}
+function renderStop(){const s=STOPS[cur];$('#mk').textContent=cur+1;
+$('#lineName').textContent=LINES[s.line].name;$('#lineName').style.color=LINES[s.line].c;
+STOPS.forEach((x,i)=>{x._btn.classList.toggle('cur',i===cur);x._btn.classList.toggle('done',i<cur)});
+let html='';
+if(s.quiz&&!answered[s.id]){html+='<p class="qq">'+s.quiz.q+'</p><div class="choices">'+
+s.quiz.ch.map((c,i)=>'<button data-ch="'+i+'">'+c+'</button>').join('')+'</div>'+
+'<button class="hintb" id="hintB">ヒントを見る</button><p class="hint" id="hintTx" hidden>'+s.quiz.hint+'</p><p class="verdict" id="verdict"></p>'}
+html+='<h1>'+s.title+'</h1>'+s.body+controlsHTML(s.controls);
+if(s.ws)html+='<div class="ws">'+s.ws+'</div>';
+if(s.after)html+=s.after;
+const el=$('#stop');el.innerHTML=html;el.scrollTop=0;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');
+el.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{
+const i=+b.dataset.ch;
+if(i===s.quiz.a){b.classList.add('ok');answered[s.id]=true;SFX.ok();toast('正解！');
+const v=$('#verdict');if(v)v.textContent='正解です。模型を見ながら確かめよう。';
+el.querySelectorAll('[data-ch]').forEach(x=>x.disabled=true)}
+else{b.classList.add('ng');SFX.ng();const v=$('#verdict');if(v)v.textContent='ちがいます。もう一度考えてみよう。'}}));
+const hb=$('#hintB');if(hb)hb.addEventListener('click',()=>{$('#hintTx').hidden=false;SFX.pop()});
+const yr=$('#yearRange');if(yr){year=1960;const upd=()=>{year=+yr.value;$('#yearOut').textContent=year+'年';hud(year+'年','市街地の広がり')};
+yr.addEventListener('input',upd);upd();
+let auto=setInterval(()=>{if(cur!==STOPS.indexOf(s)||+yr.value>=2020){clearInterval(auto);return}
+yr.value=+yr.value+1;upd()},140);yr.addEventListener('pointerdown',()=>clearInterval(auto))}
+const cr=$('#clockRange');if(cr){const upd=()=>{clockH=+cr.value;const h=Math.floor(clockH),m=Math.round((clockH-h)*60);
+$('#clockOut').textContent=h+'時'+(m?String(m).padStart(2,'0')+'分':'');hud(h+':'+String(m).padStart(2,'0'),clockH<9.5?'朝の通勤ラッシュ':'昼間のまち')};
+cr.addEventListener('input',upd);upd()}
+const sr=$('#stagRange');if(sr){stagger=0;const upd=()=>{stagger=+sr.value/100;$('#stagOut').textContent=sr.value+'%';
+hud(sr.value+'%','時差通勤の進みぐあい')};sr.addEventListener('input',upd);upd();
+let auto=setInterval(()=>{if(cur!==STOPS.indexOf(s)||+sr.value>=100){clearInterval(auto);return}
+sr.value=+sr.value+2;upd()},120);sr.addEventListener('pointerdown',()=>clearInterval(auto))}
+const ar=$('#ageRange');if(ar){aging=1980;const upd=()=>{aging=+ar.value;$('#ageOut').textContent=aging+'年';
+hud(aging+'年','ニュータウンの住む人')};ar.addEventListener('input',upd);upd();
+let auto=setInterval(()=>{if(cur!==STOPS.indexOf(s)||+ar.value>=2020){clearInterval(auto);return}
+ar.value=+ar.value+1;upd()},160);ar.addEventListener('pointerdown',()=>clearInterval(auto))}
+if(s.hud)hud(s.hud[0],s.hud[1]);else if(!s.controls)$('#hud').hidden=true;
+Object.keys(LAB).forEach(k=>LAB[k].on=(s.labels||[]).includes(k));
+$('#prev').disabled=cur===0;$('#next').textContent=cur===STOPS.length-1?'最初にもどる ↺':'次へ →';
 }
-function go(i){current=Math.max(0,Math.min(steps.length-1,i));render();}
-prev.onclick=()=>go(current-1);
-next.onclick=()=>go(current===steps.length-1?0:current+1);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click();});
-function circle(center,radiusKm){
- const pts=[];for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;const lat=center[1]+(radiusKm/111)*Math.sin(a);const lng=center[0]+(radiusKm/(111*Math.cos(center[1]*Math.PI/180)))*Math.cos(a);pts.push([lng,lat]);}
- return {type:'Feature',geometry:{type:'Polygon',coordinates:[pts]},properties:{}};
+function hud(v,l){$('#hud').hidden=false;$('#hudV').textContent=v;$('#hudL').textContent=l}
+function go(i){cur=(i+STOPS.length)%STOPS.length;stopT=0;const s=STOPS[cur];
+const w=$('#wipe');w.classList.add('on');
+setTimeout(()=>{renderStop();flyTo(s.cam,2.6);applyMode(s);
+requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove('on')))},230);
+history.replaceState(null,'','#'+s.id)}
+function applyMode(s){
+G.rings.visible=(s.mode==='metro'||s.mode==='summary');
+G.price.visible=(s.mode==='price');
+G.flow.p.visible=['intro','metro','crowd','measures','summary'].includes(s.mode);
+G.people.p.visible=['crowd','tama'].includes(s.mode);
+if(s.mode==='expand'){G.setBuildings(1960);G.setHouses(1960)}
+else if(s.mode==='price'){G.setBuildings(1985);G.setHouses(1985)}
+else{G.setBuildings(2020);G.setHouses(2020)}
+if(s.mode==='intro')SFX.train();
 }
-function line(coords){return {type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{}};}
-function initMap(){
- if(typeof maplibregl==='undefined'){document.getElementById('fallback').classList.add('show');return;}
- try{
- map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:steps[0].center,zoom:steps[0].zoom,pitch:steps[0].pitch,bearing:steps[0].bearing,attributionControl:true});
- map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
- let loaded=false;
- const failTimer=setTimeout(()=>{if(!loaded)document.getElementById('fallback').classList.add('show');},9000);
- map.on('error',()=>{if(!loaded)document.getElementById('fallback').classList.add('show');});
- map.on('load',()=>{
-  loaded=true;clearTimeout(failTimer);document.getElementById('fallback').classList.remove('show');mapReady=true;
-  map.addSource('range',{type:'geojson',data:{type:'FeatureCollection',features:[circle([139.753,35.685],50),circle([139.753,35.685],70)]}});
-  map.addLayer({id:'range-fill',type:'fill',source:'range',paint:{'fill-color':'#2563eb','fill-opacity':0.06}});
-  map.addLayer({id:'range-line',type:'line',source:'range',paint:{'line-color':'#2563eb','line-width':2,'line-dasharray':[2,2],'line-opacity':0.75}});
-  const center=[139.753,35.685];
-  const routes=points.slice(1).map(p=>line([center,p.coord]));
-  map.addSource('routes',{type:'geojson',data:{type:'FeatureCollection',features:routes}});
-  map.addLayer({id:'routes-line',type:'line',source:'routes',paint:{'line-color':'#f59e0b','line-width':3,'line-opacity':0.8}});
-  points.forEach(p=>{
-   const el=document.createElement('div');
-   el.style.cssText=`width:18px;height:18px;border-radius:50%;background:${p.color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer`;
-   el.title=p.name;
-   new maplibregl.Marker({element:el}).setLngLat(p.coord)
-    .setPopup(new maplibregl.Popup({offset:18}).setHTML(`<b>${esc(p.name)}</b><br>${esc(p.text)}`)).addTo(map);
-  });
-  render();
- });
- }catch(e){document.getElementById('fallback').classList.add('show');}
+/* orbit controls */
+function initControls(){const cv=$('#gl');let drag=null,pinch=0;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.classList.add('drag');cv.setPointerCapture(e.pointerId);camAnim=null});
+cv.addEventListener('pointermove',e=>{if(!drag)return;
+cam.th-=(e.clientX-drag.x)*.005;cam.ph=clamp(cam.ph-(e.clientY-drag.y)*.004,.28,1.35);
+drag={x:e.clientX,y:e.clientY}});
+const end=()=>{drag=null;cv.classList.remove('drag')};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.r=clamp(cam.r*(1+Math.sign(e.deltaY)*.09),16,210);camAnim=null},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+if(pinch)cam.r=clamp(cam.r*pinch/d,16,210);pinch=d;camAnim=null}},{passive:true});
+cv.addEventListener('touchend',()=>pinch=0);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#reset').addEventListener('click',()=>flyTo(STOPS[cur].cam,1.6));
+$('#pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'再生':'一時停止'});
+$('#tBig').addEventListener('click',()=>document.body.classList.toggle('big'));
+$('#tSound').addEventListener('click',e=>{SFX.set(!SFX.on);e.target.textContent=SFX.on?'音':'音なし'});
+$('#tFull').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(err){toast('この画面では全画面にできません')}});
 }
-render();
-initMap();
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);
+camera.aspect=w/h;camera.updateProjectionMatrix();
+pointUniforms.uS.value=h*0.42}
+let lastT=performance.now(),simT=0,builtYear=-1;
+function frame(now){requestAnimationFrame(frame);
+const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+if(!paused&&started)simT+=dt;
+const t=simT,s=STOPS[cur];
+if(camAnim){const k=clamp((now-camAnim.t0)/camAnim.dur,0,1),e=ease(k);
+cam.t.lerpVectors(camAnim.from.t,camAnim.to.t,e);
+cam.r=lerp(camAnim.from.r,camAnim.to.r,e);
+let dth=camAnim.to.th-camAnim.from.th;while(dth>Math.PI)dth-=Math.PI*2;while(dth<-Math.PI)dth+=Math.PI*2;
+cam.th=camAnim.from.th+dth*e;cam.ph=lerp(camAnim.from.ph,camAnim.to.ph,e);
+if(k>=1)camAnim=null}
+const idle=started&&!paused?Math.sin(t*.07)*.018:0;
+camera.position.set(cam.t.x+cam.r*Math.sin(cam.ph)*Math.sin(cam.th+idle),
+cam.r*Math.cos(cam.ph),cam.t.z+cam.r*Math.sin(cam.ph)*Math.cos(cam.th+idle));
+camera.lookAt(cam.t.x,0,cam.t.z);
+/* trains */
+const rush=s.mode==='crowd'?clamp(1-Math.abs(clockH-8)/2.2,.25,1):1;
+G.trains.forEach(tr=>{tr.u=(tr.u+tr.dir*tr.speed*rush*(paused?0:dt)*3+1)%1;
+const p=tr.curve.getPointAt(tr.u),tan=tr.curve.getTangentAt(tr.u);
+tr.g.position.copy(p);tr.g.position.y=.62;
+tr.g.lookAt(p.x+tan.x*tr.dir,.62,p.z+tan.z*tr.dir)});
+/* cars */
+G.cars.forEach(c=>{const jam=s.mode==='crowd'?.35:1;
+c.u=(c.u+c.speed*jam*(paused?0:dt)*2.2+1)%1;const a=c.u*Math.PI*2;
+c.m.position.set(Math.cos(a)*c.r*1.02,.45,Math.sin(a)*c.r*.94);
+c.m.rotation.y=-a+(c.speed>0?0:Math.PI)});
+/* clouds, ships, wheel, sea */
+G.clouds.children.forEach(c=>{c.position.x+=c.userData.v*(paused?0:dt);if(c.position.x>110)c.position.x=-110});
+G.ships.forEach(sh=>{sh.g.position.y=Math.sin(t*1.1+sh.ph)*.08;sh.g.rotation.z=Math.sin(t*.9+sh.ph)*.03});
+G.wheel.rotation.z=t*.25;
+G.wheel.children.forEach(c=>{if(c.userData.a!==undefined)c.rotation.z=-t*.25});
+G.sea.position.y=-.05+Math.sin(t*.7)*.02;
+/* mode animations */
+stopT+=paused?0:dt;
+if(s.mode==='expand'&&year!==builtYear){builtYear=year;G.setBuildings(year);G.setHouses(year)}
+if(s.mode==='price'){const k=smooth(0,1.6,stopT);
+G.priceCols.forEach((c,i)=>{const kk=smooth(i*.03,i*.03+.8,stopT)*k;
+c.col.scale.y=Math.max(.01,c.h*kk);c.col.position.y=c.h*kk/2;c.cap.position.y=c.h*kk+.15;
+c.cap.scale.setScalar(1+Math.sin(t*3+i)*.12)})}
+if(s.mode==='measures'){const k=smooth(.4,2.2,stopT);
+G.newCenters.children.forEach(g=>{g.children.forEach(m=>{const h=m.userData.h;m.scale.y=Math.max(.01,k);m.position.y=h*k/2})})}
+else{G.newCenters.children.forEach(g=>{g.children.forEach(m=>{m.scale.y=1;m.position.y=m.userData.h/2})})}
+if(s.mode==='bay'){const k=smooth(.3,2.4,stopT);
+G.bay.children.forEach((g,i)=>{const kk=smooth(i*.05,i*.05+1,stopT);
+g.scale.y=Math.max(.01,kk);g.position.y=.2})}
+else G.bay.children.forEach(g=>g.scale.y=1);
+if(s.mode==='metro'||s.mode==='summary'){const p=1+Math.sin(t*2)*.012;G.rings.scale.set(p,1,p)}
+/* flow particles */
+if(G.flow.p.visible){const spread=s.mode==='measures'?stagger:0;
+const speedBase=s.mode==='crowd'?clamp(1.5-Math.abs(clockH-8)*.35,.35,1.5):1;
+G.flowData.forEach((d,i)=>{if(!paused)d.u=(d.u+d.speed*speedBase*(1-spread*.55)*dt*(s.mode==='crowd'&&clockH<12?1:-.7)+1)%1;
+const p=d.curve.getPointAt(clamp(d.u,0,1));const tan=d.curve.getTangentAt(clamp(d.u,0,1));
+G.flow.pos[i*3]=p.x-tan.z*d.off;G.flow.pos[i*3+1]=.85+Math.sin(t*4+i)*.12;G.flow.pos[i*3+2]=p.z+tan.x*d.off;
+const c=d.col;G.flow.col[i*3]=c.r;G.flow.col[i*3+1]=c.g;G.flow.col[i*3+2]=c.b;
+G.flow.size[i]=2.6;G.flow.alpha[i]=.85});
+G.flow.dirty()}
+/* people */
+if(G.people.p.visible){const oldFrac=s.mode==='tama'?smooth(1980,2020,aging):0;
+G.peopleData.forEach((d,i)=>{let x=d.x,z=d.z;
+if(s.mode==='tama'){x=-29+d.x*.55;z=6+d.z*.55}
+const bob=Math.abs(Math.sin(t*5+d.ph))*.16;
+G.people.pos[i*3]=x+Math.sin(t*.8+d.ph)*.35;G.people.pos[i*3+1]=d.y+bob;G.people.pos[i*3+2]=z+Math.cos(t*.7+d.ph)*.35;
+const isOld=d.old<oldFrac;
+const c=isOld?[.62,.62,.66]:(d.old<.25?[.95,.55,.2]:[.15,.45,.85]);
+G.people.col[i*3]=c[0];G.people.col[i*3+1]=c[1];G.people.col[i*3+2]=c[2];
+G.people.size[i]=s.mode==='tama'?3.4:2.8;G.people.alpha[i]=.92});
+G.people.dirty()}
+/* labels */
+const w=innerWidth,h=innerHeight,v=new T.Vector3();
+labels.forEach(L=>{if(!L.on||!started){L.el.style.display='none';return}
+v.copy(L.pos).project(camera);
+if(v.z>1||v.x<-1.05||v.x>1.05||v.y<-1.05||v.y>1.05){L.el.style.display='none';return}
+L.el.style.display='block';
+L.el.style.transform='translate('+((v.x*.5+.5)*w)+'px,'+((-v.y*.5+.5)*h)+'px)'});
+renderer.render(scene,camera);
+}
+/* boot */
+function boot(){
+renderer=new T.WebGLRenderer({canvas:$('#gl'),antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.outputEncoding=T.sRGBEncoding;
+$('#lprog').style.width='35%';
+buildScene();$('#lprog').style.width='75%';
+G.setBuildings(2020);G.setHouses(2020);
+buildStrip();initControls();resize();addEventListener('resize',resize);
+const hi=STOPS.findIndex(x=>'#'+x.id===location.hash);if(hi>0)cur=hi;
+renderStop();applyMode(STOPS[cur]);
+cam.t.set(STOPS[cur].cam.t[0],0,STOPS[cur].cam.t[2]);cam.r=STOPS[cur].cam.r;cam.th=STOPS[cur].cam.th;cam.ph=STOPS[cur].cam.ph;
+$('#lprog').style.width='100%';$('#lmsg').textContent='模型ができました。';
+const btn=$('#lstart');btn.disabled=false;
+btn.addEventListener('click',()=>{SFX.unlock();SFX.chime();started=true;
+$('#loader').style.transition='opacity .5s';$('#loader').style.opacity='0';
+setTimeout(()=>$('#loader').remove(),550);flyTo(STOPS[cur].cam,2.2)});
+requestAnimationFrame(frame);
+}
+if(window.THREE)boot();else{$('#lmsg').textContent='3Dの読み込みに失敗しました。通信を確認して再読み込みしてください。'}
 </script>
-</body>
-</html>
+</body></html>
