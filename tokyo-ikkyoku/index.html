@@ -393,7 +393,9 @@ body.big .zk-in { font-size: 115%; }
 .sbadge { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--l3); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; }
 .bg { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 3vh 3vw; background: #0f1a26; color: #fff; }
 .bg-in { position: relative; width: min(1500px, 100%); }
-.bg-in .zk-x { background: rgba(255, 255, 255, .15); color: #fff; }
+.bg[hidden] { display: none !important; }
+.bg-in .bg-x { position: absolute; right: 0; top: 0; padding: 10px 22px; border: 2px solid rgba(255, 255, 255, .5); border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; }
+.bg-in .bg-x:hover, .bg-in .bg-x:focus-visible { background: rgba(255, 255, 255, .28); }
 .bg-k { margin: 0 0 4px; font-size: clamp(16px, 2vw, 26px); font-weight: 700; color: #ffc46b; }
 .bg-h { margin: 0 0 3vh; font-size: clamp(26px, 4vw, 54px); line-height: 1.3; }
 .bg-row { display: grid; grid-template-columns: 9em 1fr 3em; align-items: center; gap: 2vw; margin-bottom: 2.2vh; font-size: clamp(18px, 2.6vw, 38px); }
@@ -1022,9 +1024,12 @@ function renderBig() {
 }
 function openBig() {
   let z = $('#bigd');
-  if (!z) { z = document.createElement('div'); z.id = 'bigd'; z.className = 'bg'; z.innerHTML = '<div class="bg-in"><button type="button" class="zk-x" data-bigclose="1" aria-label="とじる">×</button><p class="bg-k">東京への集中は、日本にとって得か損か</p><h2 class="bg-h"></h2><div class="bg-bars"></div><p class="bg-s"></p><p class="bg-n">うすい棒は1回目</p></div>'; document.body.appendChild(z); z.addEventListener('click', (e) => { if (e.target.closest('[data-bigclose]')) { z.hidden = true; } }); }
-  z.hidden = false; renderBig(); SFX.chime();
+  if (!z) { z = document.createElement('div'); z.id = 'bigd'; z.className = 'bg'; z.innerHTML = '<div class="bg-in"><button type="button" class="bg-x" data-bigclose="1" aria-label="大きく映すのをやめて、もとの画面にもどる">× もとの画面にもどる</button><p class="bg-k">東京への集中は、日本にとって得か損か</p><h2 class="bg-h"></h2><div class="bg-bars"></div><p class="bg-s"></p><p class="bg-n">うすい棒は1回目</p></div>'; document.body.appendChild(z); z.addEventListener('click', (e) => { if (e.target.closest('[data-bigclose]')) { z.hidden = true; } }); }
+  z.hidden = false; renderBig(); SFX.chime(); const x = z.querySelector('.bg-x'); if (x) x.focus();
 }
+function closeBig() { const z = $('#bigd'); if (z) z.hidden = true; }
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-bigclose]')) closeBig(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#bigd') && !$('#bigd').hidden) closeBig(); });
 function pingTest() {
   const m = $('#pingMsg'), t0 = Date.now(); m.textContent = 'ためしています…';
   if (!VOTE_URL) { m.textContent = '集計先が設定されていません。'; return; }
