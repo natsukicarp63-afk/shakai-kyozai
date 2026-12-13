@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<title>東京に集まる本社と情報 3Dツアー</title>
+<meta name="claude:search" content="中学2年 地理 関東地方③（プリント㉔）。教科書 p.242〜245 の資料（関東地方の主な工業と出荷額、茨城港の取扱貨物量、印刷業の出荷額、野菜の産地と農業産出額、上野村）を3Dの関東地図で見るツアー。茨城港の輸出の予想を1回送り、先生用画面で分布を映せる。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --sky: #dfe7ec;
+  --paper: #ffffff;
+  --ink: #1b2430;
+  --soft: #4f5b69;
+  --rule: rgba(27, 36, 48, .15);
+  --l1: #e60012;
+  --l2: #0079c2;
+  --l3: #e08a00;
+  --l4: #2e7d32;
+  --font: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--sky); color: var(--ink); font: 400 16.5px/1.7 var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--l2); outline-offset: 2px; }
+ruby { ruby-align: center; } rt { font-size: .5em; font-weight: 400; letter-spacing: -.02em; }
+body:not(.furi) rt { display: none; }
+
+#app { position: relative; height: 100%; overflow: hidden; }
+#view { position: absolute; inset: 0; }
+#gl { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#gl.drag { cursor: grabbing; }
+#labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#nogl { position: absolute; right: 24px; top: 80px; max-width: 320px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; }
+#tip { position: absolute; left: 0; top: 0; z-index: 3; padding: 8px 12px; background: var(--ink); color: #fff; border-radius: 6px; font-size: 14px; line-height: 1.5; pointer-events: none; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
+#tip b { display: block; font-size: 16px; }
+
+.lab { position: absolute; left: 0; top: 0; display: none; }
+.lab svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.lab line { stroke: var(--ink); stroke-width: 1.2; opacity: .65; }
+.lab i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+.lab span { position: absolute; white-space: pre; font: 700 13px/1.35 var(--font); padding: 4px 9px; background: rgba(255, 255, 255, .95); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 1px 6px rgba(27, 36, 48, .14); }
+.lab span small { font-weight: 400; color: var(--soft); }
+.lab.hot span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lab.hot span small { color: #d5dce3; }
+.lab.big span { font-size: 15px; padding: 5px 11px; }
+.lab.or span { background: var(--l3); color: #fff; border-color: var(--l3); }
+.lab.pk svg, .lab.pk i { display: none; }
+.lab.pk span { background: none; border: 0; box-shadow: none; padding: 0; font-size: 17px; color: #5b6470; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; transform: translate(-50%, -50%) !important; left: 0 !important; top: 0 !important; }
+.lab.sea span { color: #2f5f7a; font-size: 15px; }
+
+#panel { position: absolute; left: 20px; top: 20px; bottom: 126px; z-index: 5; width: 430px; display: flex; flex-direction: column; background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 30px rgba(27, 36, 48, .12); overflow: hidden; }
+.plate { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 22px; border-bottom: 1px solid var(--rule); font-weight: 700; font-size: 15px; }
+.plate .mk { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 4px solid var(--c, var(--l1)); font-size: 13px; line-height: 1; }
+.plate small { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--soft); }
+.plate::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 3px; width: var(--prog, 0%); background: var(--c); transition: width .5s ease; border-radius: 0 3px 3px 0; }
+.sbadge { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--l3); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; }
+#stop { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 8px; }
+.kicker { margin: 0 0 6px; font-weight: 700; font-size: 14px; color: var(--c); }
+.kicker span { margin-left: 8px; color: var(--soft); font-weight: 400; }
+.src1 { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+h1 { margin: 0 0 12px; font-size: 25px; line-height: 1.4; font-weight: 700; }
+#stop p { margin: 0 0 12px; }
+#stop p.hint { color: var(--soft); font-size: 14px; }
+#stop b.k { color: var(--c); }
+.ask { margin: 8px 0 14px; padding: 12px 14px; border-left: 5px solid var(--c); background: #f5f7f9; font-weight: 700; }
+.legend { list-style: none; margin: 4px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 700; }
+.sw { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; border: 2px solid rgba(0,0,0,.15); }
+.sw.sq { border-radius: 3px; }
+.ws { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 12px; padding: 10px 12px; background: #eef6ee; border: 1px solid #b9d8bd; border-radius: 8px; font-weight: 700; font-size: 15px; }
+.ws::before { content: "✎"; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2e7d32; color: #fff; font-size: 15px; }
+.bars { margin: 4px 0 12px; display: grid; gap: 7px; }
+.bar { display: grid; grid-template-columns: 9em minmax(0, 1fr) 4.4em; align-items: center; gap: 8px; font-size: 14px; }
+.bar .tr { position: relative; height: 16px; background: #e6eaee; border-radius: 3px; overflow: hidden; }
+.bar .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--bc, var(--c)); width: 0; transition: width .9s cubic-bezier(.2, .9, .3, 1); }
+.bar .pp { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--ink); }
+.bar b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strip100 { display: flex; height: 46px; margin: 6px 0 4px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.strip100 span { display: grid; place-items: center; font-size: 12px; font-weight: 700; line-height: 1.15; text-align: center; border-right: 1px solid #fff; color: #fff; white-space: nowrap; overflow: hidden; transform-origin: left; animation: growX .8s cubic-bezier(.2, .9, .3, 1) both; animation-delay: calc(var(--i) * 90ms); }
+.strip100 span.o { background: #c9cfd6; color: var(--ink); }
+@keyframes growX { from { transform: scaleX(0); } to { transform: none; } }
+.vg { margin: 0 0 12px; }
+.vg p { margin: 8px 0 3px !important; font-weight: 700; font-size: 14px; }
+.vg .strip100 { height: 34px; border-width: 1px; margin: 0; }
+.vg .strip100 span { font-size: 11.5px; }
+.src { margin: 6px 0 12px; font-size: 13px; color: var(--soft); }
+.src summary { cursor: pointer; font-weight: 700; }
+.src ul { margin: 6px 0 0; padding-left: 18px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; margin: 4px 0 12px; }
+.seg button { padding: 10px 4px; min-height: 46px; background: #fff; border: 0; border-right: 2px solid var(--ink); font-weight: 700; font-size: 15px; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lay { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
+.lay button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 2px solid #c9cfd6; border-radius: 10px; background: #fff; font-weight: 700; font-size: 15px; text-align: left; }
+.lay button::before { content: ""; flex: 0 0 auto; width: 20px; height: 20px; border: 3px solid var(--ink); border-radius: 5px; }
+.lay button[aria-pressed="true"] { border-color: var(--ink); background: #f3f6f9; }
+.lay button[aria-pressed="true"]::before { background: var(--ink); box-shadow: inset 0 0 0 3px #fff; }
+.ppl { display: flex; gap: 4px; margin: 6px 0 4px; }
+.ppl svg { width: 30px; height: 46px; fill: #9aa3ad; }
+.ppl svg.on { fill: var(--l3); }
+.ppl svg { animation: popIn .3s ease both; animation-delay: calc(var(--k) * 70ms); }
+@keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.ppl-n { margin: 0 0 12px !important; font-size: 14px; font-weight: 700; }
+.ppl-n .o { color: #a35f00; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
+.two > div { padding: 10px 12px; background: #f5f7f9; border: 1px solid var(--rule); border-radius: 8px; }
+.two b { display: block; margin-bottom: 4px; }
+.two p { margin: 0 !important; font-size: 14px; line-height: 1.6; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 6px 0 4px; border: 3px solid #2f6fb3; border-radius: 10px; overflow: hidden; background: #fff; }
+.sign div { padding: 10px 12px; text-align: center; font-weight: 700; font-size: 18px; }
+.sign div + div { border-left: 2px dashed #9fb4c9; }
+.sign small { display: block; font-size: 12px; font-weight: 400; color: var(--soft); }
+.tm { display: none; margin: 14px 0 8px; padding: 10px 14px; background: #eef2f6; border-left: 5px solid #5b6470; border-radius: 4px; font-size: 14px; line-height: 1.65; }
+body.sensei .tm { display: block; }
+.tm .yt { margin: 0 0 4px !important; font-weight: 700; font-size: 13px; color: #5b6470; }
+.tm p { margin: 0 0 6px !important; }
+
+.pager { display: flex; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid var(--rule); }
+.pager button { min-height: 46px; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 700; font-size: 15px; }
+.pager #next { flex: 1; background: var(--ink); color: #fff; text-align: left; }
+.pager button:disabled { opacity: .35; cursor: default; }
+
+.tools { position: absolute; right: 20px; top: 20px; z-index: 6; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: calc(100% - 480px); }
+.tools button { min-height: 40px; padding: 7px 14px; font-size: 14px; font-weight: 700; background: rgba(255, 255, 255, .94); border: 1px solid var(--rule); border-radius: 6px; }
+.tools button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+#line { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: 106px; padding: 0 20px; background: var(--paper); border-top: 1px solid var(--rule); }
+#strip { display: flex; gap: 28px; height: 100%; align-items: stretch; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+#strip::-webkit-scrollbar { display: none; }
+.segm { position: relative; padding-top: 11px; flex: 0 0 auto; }
+.segm .cap { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; line-height: 1; color: var(--c); margin-bottom: 8px; white-space: nowrap; }
+.segm .cap em { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; }
+.segm ol { list-style: none; display: flex; margin: 0; padding: 0; position: relative; }
+.segm ol::before { content: ""; position: absolute; left: 38px; right: 38px; top: 9px; height: 6px; background: var(--c); border-radius: 3px; }
+.segm li { width: 76px; flex: 0 0 76px; }
+.segm button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 2px; background: none; border: 0; }
+.segm button i { width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: #fff; border: 4px solid var(--c); transition: transform .15s; }
+.segm button.done i { background: var(--c); }
+.segm button span { font-size: 12.5px; line-height: 1.2; color: var(--soft); text-align: center; white-space: nowrap; }
+.segm button[aria-current="step"] i { transform: scale(1.4); background: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px var(--c); animation: ping 1.8s ease-out infinite; }
+.segm button[aria-current="step"] span { color: var(--ink); font-weight: 700; }
+@keyframes ping { 0% { box-shadow: 0 0 0 3px var(--c), 0 0 0 3px rgba(0, 0, 0, .12); } 70%, 100% { box-shadow: 0 0 0 3px var(--c), 0 0 0 12px rgba(0, 0, 0, 0); } }
+
+/* full-screen step screens */
+#scr { position: absolute; left: 470px; right: 20px; top: 76px; bottom: 126px; z-index: 4; overflow: auto; padding: 24px 30px; background: #fbfcfd; background-image: linear-gradient(#eef2f6 1px, transparent 1px), linear-gradient(90deg, #eef2f6 1px, transparent 1px); background-size: 32px 32px; border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 10px 40px rgba(27, 36, 48, .14); }
+#scr.enter { animation: scrIn .45s cubic-bezier(.2, .9, .3, 1.1) both; }
+@keyframes scrIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.sc-k { margin: 0; font-size: 15px; font-weight: 700; color: var(--l3); letter-spacing: .04em; }
+.sc-h { margin: 2px 0 12px; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.4; }
+.sc-q { margin: 0 0 18px; padding: 14px 18px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 700; line-height: 1.7; }
+.vote { padding: 22px 24px 18px; background: #0f1a26; color: #fff; border-radius: 16px; }
+.vrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.vrow .vl { flex: 0 0 auto; font-size: 15px; opacity: .85; }
+.cls { display: flex; gap: 6px; flex-wrap: wrap; }
+.cls button { min-width: 60px; min-height: 46px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 8px; background: transparent; color: #fff; font-weight: 700; font-size: 16px; }
+.cls button[aria-pressed="true"] { background: #fff; color: #0f1a26; }
+.nl { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+.nlbar { position: absolute; left: 10%; right: 10%; top: 38px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #c9cfd6, #2f6fb3); }
+.nl button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 0 6px; border: 0; background: none; color: #fff; font-size: 16px; line-height: 1.35; font-weight: 700; }
+.nl button i { display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; background: #0f1a26; border: 5px solid var(--nc); font-style: normal; font-size: 30px; transition: transform .15s ease, background .15s ease; }
+.nl button[aria-pressed="true"] i { background: var(--nc); transform: scale(1.15); box-shadow: 0 0 0 5px rgba(255, 255, 255, .25); }
+.sendb { width: 100%; min-height: 60px; border: 0; border-radius: 10px; background: var(--l2); color: #fff; font-size: 22px; font-weight: 700; letter-spacing: .1em; }
+.sendb:disabled { opacity: .6; }
+.vmsg { min-height: 1.5em; margin: 10px 0 4px !important; font-weight: 700; font-size: 18px; }
+.vnote { margin: 0 !important; font-size: 13px; opacity: .75; line-height: 1.55; }
+.tbox { margin: 0 0 14px; padding: 14px; background: #fff4e0; border: 2px solid var(--l3); border-radius: 12px; }
+.tbox .tt { margin: 0 0 10px; font-weight: 700; color: #a35f00; }
+.tbox .cls button { color: var(--ink); border-color: #c9a46a; }
+.tbox .cls button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tbox .vl { color: var(--ink); }
+.tbtn { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.tbtn button { min-height: 48px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; }
+.tbtn button#bigOn { background: var(--l3); }
+.lvst { margin: 6px 0 0 !important; font-size: 13px; opacity: .75; }
+.dist { margin: 0 0 12px; padding: 16px; background: #0f1a26; color: #fff; border-radius: 12px; }
+.dist .dh { margin: 0 0 10px; font-weight: 700; font-size: 16px; }
+.drow { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 2.6em; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 16px; }
+.drow.ans .dl { color: #ffc46b; }
+.drow .dt { position: relative; height: 30px; background: rgba(255, 255, 255, .1); border-radius: 4px; overflow: hidden; }
+.drow .df { position: absolute; left: 0; top: 5px; bottom: 5px; border-radius: 3px; transition: width .4s cubic-bezier(.2, .9, .3, 1.2); }
+.drow .dn { text-align: right; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+.dsum { margin: 10px 0 0 !important; font-size: 15px; line-height: 1.6; }
+.manual { margin: 0 0 12px; font-size: 14px; color: var(--soft); }
+.manual summary { cursor: pointer; padding: 6px 0; font-weight: 700; }
+.mrow { display: grid; grid-template-columns: 9.5em 44px 3em 44px; align-items: center; gap: 8px; margin: 6px 0; color: var(--ink); }
+.mrow button { min-height: 40px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-size: 20px; font-weight: 700; line-height: 1; }
+.mrow b { text-align: center; font-size: 20px; }
+/* graph */
+.gwrap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; align-items: start; }
+.gbox { padding: 14px 14px 8px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; }
+.gbox svg { display: block; width: 100%; height: auto; }
+.gctl { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.gctl button { min-height: 48px; min-width: 120px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 17px; }
+.gctl input { flex: 1; }
+.gctl output { min-width: 4.5em; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.gleg { display: flex; gap: 18px; margin: 0 0 8px; font-weight: 700; font-size: 15px; }
+.gleg i { display: inline-block; width: 28px; height: 5px; margin-right: 6px; vertical-align: middle; border-radius: 3px; }
+.gside { display: grid; gap: 12px; }
+.gcard { padding: 14px; background: #fff; border: 2px solid #c9cfd6; border-radius: 12px; font-weight: 700; line-height: 1.6; opacity: .35; transition: opacity .4s, border-color .4s; }
+.gcard.on { opacity: 1; border-color: var(--l3); }
+.gcard big { display: block; font-size: 30px; line-height: 1.25; color: #a35f00; }
+.gcard small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+.gmine { padding: 12px 14px; background: #0f1a26; color: #fff; border-radius: 12px; font-weight: 700; }
+.gnote { margin: 8px 0 0; font-size: 12.5px; color: var(--soft); }
+input[type=range] { -webkit-appearance: none; appearance: none; height: 30px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #c9cfd6; }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #c9cfd6; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+
+/* projection for the teacher */
+.bg { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 3vh 3vw; background: #0f1a26; color: #fff; }
+.bg[hidden] { display: none !important; }
+.bg-in { position: relative; width: min(1500px, 100%); }
+.bg-x { position: absolute; right: 0; top: 0; padding: 10px 22px; border: 2px solid rgba(255, 255, 255, .5); border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font-size: 20px; font-weight: 700; }
+.bg-x:hover, .bg-x:focus-visible { background: rgba(255, 255, 255, .28); }
+.bg-k { margin: 0 0 4px; padding-right: 12em; font-size: clamp(16px, 2vw, 26px); font-weight: 700; color: #ffc46b; line-height: 1.5; }
+.bg-h { margin: 0 0 2vh; font-size: clamp(26px, 3.6vw, 50px); line-height: 1.3; }
+.bg-row { display: grid; grid-template-columns: 8em 1fr 3em; align-items: center; gap: 2vw; margin-bottom: 1vh; font-size: clamp(18px, 2.4vw, 34px); }
+.bg-row.ans .bg-l { color: #ffc46b; }
+.bg-l { font-weight: 800; line-height: 1.15; } .bg-l small { display: block; font-size: .55em; font-weight: 700; opacity: .9; }
+.bg-t { position: relative; height: 5.5vh; background: rgba(255, 255, 255, .08); border-radius: 8px; overflow: hidden; }
+.bg-f { position: absolute; left: 0; top: 18%; bottom: 18%; border-radius: 6px; transition: width .6s cubic-bezier(.2, .9, .3, 1.2); }
+.bg-row b { text-align: right; font-size: 1.4em; font-variant-numeric: tabular-nums; }
+.bg-s { margin: 1.5vh 0 0; font-size: clamp(16px, 1.9vw, 28px); line-height: 1.6; }
+.bg-a { margin-top: 1vh; padding: 10px 24px; border: 0; border-radius: 999px; background: var(--l3); color: #fff; font-size: clamp(16px, 1.8vw, 24px); font-weight: 700; }
+
+/* loader */
+#loader { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: radial-gradient(120% 90% at 70% 30%, #e9f0f4 0%, #cfdde6 55%, #b7cad6 100%); transition: opacity .5s ease, visibility .5s; }
+#loader.out { opacity: 0; visibility: hidden; }
+.lcard { width: min(620px, 92vw); padding: 34px 36px 28px; background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(27, 36, 48, .25); border-top: 8px solid var(--l1); }
+.lk { margin: 0 0 8px; font-size: 14px; color: var(--soft); font-weight: 700; }
+.lcard h2 { margin: 0 0 10px; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.25; }
+.lq { margin: 0 0 20px; font-size: 18px; font-weight: 700; color: var(--l1); }
+.lhow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; counter-reset: h; }
+.lhow li { counter-increment: h; padding: 10px 8px; border-radius: 10px; background: #f5f7f9; text-align: center; font-size: 14px; line-height: 1.45; }
+.lhow li::before { content: counter(h); display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto 4px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+.lhow small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--soft); }
+.lbar { height: 8px; background: #e6eaee; border-radius: 4px; overflow: hidden; }
+.lbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--l1), var(--l3)); transition: width .3s ease; }
+#lmsg { margin: 10px 0 18px; font-size: 14px; color: var(--soft); }
+#lstart { width: 100%; min-height: 56px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: .1em; }
+#lstart:disabled { opacity: .35; cursor: default; }
+#toast { position: fixed; left: 50%; top: 22px; z-index: 80; transform: translate(-50%, -140%); padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 10px 30px rgba(27, 36, 48, .3); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2); }
+#toast:not(.on) { visibility: hidden; }
+#toast.on { transform: translate(-50%, 0); }
+#stop.enter > * { animation: enterUp .42s cubic-bezier(.2, .8, .2, 1) both; }
+#stop.enter > *:nth-child(2) { animation-delay: .04s; } #stop.enter > *:nth-child(3) { animation-delay: .08s; } #stop.enter > *:nth-child(n+4) { animation-delay: .12s; }
+@keyframes enterUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+body.big #stop { font-size: 19.5px; }
+body.big #stop h1 { font-size: 29px; }
+body.big #stop p.hint, body.big .bar { font-size: 16.5px; }
+
+@media (max-width: 1240px) {
+  .segm li { width: 52px; flex-basis: 52px; }
+  .segm ol::before { left: 26px; right: 26px; }
+  .segm button span { display: none; }
+  .segm button[aria-current="step"] span { display: block; }
+  #strip { gap: 18px; }
+  .gwrap { grid-template-columns: 1fr; }
+  .gside { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  #app { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 44% auto minmax(0, 1fr); }
+  #view { position: relative; inset: auto; min-height: 0; }
+  #line { position: relative; height: 66px; padding: 0 12px; border-bottom: 1px solid var(--rule); }
+  #strip { justify-content: flex-start; gap: 14px; }
+  .segm { padding-top: 8px; } .segm .cap { margin-bottom: 6px; }
+  .segm li { width: 32px; flex-basis: 32px; } .segm ol::before { left: 16px; right: 16px; }
+  .segm button[aria-current="step"] span { display: none; }
+  #panel { position: relative; left: auto; top: auto; bottom: auto; width: auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--paper); }
+  #scr { position: fixed; inset: 0; z-index: 30; border-radius: 0; padding: 16px; }
+  .tools { right: 10px; top: 10px; max-width: calc(100% - 20px); }
+  .tools button { padding: 5px 10px; font-size: 13px; min-height: 36px; }
+  #tFull, #pause { display: none; }
+  .nl button i { width: 52px; height: 52px; font-size: 22px; } .nlbar { top: 25px; } .nl button { font-size: 13px; }
+  .gside { grid-template-columns: 1fr; }
+  .lab span { font-size: 11.5px; padding: 2px 6px; }
+  .two { grid-template-columns: 1fr; }
+}
+body.scron.narrow #scr { padding-bottom: 80px; }
+.scclose { display: none; }
+@media (max-width: 860px) { .scclose { display: block; position: sticky; bottom: 0; width: 100%; margin-top: 16px; min-height: 52px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { #stop.enter > *, #scr.enter, .strip100 span, .ppl svg, .segm button i { animation: none !important; } }
+</style>
+
+<div id="loader"><div class="lcard"><p class="lk">中学2年 地理　関東地方③　プリント㉔</p><h2>東京に集まる本社と情報<br>3Dツアー</h2><p class="lq">工場は出ていったのに、本社や情報の会社は、なぜ東京に集まるのか。</p><ol class="lhow"><li><b>地図</b>を見る<small>ドラッグで回す・指で広げると大きく</small></li><li><b>資料</b>を読む<small>プリント㉔の資料１〜３と教科書の図</small></li><li><b>予想</b>を送る<small>1回だけ。名前は送らない</small></li></ol><div class="lbar"><i id="lprog"></i></div><p id="lmsg">地図を読みこんでいます…</p><button type="button" id="lstart" disabled>はじめる</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="app">
+  <div id="view">
+    <canvas id="gl" aria-label="関東地方の3Dの地図。ドラッグで回転、ホイールやピンチで拡大・縮小できます。"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" hidden></div>
+    <div id="scr" hidden></div>
+    <p id="nogl" hidden></p>
+    <div class="tools">
+      <button type="button" id="tFuri" aria-pressed="false">ふりがな</button>
+      <button type="button" id="tBig" aria-pressed="false">文字を大きく</button>
+      <button type="button" id="tLite" aria-pressed="false">動きを軽く</button>
+      <button type="button" id="tSound" aria-pressed="true" title="効果音">音</button>
+      <button type="button" id="tFull" title="全画面">全画面</button>
+      <button type="button" id="pause" aria-pressed="false">一時停止</button>
+      <button type="button" id="reset">視点をもどす</button>
+    </div>
+  </div>
+  <nav id="line" aria-label="ツアーの駅"><div id="strip"></div></nav>
+  <aside id="panel">
+    <div class="plate"><span class="mk" id="mk">1</span>本社と情報 3Dツアー<em class="sbadge" id="sbadge" hidden>先生用</em><small>プリント㉔</small></div>
+    <div id="stop"></div>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="前の駅へ">←</button>
+      <button type="button" id="next">次へ →</button>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="geo.js"></script>
+<script src="furi.js"></script>
+<script>
+(() => {
+'use strict';
+const T = window.THREE;
+const $ = (s) => document.querySelector(s);
+const view = $('#view'), canvas = $('#gl'), panelBody = $('#stop'), strip = $('#strip'), tip = $('#tip'), scr = $('#scr');
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lin = (hex) => new T.Color(hex).convertSRGBToLinear();
+const mat = (hex, o) => { const m = new T.MeshStandardMaterial(Object.assign({ roughness: 0.75, metalness: 0 }, o || {})); m.color.copy(lin(hex)); return m; };
+const basic = (hex, o) => { const m = new T.MeshBasicMaterial(o || {}); m.color.copy(lin(hex)); return m; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const approach = (c, t, r, dt) => c + (t - c) * Math.min(1, r * dt);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- saved state (this browser only) ---------- */
+const KEY = 'kanto-honsha-tour-v1';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+saved.ui = saved.ui || {}; saved.vote = saved.vote || {}; saved.dist = saved.dist || {};
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* this browser keeps nothing; the page still works */ } };
+
+/* ---------- sound (Web Audio, no files) ---------- */
+const SFX = (() => {
+  let ac = null, on = saved.ui.sound !== false;
+  const ctx = () => { if (!on) return null; try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } return ac; };
+  const tone = (f, t0, dur, type, vol, f2) => { const a = ctx(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05); };
+  const noise = (t0, dur, vol, freq, q, sweep) => { const a = ctx(); if (!a) return; const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1); const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + t0; src.buffer = b; f.type = 'bandpass'; f.frequency.setValueAtTime(freq, t); if (sweep) f.frequency.exponentialRampToValueAtTime(sweep, t + dur); f.Q.value = q || 1; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(f).connect(g).connect(a.destination); src.start(t); };
+  return {
+    get on() { return on; }, set(v) { on = v; if (on) ctx(); },
+    unlock() { ctx(); },
+    tick() { tone(1400, 0, 0.05, 'triangle', 0.05); },
+    whoosh() { noise(0, 0.45, 0.10, 500, 0.8, 2400); },
+    ok() { tone(784, 0, 0.16, 'triangle', 0.14); tone(1047, 0.11, 0.18, 'triangle', 0.14); tone(1568, 0.22, 0.35, 'sine', 0.10); },
+    ng() { tone(220, 0, 0.18, 'square', 0.05, 180); tone(196, 0.15, 0.28, 'square', 0.05, 150); },
+    pop() { tone(660, 0, 0.08, 'sine', 0.10, 990); },
+    chime() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.5, 'sine', 0.08)); },
+    horn() { tone(196, 0, 0.5, 'sawtooth', 0.04); tone(247, 0, 0.5, 'sawtooth', 0.03); }
+  };
+})();
+let toastT = 0;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
+
+/* ================= data ================= */
+// 主な製品の色（教科書 p.242② の「太字は主な製品」から、1つ目の製品で色分け）
+const CAT = {
+  kagaku: { t: '石油・化学', c: '#7b4fb3' },
+  tekko: { t: '鉄鋼・金属', c: '#707070' },
+  yuso: { t: '輸送機械（自動車など）', c: '#d7263d' },
+  denki: { t: '電気・電子機械', c: '#2f6fb3' },
+  gyomu: { t: '業務用機械', c: '#13827a' },
+  shoku: { t: '食品', c: '#3f8f3a' },
+  insatsu: { t: '印刷物', c: '#e08a00' }
+};
+// [名前, 経度, 緯度, 円の大きさ(1〜3), 場所, 主な製品, 色]　教科書 p.242②「関東地方の主な工業と出荷額」（2020年、令和3年 経済センサスほか）より。
+// 円の大きさは教科書の図を見て3段階に分けた、おおよそのもの。
+const CITIES = [
+  ['東京23区', 139.75, 35.69, 3, 'in', '印刷物・業務用機械', 'insatsu'],
+  ['府中', 139.477, 35.669, 2, 'in', '情報通信機械', 'denki'],
+  ['川崎', 139.72, 35.52, 3, 'bay', '化学製品・輸送機械', 'kagaku'],
+  ['横浜', 139.63, 35.45, 3, 'bay', '業務用機械・食品', 'gyomu'],
+  ['横須賀', 139.67, 35.28, 2, 'bay', '輸送機械（自動車）', 'yuso'],
+  ['市原', 140.10, 35.52, 3, 'bay', '石油製品・化学製品', 'kagaku'],
+  ['袖ケ浦', 139.96, 35.43, 2, 'bay', '石油製品', 'kagaku'],
+  ['君津', 139.88, 35.33, 2, 'bay', '鉄鋼', 'tekko'],
+  ['千葉', 140.12, 35.61, 2, 'bay', '食品・鉄鋼', 'shoku'],
+  ['船橋', 139.98, 35.70, 1, 'bay', '食品', 'shoku'],
+  ['鹿嶋', 140.65, 35.97, 1, 'bay', '鉄鋼', 'tekko'],
+  ['神栖', 140.66, 35.89, 2, 'bay', '化学製品', 'kagaku'],
+  ['日立', 140.65, 36.60, 2, 'north', '電子・電気機械／金属製品', 'denki'],
+  ['ひたちなか', 140.53, 36.40, 1, 'north', '電子・電気機械', 'denki'],
+  ['宇都宮', 139.88, 36.56, 2, 'north', '食品', 'shoku'],
+  ['上三川', 139.91, 36.44, 2, 'north', '輸送機械（自動車）', 'yuso'],
+  ['真岡', 140.01, 36.44, 2, 'north', '金属製品', 'tekko'],
+  ['栃木', 139.73, 36.38, 2, 'north', '電気機械', 'denki'],
+  ['小山', 139.80, 36.31, 2, 'north', '業務用機械', 'gyomu'],
+  ['古河', 139.75, 36.18, 1, 'north', '輸送機械（トラック）・食品', 'yuso'],
+  ['太田', 139.38, 36.29, 3, 'north', '輸送機械（自動車）', 'yuso'],
+  ['大泉', 139.41, 36.245, 1, 'north', '輸送機械', 'yuso'],
+  ['伊勢崎', 139.20, 36.31, 1, 'north', '輸送機械・業務用機械', 'yuso'],
+  ['前橋', 139.06, 36.39, 1, 'north', '輸送機械', 'yuso'],
+  ['高崎', 139.00, 36.32, 2, 'north', '食品・化学製品', 'shoku'],
+  ['土浦', 140.20, 36.07, 1, 'north', '業務用機械', 'gyomu'],
+  ['熊谷', 139.39, 36.15, 1, 'in', '化学製品', 'kagaku'],
+  ['川越', 139.49, 35.92, 2, 'in', '化学製品', 'kagaku'],
+  ['さいたま', 139.65, 35.86, 2, 'in', '食品・化学製品', 'shoku'],
+  ['狭山', 139.41, 35.85, 2, 'in', '輸送機械（自動車）', 'yuso'],
+  ['羽村', 139.31, 35.77, 1, 'in', '輸送機械（自動車）', 'yuso'],
+  ['瑞穂', 139.35, 35.77, 1, 'in', '航空機部品', 'yuso'],
+  ['相模原', 139.37, 35.57, 2, 'in', '業務用機械', 'gyomu'],
+  ['厚木', 139.36, 35.44, 2, 'in', '電気機械・輸送機械', 'denki'],
+  ['秦野', 139.22, 35.37, 1, 'in', '電気機械', 'denki'],
+  ['平塚', 139.35, 35.33, 2, 'in', '輸送機械', 'yuso'],
+  ['藤沢', 139.49, 35.34, 2, 'in', '輸送機械（自動車）', 'yuso'],
+  ['小田原', 139.16, 35.26, 1, 'in', '化学製品', 'kagaku']
+];
+const LABEL_BAY = ['川崎', '横浜', '市原', '袖ケ浦', '君津', '千葉', '鹿嶋', '神栖'];
+const LABEL_NORTH = ['太田', '伊勢崎', '上三川', '宇都宮', '栃木', '古河', '日立', 'ひたちなか'];
+// 高速道路（おおよその道すじ）
+const HW = {
+  kita: { n: '北関東自動車道', p: [[139.03, 36.33], [139.19, 36.30], [139.33, 36.32], [139.55, 36.35], [139.63, 36.33], [139.73, 36.43], [139.88, 36.47], [140.02, 36.45], [140.25, 36.37], [140.33, 36.36], [140.43, 36.35], [140.55, 36.38], [140.60, 36.40]] },
+  kanetsu: { n: '関越自動車道', p: [[139.62, 35.74], [139.49, 35.92], [139.40, 36.02], [139.17, 36.24], [139.03, 36.33], [139.06, 36.42], [139.03, 36.52]] },
+  tohoku: { n: '東北自動車道', p: [[139.73, 35.80], [139.65, 36.06], [139.62, 36.30], [139.73, 36.42], [139.86, 36.58], [139.95, 36.82]] },
+  joban: { n: '常磐自動車道', p: [[139.86, 35.82], [140.06, 36.03], [140.18, 36.10], [140.33, 36.36], [140.45, 36.42], [140.63, 36.60], [140.72, 36.82]] }
+};
+const PORT_IBK = [140.61, 36.40];
+// 船の道すじ（海から港へ）
+const SHIPS = [
+  [[139.76, 34.95], [139.74, 35.20], [139.80, 35.38], [139.76, 35.49]],
+  [[139.78, 34.95], [139.78, 35.22], [139.92, 35.40], [140.05, 35.50]],
+  [[139.80, 34.95], [139.80, 35.18], [139.86, 35.31]],
+  [[141.10, 35.80], [140.85, 35.88], [140.70, 35.92]]
+];
+const SHIP_OUT = [[140.62, 36.40], [140.80, 36.36], [141.15, 36.30]];
+
+// 資料３　印刷業の出荷額（2022年）〔2023年 経済構造実態調査〕教科書 p.242③
+const PRINT = [['東京', 16.2], ['埼玉', 15.5], ['大阪', 8.8], ['愛知', 4.9], ['静岡', 3.9], ['福岡', 3.8], ['千葉', 3.6], ['神奈川', 3.3]];
+const PRINT_KEN = { 12: 16.2, 10: 15.5, 11: 3.6, 13: 3.3 };
+// 教科書 p.245⑤　各県の農業産出額と内訳（2022年）〔農林水産省資料ほか〕　[米, 野菜, 畜産, その他]（%）
+const AGRI = { 7: { n: '茨城', v: 4409, s: [13.9, 36.5, 30.4, 19.2] }, 11: { n: '千葉', v: 3676, s: [12.8, 36.3, 33.4, 17.5] }, 8: { n: '栃木', v: 2718, s: [16.9, 27.6, 46.4, 9.1] }, 9: { n: '群馬', v: 2473, s: [5.1, 36.1, 49.1, 9.7] }, 10: { n: '埼玉', v: 1545, s: [17.2, 48.2, 16.9, 17.7] }, 13: { n: '神奈川', v: 671, s: [4.5, 51.7, 21.9, 21.9] } };
+const AGRI_PART = [['米', '#e9c46a'], ['野菜', '#3f8f3a'], ['畜産', '#8d5a3b'], ['その他', '#b9c0c8']];
+// 教科書 p.244③　関東地方で生産が盛んな農作物（2022年）〔農林水産省資料〕
+const VEG_SHARE = [
+  ['はくさい（87.5万t）', [['茨城', 27.9], ['長野', 26.7], ['群馬', 3.1], ['埼玉', 2.8]]],
+  ['ねぎ（44.3万t）', [['茨城', 12.3], ['千葉', 12.2], ['埼玉', 11.6], ['北海道', 4.4]]],
+  ['ほうれんそう（21.0万t）', [['群馬', 10.6], ['埼玉', 10.4], ['千葉', 9.9], ['茨城', 8.6]]],
+  ['いちご（16.1万t）', [['栃木', 15.1], ['福岡', 10.4], ['熊本', 7.3], ['愛知', 6.6]]]
+];
+// 教科書 p.245⑤ の地図から、おおよその場所
+const VEG = [
+  ['嬬恋村', 138.53, 36.50, 'キャベツ・はくさい'],
+  ['八千代町', 139.89, 36.18, 'はくさい'],
+  ['栃木県', 139.98, 36.47, 'いちご'],
+  ['茨城県', 140.45, 36.12, 'ピーマン・メロン・れんこん'],
+  ['千葉県', 140.30, 35.68, '落花生・ねぎ・にんじん'],
+  ['埼玉県', 139.45, 36.07, 'ねぎ・ほうれんそう'],
+  ['三浦半島', 139.64, 35.20, 'キャベツ・だいこん']
+];
+const OTA = [139.765, 35.585];
+const UENO = [138.78, 36.08], TOKYO_C = [139.70, 35.69];
+// 全国のうち東京都にある割合（東京一極集中ツアーと同じ数値・出典）
+const SHARES = [
+  { t: '人口', v: 0.111, c: '#8a94a0', src: '2020年 国勢調査' },
+  { t: '上場企業の本社', v: 0.546, c: '#d7263d', src: '2026年6月 Compalyze社の集計（3865社のうち2112社）' },
+  { t: '情報通信業の売り上げ', v: 0.661, c: '#2f6fb3', src: '2021年 経済センサス' }
+];
+// 資料２　茨城港（常陸那珂港区）の取扱貨物量（万t）。教科書 p.242④〔茨城県資料〕のグラフから読んだおよその値
+const GY = []; for (let y = 2000; y <= 2022; y++) GY.push(y);
+const IMP = [0, 5, 30, 175, 235, 232, 257, 222, 220, 232, 233, 205, 248, 455, 502, 568, 597, 590, 615, 495, 615, 727, 708];
+const EXP = [0, 0, 2, 5, 10, 12, 14, 18, 22, 22, 72, 52, 82, 72, 82, 78, 85, 283, 290, 298, 302, 280, 405];
+const OPS = ['へった', 'ほとんど同じ', '2倍くらい', '5倍くらい', '20倍くらい'];
+const ANS = 4;
+const OPC = ['#c9cfd6', '#9fb4c9', '#6d93bd', '#e08a00', '#1b3f73'];
+const CLASSES = ['21', '22', '23', '24', '25', '26', '27'];
+
+/* ================= stops ================= */
+const LINES = {
+  s: { name: 'はじめに', c: '#5b6470' },
+  a: { name: '工場はどこに（１・２）', c: '#e60012' },
+  b: { name: '東京に集まる仕事（３・４）', c: '#0079c2' },
+  c: { name: '農村と山村（５）', c: '#e08a00' },
+  d: { name: 'まとめ（６）', c: '#2e7d32' }
+};
+const sw = (c, t, sq) => '<li><span class="sw' + (sq ? ' sq' : '') + '" style="background:' + c + '"></span>' + t + '</li>';
+const catLegend = (keys) => '<ul class="legend">' + keys.map((k) => sw(CAT[k].c, CAT[k].t)).join('') + '</ul>';
+const tm = (items) => '<div class="tm"><p class="yt">先生用メモ</p>' + items.map((x) => '<p>' + x + '</p>').join('') + '</div>';
+const C = (lon, lat) => [lon, lat];
+const STOPS = [
+  {
+    id: 'hajime', line: 's', short: 'はじめに', title: 'プリント㉔の資料を、3Dの地図で見よう',
+    cam: { c: C(139.75, 35.98), r: 31, th: 1.52, ph: 0.6 }, labels: ['pref', 'sea'],
+    k: { fac: 'none' },
+    body: '<div class="ask">今日の問い：工場は出ていったのに、本社や情報の会社は、なぜ東京に集まるのか。</div><p>これは関東地方の地図です。白いところが関東の1都6県。ドラッグで回す、指で広げると大きくなります。</p><p>このツアーでは、プリント㉔の<b class="k">資料１〜３</b>と教科書の図を、動く地図で見ていきます。答えを書くのは、プリントとノートです。</p>',
+    ws: 'プリント㉔を手もとに置こう',
+    after: '<p class="hint">右上のボタンで、ふりがな・文字の大きさ・効果音を切りかえられます。地図が重いときは「動きを軽く」をおそう。</p>' +
+      tm(['【運営】導入スライド（東京なのに千葉クイズ）とプリント配布のあとに開かせる。生徒用リンクをクラスルームで配る。先生はリンクの最後に <b>?sensei</b> をつけた先生用で開く。', '【運営】予想を送る（投票）は「予想を送る」の駅で1回だけ。価値判断はさせない。'])
+  },
+  {
+    id: 'wan', line: 'a', short: '東京湾ぞい', title: '東京湾ぞいには、どんな工場がある？', tag: '資料１（教科書 p.242②）　プリント㉔ １',
+    cam: { c: C(139.95, 35.52), r: 15.5, th: 1.42, ph: 0.8 }, labels: ['bay', 'sea'],
+    k: { fac: 'bay', ships: true },
+    body: '<p>円は、工業の出荷額が2000億円以上の市町村。大きい円ほど出荷額が多く、色は主な製品です。<b class="k">円をおす</b>と、名前と主な製品が出ます。</p><p>東京湾ぞいの埋立地には、大きな港があります。船が原料を運びこみ、製品を運び出します。</p>',
+    legend: ['kagaku', 'tekko', 'gyomu', 'shoku', 'yuso'],
+    ws: '◇１(1)　川崎・市原・君津の主な製品を、地図で確かめよう（ノート）',
+    after: '<p class="hint">円の大きさは、教科書の図をもとに3段階に分けた、おおよそのものです。くわしい大きさは教科書 p.242② で見よう。</p>' +
+      tm(['【解説】埋立地は原料の輸入・製品の輸出に便利なので、重い原料を使う鉄鋼・石油化学が集まる。', '【発問例】資料１で藤沢を探そう（地図を回して西へ）→輸送機械（自動車）。東京23区は？→印刷物・業務用機械（３へつなぐ）。', '【発問例】これだけ人と会社が集まる東京の電気は、どこでつくる？→湾岸の火力発電所（深入りしない）。'])
+  },
+  {
+    id: 'kita', line: 'a', short: '北関東', title: '北関東の工場は、どこに集まっている？', tag: '資料１（教科書 p.242②）　プリント㉔ ２',
+    cam: { c: C(139.85, 36.36), r: 17.5, th: 1.5, ph: 0.74 }, labels: ['north', 'hw', 'ibk', 'pref2'],
+    k: { fac: 'north', hw: true, trucks: true, shipOut: true },
+    body: '<p>カメラが北へ動きました。オレンジの太い線が<b class="k">北関東自動車道</b>（2011年に全線開通）。工場の円は、高速道路のそばにならんでいます。</p><p>トラックが向かう先は、茨城県の<b class="k">茨城港</b>（常陸那珂港区）。そこから船で海外へ。</p>',
+    legend: ['yuso', 'denki', 'gyomu', 'shoku', 'tekko'],
+    ws: '◇１(2)　太田・上三川・日立の主な製品を確かめよう（ノート）',
+    after: tm(['【口頭で】なぜ工場は東京ではなく北関東に？→広い土地・もとからの技術（繊維・航空機）・工業団地・高速道路（プリント㉓：東京は地価が高い）。', '【解説】以前は東京港・横浜港から輸出していたが、今は北関東自動車道で茨城港からも輸出（教科書本文）。'])
+  },
+  {
+    id: 'yosou', line: 'a', short: '予想を送る', title: '資料２を見る前に、予想しよう', tag: '資料２の前に　プリント㉔ ２',
+    cam: { c: C(140.2, 36.36), r: 20, th: 1.5, ph: 0.74 }, labels: ['ibk'],
+    k: { fac: 'north', hw: true, trucks: true, shipOut: true }, screen: 'vote',
+    body: '<p>右の画面で、<b class="k">組</b>と<b class="k">予想</b>をえらんで「送る」をおそう。送るのは1回だけ（送り直すと、前の答えと入れかわります）。</p><p>送ったら、「次へ」で資料２のグラフを見よう。</p>',
+    ws: '予想は、プリントの資料２のそばに小さくメモしておこう',
+    after: tm(['【運営】約2分。先生用画面で組をえらぶと分布が4秒ごとに出る。「大きく映す」でプロジェクターへ。送れないときは「手で入れる」。', '【答え】4「5倍くらい」（グラフから読むと 2010年 約70万t → 2022年 約400万t）。'])
+  },
+  {
+    id: 'minato', line: 'a', short: '茨城港', title: '茨城港の輸出は、どう変わった？', tag: '資料２（教科書 p.242④）　プリント㉔ ２',
+    cam: { c: C(140.25, 36.38), r: 18, th: 1.55, ph: 0.72 }, labels: ['ibk'],
+    k: { fac: 'north', hw: true, trucks: true, shipOut: true }, screen: 'graph',
+    body: '<p>右のグラフの<b class="k">▶ 再生</b>をおすと、2000年から線がのびていきます。黒い線＝輸入、オレンジの線＝輸出。</p><p>2011年の矢印のあと、輸出の線はどうなる？</p>',
+    ws: '◇２　どう変わったか。そのわけも考えて書こう（ノート）',
+    after: tm(['【解説】輸出：2010年ごろ約70万t → 2022年約400万t（グラフから読んだおよその値）。輸入もふえている。', '【注意】参考テスト（関東・問２(2)）の答え＝北関東の工業地域の発達と、茨城港とつながる高速道路の開通。'])
+  },
+  {
+    id: 'insatsu', line: 'b', short: '印刷業', title: '印刷業は、どこに集まっている？', tag: '資料３（教科書 p.242③）　プリント㉔ ３',
+    cam: { c: C(139.75, 35.85), r: 21, th: 1.32, ph: 1.02 }, labels: ['print', 'in23'],
+    k: { fac: 'in23', cols: 'print' },
+    body: '<p>柱の高さは、印刷業の出荷額の、全国にしめる割合です（2022年）。<b class="k">東京都</b>と、となりの<b class="k">埼玉県</b>だけで、全国の約3分の1。</p><p>資料１でも、東京23区の主な製品は「印刷物」。東京には出版社が多いからです。</p>',
+    bars: 'print',
+    ws: 'プリント㉔ ３の資料３で、1位と2位を確かめよう',
+    after: tm(['【口頭で】資料３：1位・2位は？→東京16.2％・埼玉15.5％。出版社の多い東京と、そのすぐそば。', '【運営】約3分。教 p.243 ⑦⑧の写真は教科書で見せる。'])
+  },
+  {
+    id: 'shuchu', line: 'b', short: '本社・情報', title: '本社や情報の会社は、人口よりずっと東京に集まる', tag: '東京都にある割合（全国＝100%）　プリント㉔ ３',
+    cam: { c: C(139.62, 35.72), r: 17, th: 1.5, ph: 1.05 }, labels: ['share'],
+    k: { fac: 'none', share: true },
+    body: '<p>3本のガラスの柱は、全国のうち<b class="k">東京都にある割合</b>です。黒い線は100%（全国）。</p>',
+    bars: 'share',
+    after: '<p>インターネットに関係する情報通信技術（ICT）の会社や、ゲーム・映画・アニメ・漫画など、情報を発信する会社も東京に集中しています（教科書 p.243）。</p><details class="src"><summary>数値の出典</summary><ul>' + SHARES.map((s) => '<li>' + s.t + '：' + s.src + '</li>').join('') + '</ul></details>' +
+      tm(['【解説】数値と出典は、研究授業の「東京一極集中ツアー」と同じ（そちらでは、ふりかえりクイズとして出る）。', '【発問例】導入の東京ゲームショウは、なぜ東京のすぐそば（千葉市・幕張）で開く？→ゲーム会社も人も東京に集まるから。', '【注意】「なぜ東京に集まるか」の答え（人材と情報）は、◇３でノートに書かせるので、ここでは言わない。'])
+  },
+  {
+    id: 'oizumi', line: 'b', short: '大泉町', title: '工場の町・群馬県大泉町', tag: '教科書 p.243「未来に向けて」　プリント㉔ ４',
+    cam: { c: C(139.40, 36.27), r: 6.5, th: 1.5, ph: 0.85 }, labels: ['oizumi'],
+    k: { fac: 'oizumi' },
+    body: '<p>大泉町と、となりの太田市には、自動車関連の工場がたくさんあります。工場で働く<b class="k">日系ブラジル人</b>とその家族が多く住んでいます。</p><p>町には、ポルトガル語の表示や、ブラジルの食材を売る店があります。町は、学校の日本語学級や、ポルトガル語の生活ガイドブックをつくって、ちがう文化をもつ人が暮らしやすいまちづくりをしています。</p><div class="sign" aria-label="あいさつの例"><div>こんにちは<small>日本語</small></div><div>Olá<small>ポルトガル語（オラ）</small></div></div><p class="hint">ブラジルで主に使われることばは、ポルトガル語です。</p>',
+    ws: 'プリント㉔ ４を読もう',
+    after: tm(['【運営】約3分。読むだけでよい。', '【注意】国籍・出身で生徒を指名しない。'])
+  },
+  {
+    id: 'yasai', line: 'c', short: '野菜の産地', title: '東京のまわりは、野菜の大産地', tag: '教科書 p.244③・p.245⑤　プリント㉔ ５',
+    cam: { c: C(139.85, 36.08), r: 31, th: 1.42, ph: 0.82 }, labels: ['agri', 'veg', 'ota'],
+    k: { fac: 'none', cols: 'agri', veg: true },
+    body: '<p>柱は、各県の<b class="k">農業産出額</b>（2022年）と、その内わけ。緑が野菜です。茨城県・千葉県は、多くの野菜の生産量で全国の上位です。</p><p>トラックの行き先は、東京の<b class="k">大田市場</b>。道路と保冷トラックのおかげで、群馬県<b class="k">嬬恋村</b>の高原のキャベツのように、遠くからもとどきます。</p>',
+    legend2: true,
+    bars: 'veg',
+    ws: '教科書 p.245⑤で、野菜の産地と上野村の場所を確かめよう',
+    after: '<p class="hint">東京都は、教科書の図に柱がないので、ここでも出していません。野菜のマークの場所は、教科書の図をもとにしたおおよその場所です。</p>' +
+      tm(['【口頭で】教 p.245⑤：野菜の産地は？→茨城・千葉など東京のまわり。', '【解説】嬬恋村は夏でも涼しい高原の気候を生かしたキャベツ（教科書本文）。'])
+  },
+  {
+    id: 'ueno', line: 'c', short: '上野村', title: '山の村・上野村に、人がもどってきた', tag: '教科書 p.245　プリント㉔ ５',
+    cam: { c: C(139.20, 35.88), r: 16, th: 1.45, ph: 0.85 }, labels: ['ueno', 'tokyo'],
+    k: { fac: 'none', ueno: true },
+    body: '<p>群馬県の南西、山の中の<b class="k">上野村</b>。若い人が都市へ出ていき、人がへって、お年よりの割合がふえていました。</p><p>村は、特産品づくり、働く場（村営の「きのこセンター」など）、村営住宅に取り組みました。いまは、都市から移り住んだ人が<b class="k">村の人口の約2割</b>です。</p>',
+    ueno: true,
+    after: '<div class="two"><div><b>Uターン</b><p>地方から大都市へ出た人が、ふるさと（またはその近く）にもどること。</p></div><div><b>Iターン</b><p>大都市で生まれた人が、地方に移り住むこと。</p></div></div>' +
+      tm(['【運営】約3分。⑨⑩を埋めて◇４へ。p.248（宇都宮のLRT）は時間があれば紹介。'])
+  },
+  {
+    id: 'matome', line: 'd', short: 'ふりかえる', title: '地図で、今日の資料をふりかえろう', tag: 'プリント㉔ ６　まとめ',
+    cam: { c: C(139.75, 35.98), r: 30, th: 1.5, ph: 0.72 }, labels: ['pref', 'sea', 'tokyo'],
+    k: { fac: 'all', hw: true, trucks: true, ships: true, layers: true },
+    body: '<p>ボタンで、今日見た資料を地図に重ねよう。</p>',
+    layers: true,
+    ws: '◇３　今日の問いに、資料の番号を使って答えよう（ノート）。◇４　＋／－表に書き足そう（ノート）',
+    after: '<div class="ask">工場が広がった場所と、本社や情報の会社が集まる場所。それぞれ、何があるところ？ 資料１〜３から考えよう。</div>' +
+      tm(['【運営】約9分。◇３は「工場＝広い土地（北関東・高速道路・港）」「本社・情報＝人材と情報（東京）」の二つがあればよい。ツアーでは答えを出していない。', '【評価】○思考・判断・表現（指導に生かす）◇３：人口の集中と産業の発達を関連付けて説明しているか。'])
+  }
+];
+
+/* ================= panel ================= */
+const SENSEI = /(^|[?&])sensei(=|&|$)/.test(location.search);
+const layerState = { fac: true, hw: true, share: false, veg: false, ueno: false };
+const uenoState = { mode: 'in' };
+let cur = 0, paused = reduce;
+
+function barsHTML(kind) {
+  if (kind === 'print') {
+    const w = PRINT.concat([['その他', 40.0]]);
+    return '<p class="hint" style="margin-bottom:4px">印刷業（印刷・同関連製品）の出荷額の割合　全国 5兆462億円（2022年）</p><div class="strip100">' +
+      w.map((x, i) => '<span style="--i:' + i + ';flex:' + x[1] + ';background:' + (i === 0 ? '#e08a00' : i === 1 ? '#f0a83a' : i === 8 ? '' : '#6b7480') + '"' + (i === 8 ? ' class="o"' : '') + '>' + (x[1] >= 8 ? x[0] + '<br>' + x[1] + '%' : x[1] >= 3.5 ? x[0].slice(0, 1) : '') + '</span>').join('') +
+      '</div><p class="hint">2023年 経済構造実態調査（教科書 p.242③）。細い帯は、大阪8.8・愛知4.9・静岡3.9・福岡3.8・千葉3.6・神奈川3.3%。</p>';
+  }
+  if (kind === 'share') {
+    return '<div class="bars">' + SHARES.map((s) => '<div class="bar"><span>' + s.t + '</span><span class="tr"><span class="fl" data-w="' + (s.v * 100) + '" style="--bc:' + s.c + '"></span><span class="pp" style="left:11.1%"></span></span><b>' + (s.v * 100).toFixed(1) + '%</b></div>').join('') + '</div><p class="hint">黒い縦線は、人口の割合（11.1%）の位置。</p>';
+  }
+  if (kind === 'veg') {
+    return '<div class="vg"><p class="hint" style="margin:0">生産量の多い県（2022年、教科書 p.244③）</p>' + VEG_SHARE.map((v, n) => {
+      const rest = 100 - v[1].reduce((a, b) => a + b[1], 0);
+      return '<p>' + v[0] + '</p><div class="strip100">' + v[1].map((x, i) => { const kan = ['茨城', '千葉', '埼玉', '群馬', '栃木', '神奈川', '東京'].indexOf(x[0]) >= 0; return '<span style="--i:' + i + ';flex:' + x[1] + ';background:' + (kan ? '#3f8f3a' : '#8a94a0') + '">' + (x[1] >= 8 ? x[0] + ' ' + x[1] : '') + '</span>'; }).join('') + '<span class="o" style="--i:5;flex:' + rest.toFixed(1) + '">その他</span></div>';
+    }).join('') + '<p class="hint" style="margin-top:6px">緑＝関東の県、灰色＝ほかの道県。</p></div>';
+  }
+  return '';
+}
+function uenoHTML() {
+  const pp = Array.from({ length: 10 }, (_, k) => '<svg viewBox="-10 -30 20 31" class="' + (k >= 8 ? 'on' : '') + '" style="--k:' + k + '"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg>').join('');
+  return '<div class="ppl" aria-label="10人のうち2人が移住者">' + pp + '</div><p class="ppl-n">村の人を10人とすると、<span class="o">オレンジの2人</span>が、UターンやIターンで移り住んだ人。</p>' +
+    '<div class="seg" role="group" aria-label="人の動き"><button type="button" data-ue="out" aria-pressed="' + (uenoState.mode === 'out') + '">むかし：村から都市へ</button><button type="button" data-ue="in" aria-pressed="' + (uenoState.mode === 'in') + '">いま：都市から村へも</button></div>';
+}
+function layersHTML() {
+  const L = [['fac', '工場（資料１）'], ['hw', '高速道路と港'], ['share', '本社・情報（東京）'], ['veg', '野菜の産地'], ['ueno', '上野村']];
+  return '<div class="lay" role="group" aria-label="地図に重ねるもの">' + L.map((x) => '<button type="button" data-layer="' + x[0] + '" aria-pressed="' + layerState[x[0]] + '">' + x[1] + '</button>').join('') + '</div>';
+}
+function renderPanel() {
+  const s = STOPS[cur], L = LINES[s.line];
+  const n = STOPS.filter((x) => x.line === s.line), k = n.indexOf(s) + 1;
+  $('#panel').style.setProperty('--c', L.c);
+  $('#mk').textContent = cur + 1;
+  let h = '<p class="kicker">' + L.name + '<span>' + k + ' / ' + n.length + '</span></p>';
+  if (s.tag) h += '<p class="src1">' + s.tag + '</p>';
+  h += '<h1>' + s.title + '</h1>' + s.body;
+  if (s.legend) h += catLegend(s.legend);
+  if (s.legend2) h += '<ul class="legend">' + AGRI_PART.map((p) => sw(p[1], p[0], true)).join('') + '</ul>';
+  if (s.bars) h += barsHTML(s.bars);
+  if (s.ueno) h += uenoHTML();
+  if (s.layers) h += layersHTML();
+  if (s.ws) h += '<p class="ws"><span>' + s.ws + '</span></p>';
+  if (s.after) h += s.after;
+  panelBody.innerHTML = h;
+  panelBody.scrollTop = 0;
+  panelBody.classList.remove('enter'); void panelBody.offsetWidth; if (!reduce) panelBody.classList.add('enter');
+  requestAnimationFrame(() => panelBody.querySelectorAll('.fl[data-w]').forEach((f) => { f.style.width = f.dataset.w + '%'; }));
+  $('.plate').style.setProperty('--prog', ((cur + 1) / STOPS.length * 100) + '%');
+  renderScreen(s);
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === STOPS.length - 1;
+  $('#next').textContent = cur === STOPS.length - 1 ? '終点' : '次へ：' + STOPS[cur + 1].short + ' →';
+  strip.querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-current', i === cur ? 'step' : 'false'); b.classList.toggle('done', i < cur); });
+  const cb = strip.querySelectorAll('button')[cur];
+  if (cb && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cb.offsetLeft - strip.clientWidth / 2;
+}
+
+/* ================= full-screen steps: vote and graph ================= */
+const VOTE_URL = 'https://script.google.com/a/macros/fujisawa-kng.ed.jp/s/AKfycbwN0AMh7N5CTJEx9wU43X4uXi-p4WeED8KAxDDviLoDiU7XOZd-w3P2fNH2oILpoVk/exec';
+function vid() { if (!saved.vid) { let t = ''; try { crypto.getRandomValues(new Uint8Array(12)).forEach((b) => { t += (b % 36).toString(36); }); } catch (e) { t = Math.random().toString(36).slice(2, 14); } saved.vid = t; persist(); } return saved.vid; }
+let jsonpN = 0;
+function jsonp(params) {
+  return new Promise((res, rej) => {
+    if (!VOTE_URL) { rej(new Error('nourl')); return; }
+    const cb = '__v' + (++jsonpN) + 'x' + Date.now(), sc = document.createElement('script');
+    const done = () => { clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } sc.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('timeout')); }, 10000);
+    window[cb] = (d) => { done(); if (d && d.ok) res(d); else rej(new Error((d && d.err) || 'ng')); };
+    sc.onerror = () => { done(); rej(new Error('net')); };
+    sc.src = VOTE_URL + '?' + new URLSearchParams(Object.assign({}, params, { cb })).toString();
+    document.head.appendChild(sc);
+  });
+}
+const Q_TEXT = '北関東自動車道が全線開通したのは2011年。開通の前の年（2010年）とくらべて、2022年の茨城港の「<b>輸出</b>」の量は、どうなった？';
+const clsHTML = () => '<div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === saved.cls) + '">' + c + '組</button>').join('') + '</div>';
+function voteHTML() {
+  const v = saved.vote.v;
+  return '<div class="vote"><div class="vrow"><span class="vl">あなたの組</span>' + clsHTML() + '</div>' +
+    '<div class="nl" role="group" aria-label="予想"><div class="nlbar"></div>' + OPS.map((t, i) => '<button type="button" data-nv="' + (i + 1) + '" aria-pressed="' + (v === i + 1) + '" style="--nc:' + ['#9aa3ad', '#7f9bb8', '#5b86b5', '#2f6fb3', '#1b3f73'][i] + '"><i>' + (i + 1) + '</i><span>' + t + '</span></button>').join('') + '</div>' +
+    '<button type="button" class="sendb" id="vSend">送る</button><p class="vmsg" id="vMsg" aria-live="polite">' + (saved.vote.sent ? '送った予想：「' + OPS[saved.vote.sent - 1] + '」。変えたいときは、えらび直して送ろう。' : '') + '</p>' +
+    '<p class="vnote">送るのは「組」と「1〜5」だけです。名前や番号は送りません。送れないときは、先生の合図で指で1〜5を出そう。</p></div>';
+}
+function sendVote() {
+  const v = saved.vote.v, c = saved.cls, msg = $('#vMsg');
+  if (!c) { msg.textContent = '先に、自分の組をえらぼう。'; SFX.ng(); return; }
+  if (!v) { msg.textContent = '1〜5から、1つえらぼう。'; SFX.ng(); return; }
+  const b = $('#vSend'); b.disabled = true; msg.textContent = '送っています…';
+  const tryVote = (n) => jsonp({ a: 'vote', c, r: 1, v, id: vid() }).catch((err) => { if (n <= 0) throw err; msg.textContent = 'こみあっています。もう一度送っています…'; return new Promise((ok) => setTimeout(ok, 800 + Math.random() * 2500)).then(() => tryVote(n - 1)); });
+  tryVote(2).then(() => { saved.vote.sent = v; persist(); msg.textContent = '送りました！「' + OPS[v - 1] + '」。「次へ」で答えを見よう。'; SFX.ok(); })
+    .catch(() => { msg.textContent = '送れませんでした。もう一度おしてみよう。だめなら、先生に知らせよう。'; SFX.ng(); })
+    .finally(() => { b.disabled = false; });
+}
+const distOf = (c) => { if (!saved.dist[c]) saved.dist[c] = [0, 0, 0, 0, 0]; return saved.dist[c]; };
+let liveCache = null, liveT = 0, liveBusy = false, showAns = false;
+function teacherHTML() {
+  return '<div class="tbox"><p class="tt">先生用：予想の分布</p><div class="vrow"><span class="vl">組</span>' + clsHTML() + '</div>' +
+    '<div class="tbtn"><button type="button" id="bigOn">大きく映す</button><button type="button" id="ansT" aria-pressed="' + showAns + '">' + (showAns ? '答えをかくす' : '答えを出す') + '</button><button type="button" id="pingB">接続テスト</button></div><p class="lvst" id="pingMsg" aria-live="polite"></p></div>' +
+    '<div class="dist live"><p class="dh">みんなの予想 <span id="lvCls"></span></p>' + OPS.map((t, i) => '<div class="drow' + (showAns && i + 1 === ANS ? ' ans' : '') + '"><span class="dl">' + (i + 1) + '　' + t + (showAns && i + 1 === ANS ? '　○' : '') + '</span><span class="dt"><span class="df" id="lf' + i + '" style="background:' + OPC[i] + '"></span></span><b class="dn" id="ln' + i + '">0</b></div>').join('') +
+    '<p class="dsum" id="lvSum"></p><p class="lvst" id="lvSt"></p></div>' +
+    '<details class="manual"><summary>送れないとき：指で1〜5を出させて、人数を手で入れる</summary>' + OPS.map((t, i) => '<div class="mrow"><span>' + (i + 1) + '　' + t + '</span><button type="button" data-dm="' + i + '" data-d="-1" aria-label="へらす">−</button><b id="mn' + i + '">0</b><button type="button" data-dm="' + i + '" data-d="1" aria-label="ふやす">＋</button></div>').join('') + '</details>';
+}
+function curCounts() {
+  const sum = (x) => x.reduce((p, q) => p + q, 0);
+  if (liveCache && liveCache.r1 && sum(liveCache.r1)) return { a: liveCache.r1, src: '送信' };
+  return { a: distOf(saved.cls || '21'), src: '手入力' };
+}
+function renderLive() {
+  const box = scr.querySelector('.live');
+  const { a, src } = curCounts(), mx = Math.max(1, ...a), n = a.reduce((p, q) => p + q, 0);
+  if (box) {
+    $('#lvCls').textContent = saved.cls ? '（' + saved.cls + '組）' : '';
+    a.forEach((v, i) => { $('#lf' + i).style.width = (v / mx * 100) + '%'; $('#ln' + i).textContent = v; });
+    const d = distOf(saved.cls || '21'); d.forEach((v, i) => { const m = $('#mn' + i); if (m) m.textContent = v; });
+    $('#lvSum').textContent = n ? n + '人（' + src + '）' + (showAns ? '　答えの4「5倍くらい」は ' + a[ANS - 1] + '人' : '') : 'まだだれも送っていません。';
+  }
+  renderBig();
+}
+function pollLive(now) {
+  clearTimeout(liveT);
+  if (!scr.querySelector('.live')) return;
+  const go2 = () => {
+    const st = $('#lvSt');
+    if (!saved.cls) { st.textContent = '上で組をえらぶと、その組の分布が出ます。'; return; }
+    if (liveBusy) return; liveBusy = true;
+    const c = saved.cls;
+    jsonp({ a: 'get', c }).then((d) => { if (c === saved.cls) { liveCache = d; renderLive(); const s2 = $('#lvSt'); if (s2) s2.textContent = '自動で更新中（' + new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '）'; } })
+      .catch(() => { const s2 = $('#lvSt'); if (s2) s2.textContent = 'つながりません。少し待つと、もう一度ためします。'; })
+      .finally(() => { liveBusy = false; if (scr.querySelector('.live')) liveT = setTimeout(() => pollLive(true), 4000); });
+  };
+  if (now) go2();
+}
+function renderBig() {
+  const z = $('#bigd'); if (!z || z.hidden) return;
+  const { a, src } = curCounts(), mx = Math.max(1, ...a), n = a.reduce((p, q) => p + q, 0);
+  z.querySelector('.bg-h').textContent = (saved.cls ? saved.cls + '組　' : '') + 'みんなの予想（' + n + '人・' + src + '）';
+  z.querySelector('.bg-bars').innerHTML = OPS.map((t, i) => '<div class="bg-row' + (showAns && i + 1 === ANS ? ' ans' : '') + '"><span class="bg-l">' + (i + 1) + (showAns && i + 1 === ANS ? '　○' : '') + '<small>' + t + '</small></span><span class="bg-t"><i class="bg-f" style="width:' + (a[i] / mx * 100) + '%;background:' + OPC[i] + '"></i></span><b>' + a[i] + '</b></div>').join('');
+  z.querySelector('.bg-s').textContent = showAns ? '答え：4「5倍くらい」　2010年 約70万t → 2022年 約400万t（グラフから読んだおよその値）' : '';
+  z.querySelector('.bg-a').textContent = showAns ? '答えをかくす' : '答えを出す';
+}
+function openBig() {
+  let z = $('#bigd');
+  if (!z) {
+    z = document.createElement('div'); z.id = 'bigd'; z.className = 'bg';
+    z.innerHTML = '<div class="bg-in"><button type="button" class="bg-x" data-bigclose="1" aria-label="大きく映すのをやめて、もとの画面にもどる">× もとの画面にもどる</button><p class="bg-k">2010年とくらべて、2022年の茨城港の輸出は？（北関東自動車道は2011年に全線開通）</p><h2 class="bg-h"></h2><div class="bg-bars"></div><p class="bg-s"></p><button type="button" class="bg-a" data-bigans="1"></button></div>';
+    document.body.appendChild(z);
+  }
+  z.hidden = false; renderBig(); SFX.chime(); const x = z.querySelector('.bg-x'); if (x) x.focus();
+}
+function closeBig() { const z = $('#bigd'); if (z) z.hidden = true; }
+function pingTest() {
+  const m = $('#pingMsg'), t0 = Date.now(); m.textContent = 'ためしています…';
+  jsonp({ a: 'ping' }).then(() => { m.textContent = 'つながりました（' + ((Date.now() - t0) / 1000).toFixed(1) + '秒）。生徒のChromebookからも送れるはずです。'; SFX.ok(); })
+    .catch(() => { m.textContent = 'つながりません。この端末が学校のアカウントだけでログインしているか確かめてください。だめなら手入力で進めます。'; SFX.ng(); });
+}
+function scrVote() {
+  return '<p class="sc-k">予想を送ろう（1回だけ）　資料２を見る前に</p><h2 class="sc-h">茨城港の「輸出」は、どうなった？' + (SENSEI ? '（先生用）' : '') + '</h2><p class="sc-q">' + Q_TEXT + '</p>' + (SENSEI ? teacherHTML() : voteHTML()) + '<button type="button" class="scclose" data-scclose="1">地図と説明にもどる</button>';
+}
+// graph
+let gYear = 2000, gPlay = false;
+const GX0 = 64, GX1 = 720, GY0 = 360, GY1 = 24, YMAX = 800;
+const gx = (y) => GX0 + (y - 2000) / 22 * (GX1 - GX0), gy = (v) => GY0 - v / YMAX * (GY0 - GY1);
+function graphPts(arr, upto) {
+  const pts = [];
+  for (let i = 0; i < GY.length; i++) {
+    if (GY[i] <= upto) pts.push(gx(GY[i]).toFixed(1) + ',' + gy(arr[i]).toFixed(1));
+    else { const f = upto - GY[i - 1]; if (f > 0) pts.push(gx(upto).toFixed(1) + ',' + gy(lerp(arr[i - 1], arr[i], f)).toFixed(1)); break; }
+  }
+  return pts.join(' ');
+}
+function scrGraph() {
+  let grid = '';
+  for (let v = 0; v <= 800; v += 200) grid += '<line x1="' + GX0 + '" x2="' + GX1 + '" y1="' + gy(v) + '" y2="' + gy(v) + '" stroke="#c9cfd6" stroke-dasharray="' + (v ? '4 4' : '0') + '"/><text x="' + (GX0 - 10) + '" y="' + (gy(v) + 6) + '" text-anchor="end" font-size="17">' + v + '</text>';
+  for (let y = 2000; y <= 2022; y += 5) grid += '<line x1="' + gx(y) + '" x2="' + gx(y) + '" y1="' + GY0 + '" y2="' + GY1 + '" stroke="#e1e5ea"/><text x="' + gx(y) + '" y="' + (GY0 + 26) + '" text-anchor="middle" font-size="17">' + y + '</text>';
+  grid += '<text x="' + gx(2022) + '" y="' + (GY0 + 26) + '" text-anchor="middle" font-size="17">22年</text><text x="' + (GX0 - 10) + '" y="14" text-anchor="end" font-size="15">万t</text>';
+  const svg = '<svg viewBox="0 0 760 400" role="img" aria-label="茨城港の取扱貨物量の変化のグラフ" font-family="BIZ UDPGothic, sans-serif" fill="#1b2430">' + grid +
+    '<g id="g11" opacity=".25"><line x1="' + gx(2011) + '" x2="' + gx(2011) + '" y1="' + GY0 + '" y2="' + (GY1 + 30) + '" stroke="#d7263d" stroke-width="3" stroke-dasharray="6 5"/><rect x="' + (gx(2011) - 92) + '" y="' + (GY1 - 4) + '" width="184" height="30" rx="6" fill="#d7263d"/><text x="' + gx(2011) + '" y="' + (GY1 + 17) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">北関東自動車道 全線開通</text></g>' +
+    '<polyline id="gImp" fill="none" stroke="#1b2430" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points=""/>' +
+    '<polyline id="gExp" fill="none" stroke="#e08a00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points=""/>' +
+    '<circle id="gDotI" r="7" fill="#1b2430"/><circle id="gDotE" r="8" fill="#e08a00" stroke="#fff" stroke-width="2"/>' +
+    '<g id="gA" opacity="0"><circle cx="' + gx(2010) + '" cy="' + gy(72) + '" r="12" fill="none" stroke="#a35f00" stroke-width="3"/><text x="' + gx(2010) + '" y="' + (gy(72) - 22) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#a35f00">約70万t</text></g>' +
+    '<g id="gB" opacity="0"><circle cx="' + gx(2022) + '" cy="' + gy(405) + '" r="12" fill="none" stroke="#a35f00" stroke-width="3"/><text x="' + (gx(2022) - 6) + '" y="' + (gy(405) - 22) + '" text-anchor="end" font-size="18" font-weight="700" fill="#a35f00">約400万t</text></g></svg>';
+  const mine = saved.vote.sent || saved.vote.v;
+  return '<p class="sc-k">資料２　茨城港（常陸那珂港区）の取扱貨物量の変化（教科書 p.242④）</p><h2 class="sc-h">2011年のあと、輸出の線はどうなる？</h2>' +
+    '<div class="gwrap"><div class="gbox"><div class="gleg"><span><i style="background:#1b2430"></i>輸入</span><span><i style="background:#e08a00;height:7px"></i>輸出</span></div>' + svg +
+    '<div class="gctl"><button type="button" id="gPlay">▶ 再生</button><input type="range" id="gR" min="2000" max="2022" step="0.05" value="' + gYear + '" aria-label="年"><output id="gO"></output></div>' +
+    '<p class="gnote">数値は、教科書のグラフ〔茨城県資料〕から読んだおよその値です。</p></div>' +
+    '<div class="gside"><div class="gcard" id="gc1">2010年の輸出<big>約70万t</big><small>開通の前の年</small></div><div class="gcard" id="gc2">2022年の輸出<big>約400万t</big><small>2010年の約5〜6倍</small></div>' +
+    '<div class="gmine" id="gMine">' + (mine ? 'あなたの予想：' + mine + '「' + OPS[mine - 1] + '」' : '予想は送っていません') + '</div></div></div>' +
+    '<button type="button" class="scclose" data-scclose="1">地図と説明にもどる</button>';
+}
+function updateGraph() {
+  const i1 = $('#gImp'); if (!i1) return;
+  i1.setAttribute('points', graphPts(IMP, gYear)); $('#gExp').setAttribute('points', graphPts(EXP, gYear));
+  const k = Math.min(GY.length - 1, Math.floor(gYear - 2000)), f = gYear - 2000 - k;
+  const vi = k + 1 < GY.length ? lerp(IMP[k], IMP[k + 1], f) : IMP[k], ve = k + 1 < GY.length ? lerp(EXP[k], EXP[k + 1], f) : EXP[k];
+  $('#gDotI').setAttribute('cx', gx(gYear)); $('#gDotI').setAttribute('cy', gy(vi)); $('#gDotE').setAttribute('cx', gx(gYear)); $('#gDotE').setAttribute('cy', gy(ve));
+  $('#gO').textContent = Math.floor(gYear) + '年';
+  $('#gR').value = gYear;
+  $('#g11').setAttribute('opacity', gYear >= 2011 ? '1' : '.25');
+  $('#gA').setAttribute('opacity', gYear >= 2010 ? '1' : '0'); $('#gB').setAttribute('opacity', gYear >= 2022 ? '1' : '0');
+  $('#gc1').classList.toggle('on', gYear >= 2010); $('#gc2').classList.toggle('on', gYear >= 2022);
+  const mine = saved.vote.sent || saved.vote.v, gm = $('#gMine');
+  if (gYear >= 2022 && mine && !gm.dataset.done) { gm.dataset.done = '1'; gm.textContent = 'あなたの予想：' + mine + '「' + OPS[mine - 1] + '」→ ' + (mine === ANS ? '正解！' : '答えは 4「5倍くらい」'); if (mine === ANS) SFX.ok(); else SFX.pop(); }
+}
+let g11done = false;
+function stepGraph(dt) {
+  if (!gPlay) return;
+  const before = gYear;
+  gYear = Math.min(2022, gYear + dt * 4.2);
+  if (before < 2011 && gYear >= 2011 && !g11done) { g11done = true; SFX.horn(); toast('2011年　北関東自動車道が全線開通'); }
+  if (gYear >= 2022) { gPlay = false; const b = $('#gPlay'); if (b) b.textContent = '↺ もう一度'; }
+  updateGraph();
+}
+function renderScreen(s) {
+  clearTimeout(liveT);
+  document.body.classList.toggle('scron', !!s.screen);
+  if (!s.screen) { scr.hidden = true; scr.innerHTML = ''; return; }
+  if (s.screen === 'graph') { gYear = 2000; gPlay = false; g11done = false; }
+  scr.innerHTML = s.screen === 'vote' ? scrVote() : scrGraph();
+  scr.hidden = false; scr.scrollTop = 0;
+  scr.classList.remove('enter'); void scr.offsetWidth; if (!reduce) scr.classList.add('enter');
+  if (s.screen === 'graph') updateGraph();
+  if (s.screen === 'vote' && SENSEI) { renderLive(); pollLive(true); }
+}
+
+/* ================= furigana ================= */
+const FURIGANA = (() => {
+  const F = window.FURI || { w: {}, c: {} };
+  const KAN = /[一-鿿々〆ヶ]/, DIG = /[0-9０-９]/, BIG = '万億千百十';
+  const idx = (d) => { const m = new Map(); Object.keys(d).forEach((k) => { const a = m.get(k[0]) || []; a.push(k); m.set(k[0], a); }); m.forEach((a) => a.sort((x, y) => y.length - x.length)); return m; };
+  const W = idx(F.w), Cn = idx(F.c);
+  const find = (m, d, t, i) => { const a = m.get(t[i]); if (!a) return null; for (const k of a) if (t.startsWith(k, i)) return [k, d[k]]; return null; };
+  const segs = (t) => {
+    const out = []; let i = 0, plain = '';
+    while (i < t.length) {
+      const ch = t[i];
+      const cnt = KAN.test(ch) && i > 0 && (DIG.test(t[i - 1]) || (BIG.includes(t[i - 1]) && i > 1 && DIG.test(t[i - 2])));
+      const hit = (cnt && find(Cn, F.c, t, i)) || find(W, F.w, t, i);
+      if (hit && (KAN.test(ch) || hit[1].some((x) => x[1]))) { if (plain) { out.push([plain, null]); plain = ''; } hit[1].forEach((x) => out.push(x)); i += hit[0].length; }
+      else { plain += ch; i += 1; }
+    }
+    if (plain) out.push([plain, null]);
+    return out;
+  };
+  const SKIP = /^(RUBY|RT|RP|SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|TITLE|CODE)$/;
+  const skip = (n) => { for (let e = n.parentNode; e && e !== document.body; e = e.parentNode) { if (e.nodeType === 1 && (SKIP.test(e.nodeName) || e.namespaceURI === 'http://www.w3.org/2000/svg' || e.hasAttribute('data-nofuri'))) return true; } return false; };
+  const doText = (n) => {
+    if (!n.parentNode || !KAN.test(n.nodeValue) || skip(n)) return;
+    const sg = segs(n.nodeValue); if (!sg.some((x) => x[1])) return;
+    const pd = getComputedStyle(n.parentNode).display, f = /flex|grid/.test(pd) ? document.createElement('span') : document.createDocumentFragment();
+    sg.forEach(([b, r]) => { if (r == null) f.appendChild(document.createTextNode(b)); else { const rb = document.createElement('ruby'); rb.appendChild(document.createTextNode(b)); const rt = document.createElement('rt'); rt.textContent = r; rb.appendChild(rt); f.appendChild(rb); } });
+    n.parentNode.replaceChild(f, n);
+  };
+  const walk = (root) => {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const list = []; let n; while ((n = tw.nextNode())) if (KAN.test(n.nodeValue)) list.push(n);
+    list.forEach(doText);
+  };
+  const mo = new MutationObserver((ms) => { ms.forEach((m) => { if (m.type === 'characterData') doText(m.target); else m.addedNodes.forEach(walk); }); });
+  return { start() { walk(document.body); mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } };
+})();
+
+/* ================= 3D: Kanto ================= */
+const COL = { sky: 0xdfe7ec, sea: 0x86b3c9, land: 0xf4f1e8, land2: 0xd9d5c8, edge: 0x5b6470, hw: 0x8a9099, kita: 0xe08a00 };
+const LON0 = 139.7, LAT0 = 35.95, KX = Math.cos(36 * Math.PI / 180), SC = 8, LAND = 0.3;
+const px = (lon) => (lon - LON0) * KX * SC, pz = (lat) => -(lat - LAT0) * SC;
+let renderer = null, camera = null, K = null;
+const labels = [];
+function label(set, text, getPos, dx, dy, cls) {
+  const el = document.createElement('div'); el.className = 'lab' + (cls ? ' ' + cls : '');
+  dx = dx === undefined ? 26 : dx; dy = dy === undefined ? -26 : dy;
+  if (window.innerWidth < 700) { dx = Math.round(dx * 0.55); dy = Math.round(dy * 0.6); }
+  el.innerHTML = '<svg width="2" height="2"><line x1="0" y1="0" x2="' + dx + '" y2="' + dy + '"/></svg><i></i><span></span>';
+  const chip = el.querySelector('span'); chip.innerHTML = text;
+  chip.style.left = dx + 'px'; chip.style.top = dy + 'px';
+  chip.style.transform = 'translate(' + (dx < 0 ? '-100%' : '0') + ',' + (dy < 0 ? '-100%' : '0') + ')';
+  $('#labels').appendChild(el);
+  const L = { set, el, getPos, on: false, vis: () => true }; labels.push(L); return L;
+}
+function extrude(rings, depth, material) {
+  const shapes = rings.map((poly) => { const s = new T.Shape(poly[0].map((p) => new T.Vector2(p[0], -p[1]))); poly.slice(1).forEach((h) => s.holes.push(new T.Path(h.map((p) => new T.Vector2(p[0], -p[1]))))); return s; });
+  const g = new T.ExtrudeGeometry(shapes, { depth, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2);
+  return new T.Mesh(g, material);
+}
+function ringLines(rings, y, color, opacity) {
+  const pts = [];
+  rings.forEach((r) => { for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; pts.push(a[0], y, a[1], b[0], y, b[1]); } });
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+  const m = new T.LineBasicMaterial({ transparent: true, opacity }); m.color.copy(lin(color));
+  return new T.LineSegments(g, m);
+}
+function ribbon(pts, w, y, material) {
+  const pos = [], idx = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    pos.push(pts[i][0] - dz * w / 2, y, pts[i][1] + dx * w / 2, pts[i][0] + dz * w / 2, y, pts[i][1] - dx * w / 2);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Mesh(g, material); m.material.side = T.DoubleSide; return m;
+}
+// a path you can travel along: [[x,z],...] → position at 0..1
+function path(pts) {
+  const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const L = d[d.length - 1];
+  return { L, at(t) { const s = clamp(t, 0, 1) * L; let i = 1; while (i < d.length - 1 && d[i] < s) i++; const f = (s - d[i - 1]) / ((d[i] - d[i - 1]) || 1); const a = pts[i - 1], b = pts[i]; return [lerp(a[0], b[0], f), lerp(a[1], b[1], f), Math.atan2(b[0] - a[0], b[1] - a[1])]; } };
+}
+const P = (ll) => [px(ll[0]), pz(ll[1])];
+const V3 = (ll, y) => new T.Vector3(px(ll[0]), y || 0, pz(ll[1]));
+
+function buildKanto() {
+  const scene = new T.Scene();
+  scene.background = new T.Color(COL.sky); scene.fog = new T.Fog(lin(COL.sky), 40, 85);
+  const hemi = new T.HemisphereLight(0xf2f6f8, 0x8d8a80, 0.6); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xfff4e2, 1.0); sun.position.set(-12, 26, 14); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -22; sc.right = 22; sc.bottom = -22; sc.top = 22; sc.near = 1; sc.far = 70; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun);
+  const sea = new T.Mesh(new T.PlaneGeometry(220, 220), mat(COL.sea, { roughness: 0.55 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.02; sea.receiveShadow = true; scene.add(sea);
+
+  // prefectures
+  const KANTO = [7, 8, 9, 10, 11, 12, 13], NEAR = [5, 6, 14, 15, 18, 19, 21];
+  const pref = {};
+  [...KANTO, ...NEAR].forEach((i) => {
+    const g = window.GEO[i]; if (!g) return;
+    const polys = g[2].filter((poly) => { const r = poly[0]; let la = 0; for (let k = 1; k < r.length; k += 2) la += r[k]; la /= (r.length / 2) * 100; return la > 35.0; });
+    const rings = polys.map((poly) => poly.map((r) => { const o = []; for (let k = 0; k < r.length; k += 2) o.push([px(r[k] / 100), pz(r[k + 1] / 100)]); return o; }));
+    const kan = KANTO.indexOf(i) >= 0;
+    const m = mat(kan ? COL.land : COL.land2, { roughness: 0.8 });
+    const mesh = extrude(rings, LAND, m); mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
+    mesh.add(ringLines(rings.map((p) => p[0]), LAND + 0.004, COL.edge, kan ? 0.55 : 0.3));
+    pref[i] = { mesh, name: g[1] };
+  });
+  // mountains (decoration: the mountains of western Gunma, Chichibu, Nikko, Tanzawa)
+  const MT = [[138.65, 36.22, 1.1], [138.55, 36.45, 1.0], [138.85, 36.68, 1.2], [139.2, 36.78, 1.1], [139.5, 36.82, 1.3], [139.0, 35.95, 1.0], [138.85, 36.05, 1.1], [139.15, 35.47, 0.8], [139.05, 35.80, 0.9], [138.72, 36.0, 1.0], [139.75, 36.95, 1.0]];
+  const mtM = mat(0x9fb58a, { roughness: 0.95, flatShading: true });
+  MT.forEach((m, n) => { const c = new T.Mesh(new T.ConeGeometry(0.55 + (n % 3) * 0.12, m[2] * 0.75, 7), mtM); c.position.set(px(m[0]), LAND + m[2] * 0.375 - 0.02, pz(m[1])); c.rotation.y = n; c.castShadow = true; scene.add(c); });
+
+  // factories (資料１)
+  const discs = CITIES.map((c) => {
+    const r = [0, 0.36, 0.56, 0.86][c[3]];
+    const m = mat(CAT[c[6]].c, { roughness: 0.45, transparent: true, opacity: 0 });
+    const mesh = new T.Mesh(new T.CylinderGeometry(r, r, 0.28, 40), m);
+    mesh.position.set(px(c[1]), LAND + 0.14, pz(c[2])); mesh.castShadow = true; mesh.scale.y = 0.01; mesh.visible = false; scene.add(mesh);
+    const ring = new T.Mesh(new T.TorusGeometry(r + 0.02, 0.035, 6, 40), basic(0xffffff, { transparent: true, opacity: 0 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.15; mesh.add(ring);
+    mesh.userData.city = c;
+    return { c, mesh, m, ring, op: 0, opT: 0, sy: 0.01, syT: 0.01 };
+  });
+  const cityPos = (name, up) => { const d = discs.find((x) => x.c[0] === name); return () => new T.Vector3(d.mesh.position.x, LAND + 0.3 + (up || 0), d.mesh.position.z); };
+  const lab = (name, set, dx, dy, cls) => { const c = CITIES.find((x) => x[0] === name); return label(set, '<b>' + c[0] + '</b>\n<small>' + c[5] + '</small>', cityPos(name), dx, dy, cls); };
+  const offs = { 川崎: [-30, -34], 横浜: [-36, 10], 市原: [34, -6], 袖ケ浦: [30, 26], 君津: [26, 30], 千葉: [30, -40], 鹿嶋: [28, -30], 神栖: [28, 24], 太田: [-36, -30], 伊勢崎: [-40, 18], 上三川: [40, 22], 宇都宮: [30, -44], 栃木: [-34, -36], 古河: [24, 30], 日立: [28, -30], ひたちなか: [-34, 28] };
+  LABEL_BAY.forEach((n) => lab(n, 'bay', offs[n][0], offs[n][1]));
+  LABEL_NORTH.forEach((n) => lab(n, 'north', offs[n][0], offs[n][1]));
+  lab('東京23区', 'in23', 32, -34, 'hot');
+  label('oizumi', '<b>大泉町</b>\n輸送機械\n日系ブラジル人の多い町', cityPos('大泉'), 40, 40, 'hot big'); lab('太田', 'oizumi', -40, -30);
+
+  // highways
+  const hwM = mat(COL.hw, { roughness: 0.6 }), kitaM = mat(COL.kita, { roughness: 0.5, emissive: lin(0x5a3000) });
+  const hwG = new T.Group(); scene.add(hwG);
+  const hwMeshes = {};
+  Object.keys(HW).forEach((k) => { const m = ribbon(HW[k].p.map(P), k === 'kita' ? 0.2 : 0.11, LAND + 0.03, k === 'kita' ? kitaM : hwM); hwG.add(m); hwMeshes[k] = m; });
+  hwG.visible = false;
+  const kitaPath = path(HW.kita.p.map(P));
+  label('hw', '北関東自動車道', () => { const q = kitaPath.at(0.42); return new T.Vector3(q[0], LAND + 0.05, q[1]); }, 10, 44, 'or big');
+  label('hw', '関越自動車道', () => V3([139.30, 36.12], LAND), -30, 30);
+  label('hw', '東北自動車道', () => V3([139.65, 36.02], LAND), -40, 24);
+  label('hw', '常磐自動車道', () => V3([140.20, 36.14], LAND), 26, 34);
+  // ports
+  const portM = mat(0x1b2430); const portPins = [];
+  [[139.79, 35.62, '東京港'], [139.66, 35.45, '横浜港'], [140.08, 35.57, '千葉港'], [140.69, 35.92, '鹿島港'], [PORT_IBK[0], PORT_IBK[1], '茨城港']].forEach((p) => {
+    const a = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.5, 12), portM); a.position.set(px(p[0]), LAND + 0.25, pz(p[1])); a.visible = false; portPins.push(a); scene.add(a);
+    label(p[2] === '茨城港' ? 'ibk' : 'port', '⚓ ' + p[2], () => V3([p[0], p[1]], LAND + 0.5), p[2] === '茨城港' ? 30 : -24, p[2] === '茨城港' ? -30 : 28, p[2] === '茨城港' ? 'hot big' : '');
+  });
+
+  // trucks on the Kita-Kanto expressway → Ibaraki port
+  const truckG = new T.Group(); scene.add(truckG); truckG.visible = false;
+  const tBody = mat(0xffffff), tCab = mat(0xe08a00);
+  const trucks = Array.from({ length: 11 }, (_, n) => { const g = new T.Group(); const b = new T.Mesh(new T.BoxGeometry(0.16, 0.14, 0.36), tBody); b.position.y = 0.07; const c = new T.Mesh(new T.BoxGeometry(0.16, 0.12, 0.1), tCab); c.position.set(0, 0.06, 0.24); g.add(b, c); g.traverse((o) => { o.castShadow = true; }); truckG.add(g); return { g, t: n / 11 }; });
+  // ships into Tokyo Bay / Kashima, and ships leaving Ibaraki port
+  const shipM = mat(0xffffff), shipM2 = mat(0xd7263d);
+  const mkShip = () => { const g = new T.Group(); const h = new T.Mesh(new T.BoxGeometry(0.22, 0.12, 0.62), shipM2); h.position.y = 0.04; const d = new T.Mesh(new T.BoxGeometry(0.18, 0.14, 0.18), shipM); d.position.set(0, 0.16, -0.18); g.add(h, d); g.traverse((o) => { o.castShadow = true; }); scene.add(g); g.visible = false; return g; };
+  const shipPaths = SHIPS.map((s) => path(s.map(P)));
+  const ships = shipPaths.map((p, n) => ({ g: mkShip(), p, t: n * 0.27 }));
+  const outPath = path(SHIP_OUT.map(P));
+  const shipsOut = [0, 0.5].map((t) => ({ g: mkShip(), p: outPath, t }));
+  label('sea', '東京湾', () => V3([139.82, 35.42], 0), 0, 0, 'pk sea');
+  label('sea', '太平洋', () => V3([140.75, 35.15], 0), 0, 0, 'pk sea');
+
+  // prefecture labels
+  const PL = [['群馬', 138.95, 36.6], ['栃木', 139.78, 36.75], ['茨城', 140.3, 36.32], ['埼玉', 139.25, 36.02], ['東京', 139.32, 35.72], ['神奈川', 139.3, 35.45], ['千葉', 140.25, 35.45]];
+  PL.forEach((p) => label('pref', p[0], () => V3([p[1], p[2]], LAND + 0.05), 0, 0, 'pk'));
+  [['群馬', 138.75, 36.62], ['栃木', 139.6, 36.8], ['茨城', 140.42, 36.6]].forEach((p) => label('pref2', p[0], () => V3([p[1], p[2]], LAND + 0.05), 0, 0, 'pk'));
+  label('tokyo', '東京', () => V3(TOKYO_C, LAND + 0.2), 26, -30, 'hot big');
+
+  // columns: printing share and farm output
+  const colGroups = {};
+  const centers = { 7: [140.25, 36.3], 8: [139.8, 36.65], 9: [138.95, 36.5], 10: [139.35, 36.0], 11: [140.2, 35.55], 12: [139.45, 35.70], 13: [139.35, 35.42] };
+  const PH = 6 / 16.2, AH = 3.8 / 4409;
+  const printCols = Object.keys(PRINT_KEN).map((k) => {
+    const v = PRINT_KEN[k], m = new T.Mesh(new T.CylinderGeometry(0.55, 0.55, 1, 32), mat(+k === 12 ? 0xe08a00 : +k === 10 ? 0xf0a83a : 0x6b7480, { roughness: 0.5 }));
+    m.position.set(px(centers[k][0]), LAND, pz(centers[k][1])); m.castShadow = true; m.visible = false; scene.add(m);
+    const o = { m, h: 0.001, hT: v * PH };
+    label('print', '<b>' + window.GEO[k][1] + '</b>\n' + v + '%', () => new T.Vector3(m.position.x, LAND + o.h, m.position.z), 26, -24, +k === 12 || +k === 10 ? 'hot big' : '');
+    return o;
+  });
+  const agriCols = Object.keys(AGRI).map((k) => {
+    const a = AGRI[k], g = new T.Group(); g.position.set(px(centers[k][0]), LAND, pz(centers[k][1])); g.visible = false; scene.add(g);
+    const segs = a.s.map((p, i) => { const m = new T.Mesh(new T.CylinderGeometry(0.6, 0.6, 1, 32), mat(AGRI_PART[i][1], { roughness: 0.6 })); m.castShadow = true; g.add(m); return m; });
+    const o = { g, segs, a, h: 0.001, hT: a.v * AH };
+    label('agri', '<b>' + a.n + '</b>\n' + a.v.toLocaleString('ja-JP') + '億円\n<small>野菜 ' + a.s[1] + '%</small>', () => new T.Vector3(g.position.x, LAND + o.h, g.position.z), 26, -22);
+    return o;
+  });
+  colGroups.print = printCols; colGroups.agri = agriCols;
+
+  // share cylinders on Tokyo (本社・情報)
+  const shareG = new T.Group(); shareG.position.set(px(139.62), LAND, pz(35.68)); scene.add(shareG); shareG.visible = false;
+  const VH = 7.5, VR = 0.5;
+  const shareCols = SHARES.map((s, n) => {
+    const g = new T.Group(); g.position.x = (n - 1) * 1.55; shareG.add(g);
+    const glass = new T.Mesh(new T.CylinderGeometry(VR, VR, VH, 40, 1, true), new T.MeshStandardMaterial({ color: lin(0xffffff), transparent: true, opacity: 0.25, roughness: 0.1, side: T.DoubleSide, depthWrite: false })); glass.position.y = VH / 2; glass.renderOrder = 3; g.add(glass);
+    const base = new T.Mesh(new T.CylinderGeometry(VR * 1.4, VR * 1.5, 0.12, 40), mat(0x2a3440)); base.position.y = 0.06; base.castShadow = true; g.add(base);
+    const top = new T.Mesh(new T.TorusGeometry(VR + 0.01, 0.03, 4, 40), basic(0x111111)); top.rotation.x = Math.PI / 2; top.position.y = VH; g.add(top);
+    const liq = new T.Mesh(new T.CylinderGeometry(VR * 0.9, VR * 0.9, 1, 40), mat(s.c, { roughness: 0.4 })); liq.position.y = 0.12; liq.castShadow = true; g.add(liq);
+    const o = { liq, h: 0.0001, hT: s.v };
+    label('share', '<b>' + s.t + '</b>\n' + (s.v * 100).toFixed(1) + '%', () => new T.Vector3(shareG.position.x + g.position.x, LAND + 0.12 + o.h * (VH - 0.12), shareG.position.z), n === 0 ? -30 : 30, n === 1 ? -50 : -24, n === 0 ? '' : 'hot big');
+    return o;
+  });
+  label('share', '100%（全国）', () => new T.Vector3(shareG.position.x - 2.2, LAND + VH, shareG.position.z), -24, -10);
+
+  // vegetables: spots and trucks to Ota market
+  const vegG = new T.Group(); scene.add(vegG); vegG.visible = false;
+  const vegM = mat(0x3f8f3a, { roughness: 0.5 }), otaM = mat(0x1b2430);
+  const vegTrucks = [];
+  VEG.forEach((v, n) => {
+    const s = new T.Mesh(new T.SphereGeometry(0.22, 16, 12), vegM); s.position.set(px(v[1]), LAND + 0.22, pz(v[2])); s.castShadow = true; vegG.add(s);
+    label('veg', '<b>' + v[3] + '</b>\n<small>' + v[0] + '</small>', () => s.position.clone(), [26, -28, 28, 30, 28, -30, -28][n], [-26, -24, 22, -26, 24, -30, 22][n]);
+    const pp = path([[px(v[1]), pz(v[2])], [px(OTA[0]), pz(OTA[1])]]);
+    for (let j = 0; j < 2; j++) { const g = new T.Group(); const b = new T.Mesh(new T.BoxGeometry(0.15, 0.13, 0.32), mat(0xe9f3ff)); b.position.y = 0.07; const c = new T.Mesh(new T.BoxGeometry(0.15, 0.11, 0.09), mat(0x2f6fb3)); c.position.set(0, 0.06, 0.21); g.add(b, c); vegG.add(g); vegTrucks.push({ g, p: pp, t: (j * 0.5 + n * 0.13) % 1 }); }
+    const ln = ribbon([[px(v[1]), pz(v[2])], [px(OTA[0]), pz(OTA[1])]], 0.04, LAND + 0.02, basic(0x3f8f3a, { transparent: true, opacity: 0.5 })); vegG.add(ln);
+  });
+  const ota = new T.Mesh(new T.BoxGeometry(0.6, 0.35, 0.6), otaM); ota.position.set(px(OTA[0]), LAND + 0.17, pz(OTA[1])); vegG.add(ota);
+  label('ota', '大田市場（東京）', () => ota.position.clone(), 30, 30, 'hot big');
+
+  // Ueno village: people moving out (long ago) and in (now)
+  const uenoG = new T.Group(); scene.add(uenoG); uenoG.visible = false;
+  const uM = new T.Mesh(new T.CylinderGeometry(0.35, 0.35, 0.3, 24), mat(0xe08a00)); uM.position.set(px(UENO[0]), LAND + 0.5, pz(UENO[1])); uenoG.add(uM);
+  const tkM = new T.Mesh(new T.CylinderGeometry(0.45, 0.45, 0.6, 24), mat(0x1b2430)); tkM.position.set(px(TOKYO_C[0]), LAND + 0.3, pz(TOKYO_C[1])); uenoG.add(tkM);
+  label('ueno', '上野村（群馬県）', () => uM.position.clone(), -30, -34, 'hot big');
+  const arcPt = (t) => { const a = [px(UENO[0]), pz(UENO[1])], b = [px(TOKYO_C[0]), pz(TOKYO_C[1])]; return new T.Vector3(lerp(a[0], b[0], t), LAND + 0.5 + Math.sin(Math.PI * t) * 2.2, lerp(a[1], b[1], t)); };
+  const arcLine = new T.Line(new T.BufferGeometry().setFromPoints(Array.from({ length: 41 }, (_, i) => arcPt(i / 40))), new T.LineBasicMaterial({ color: lin(0x5b6470), transparent: true, opacity: 0.5 })); uenoG.add(arcLine);
+  const pplM = { out: mat(0x8a94a0, { emissive: lin(0x222222) }), in: mat(0xe08a00, { emissive: lin(0x5a3000) }) };
+  const people = Array.from({ length: 14 }, (_, n) => { const g = new T.Group(); const head = new T.Mesh(new T.SphereGeometry(0.11, 12, 8), pplM.in); head.position.y = 0.3; const body = new T.Mesh(new T.CylinderGeometry(0.05, 0.12, 0.26, 10), pplM.in); body.position.y = 0.13; g.add(head, body); uenoG.add(g); return { g, head, body, t: n / 14 }; });
+
+  // ---- configure per stop ----
+  const want = { fac: 'none', hw: false, trucks: false, ships: false, shipOut: false, cols: 'none', share: false, veg: false, ueno: false };
+  function configure(k) {
+    Object.assign(want, { fac: 'none', hw: false, trucks: false, ships: false, shipOut: false, cols: 'none', share: false, veg: false, ueno: false }, k);
+    if (k.layers) { want.fac = layerState.fac ? 'all' : 'none'; want.hw = want.trucks = want.ships = want.shipOut = layerState.hw; want.share = layerState.share; want.veg = layerState.veg; want.ueno = layerState.ueno; }
+    discs.forEach((d) => {
+      const a = d.c[4], nm = d.c[0];
+      let o = 0;
+      if (want.fac === 'all') o = 0.92;
+      else if (want.fac === 'bay') o = a === 'bay' ? 0.95 : 0.16;
+      else if (want.fac === 'north') o = a === 'north' ? 0.95 : 0.16;
+      else if (want.fac === 'oizumi') o = nm === '大泉' || nm === '太田' ? 0.95 : a === 'north' ? 0.3 : 0.1;
+      else if (want.fac === 'in23') o = nm === '東京23区' ? 0.95 : 0;
+      d.opT = o; d.syT = o > 0 ? 1 : 0.01;
+      if (o > 0) d.mesh.visible = true;
+      d.ring.material.opacity = (want.fac === 'bay' && a === 'bay') || (want.fac === 'north' && a === 'north') || (want.fac === 'oizumi' && (nm === '大泉')) || (want.fac === 'in23' && nm === '東京23区') ? 0.9 : 0;
+    });
+    portPins.forEach((a) => { a.visible = want.hw || want.ships || want.shipOut; });
+    hwG.visible = want.hw; hwMeshes.kita.material = want.hw ? kitaM : hwM;
+    truckG.visible = want.trucks;
+    ships.forEach((s) => { s.g.visible = want.ships; }); shipsOut.forEach((s) => { s.g.visible = want.shipOut; });
+    printCols.forEach((c) => { c.m.visible = want.cols === 'print'; if (want.cols !== 'print') c.h = 0.001; });
+    agriCols.forEach((c) => { c.g.visible = want.cols === 'agri'; if (want.cols !== 'agri') c.h = 0.001; });
+    shareG.visible = want.share; if (!want.share) shareCols.forEach((c) => { c.h = 0.0001; });
+    vegG.visible = want.veg;
+    uenoG.visible = want.ueno;
+    const pm = pplM[uenoState.mode]; people.forEach((p) => { p.head.material = pm; p.body.material = pm; });
+    arcLine.material.color.copy(lin(uenoState.mode === 'in' ? 0xe08a00 : 0x8a94a0));
+  }
+  function update(dt) {
+    discs.forEach((d) => { d.op = approach(d.op, d.opT, 4, dt); d.sy = approach(d.sy, d.syT, 5, dt); d.m.opacity = d.op; d.mesh.scale.y = Math.max(0.01, d.sy); d.mesh.position.y = LAND + 0.14 * d.mesh.scale.y; if (d.op < 0.01 && d.opT === 0) d.mesh.visible = false; });
+    if (truckG.visible) trucks.forEach((tr) => { tr.t = (tr.t + dt * 0.045) % 1; const q = kitaPath.at(tr.t); tr.g.position.set(q[0], LAND + 0.04, q[1]); tr.g.rotation.y = q[2]; });
+    ships.forEach((s) => { if (!s.g.visible) return; s.t = (s.t + dt * 0.06) % 1; const q = s.p.at(s.t); s.g.position.set(q[0], 0, q[1]); s.g.rotation.y = q[2]; const sc = s.t > 0.9 ? (1 - s.t) * 10 : s.t < 0.08 ? s.t / 0.08 : 1; s.g.scale.setScalar(Math.max(0.01, sc)); });
+    shipsOut.forEach((s) => { if (!s.g.visible) return; s.t = (s.t + dt * 0.05) % 1; const q = s.p.at(s.t); s.g.position.set(q[0], 0, q[1]); s.g.rotation.y = q[2]; const sc = s.t > 0.85 ? (1 - s.t) / 0.15 : s.t < 0.08 ? s.t / 0.08 : 1; s.g.scale.setScalar(Math.max(0.01, sc)); });
+    printCols.forEach((c) => { if (!c.m.visible) return; c.h = approach(c.h, c.hT, 2.2, dt); c.m.scale.y = c.h; c.m.position.y = LAND + c.h / 2; });
+    agriCols.forEach((c) => { if (!c.g.visible) return; c.h = approach(c.h, c.hT, 2.2, dt); let y = 0; c.segs.forEach((m, i) => { const hh = Math.max(0.001, c.h * c.a.s[i] / 100); m.scale.y = hh; m.position.y = y + hh / 2; y += hh; }); });
+    if (shareG.visible) shareCols.forEach((c, n) => { c.h = approach(c.h, c.hT, 1.3 - n * 0.25, dt); c.liq.scale.y = Math.max(0.001, c.h * (VH - 0.12)); c.liq.position.y = 0.12 + c.liq.scale.y / 2; });
+    if (vegG.visible) vegTrucks.forEach((tr) => { tr.t = (tr.t + dt * 0.09) % 1; const q = tr.p.at(tr.t); tr.g.position.set(q[0], LAND + 0.03, q[1]); tr.g.rotation.y = q[2]; });
+    if (uenoG.visible) people.forEach((p) => { p.t = (p.t + dt * 0.12) % 1; const t = uenoState.mode === 'out' ? p.t : 1 - p.t; p.g.position.copy(arcPt(t)); p.g.position.y -= 0.15; });
+  }
+  function pick(ray) {
+    const hits = ray.intersectObjects(discs.filter((d) => d.mesh.visible && d.op > 0.12).map((d) => d.mesh), false);
+    if (!hits.length) return null;
+    const c = hits[0].object.userData.city;
+    return { html: '<b>' + esc(c[0]) + '</b>' + esc(c[5]), point: hits[0].point };
+  }
+  return { scene, configure, update, pick };
+}
+
+/* ================= camera, stops, loop ================= */
+const cam = { t: null, r: 30, th: 1.5, ph: 0.7 }, goal = { t: null, r: 30, th: 1.5, ph: 0.7 };
+let tween = 1, from = null;
+function fail(msg) { $('#nogl').hidden = false; $('#nogl').textContent = msg; }
+function init3D() {
+  if (!T) return fail('3Dの部品が読みこめなかったので、文章だけのツアーになります。');
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; return fail('このブラウザでは3Dを表示できないので、文章だけのツアーになります。'); }
+  renderer.setPixelRatio(document.body.classList.contains('lite') ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  camera = new T.PerspectiveCamera(38, 1, 0.1, 400);
+  cam.t = new T.Vector3(); goal.t = new T.Vector3();
+  resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(view); else window.addEventListener('resize', resize);
+}
+function resize() {
+  document.body.classList.toggle('narrow', window.innerWidth <= 860);
+  if (!renderer) return;
+  const w = Math.max(1, view.clientWidth), h = Math.max(1, view.clientHeight);
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const wide = window.matchMedia('(min-width: 861px)').matches;
+  const shift = wide ? $('#panel').getBoundingClientRect().right / 2 : 0, lift = wide ? $('#line').offsetHeight / 2 : 0;
+  camera.setViewOffset(w, h, -shift, lift, w, h);
+  camera.fov = w / h < 0.9 ? 52 : 38; camera.updateProjectionMatrix();
+}
+function applyLite() {
+  if (!renderer) return;
+  const lite = document.body.classList.contains('lite');
+  renderer.setPixelRatio(lite ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  if (K) K.scene.traverse((o) => { if (o.isDirectionalLight) o.castShadow = !lite; });
+  resize();
+}
+function applyStop(s, snap) {
+  if (!renderer || !K) return;
+  K.configure(s.k);
+  goal.t.set(px(s.cam.c[0]), 0, pz(s.cam.c[1])); goal.r = s.cam.r * (camera.aspect < 0.9 ? 1.3 : 1); goal.th = s.cam.th; goal.ph = s.cam.ph;
+  if (snap || reduce) { cam.t.copy(goal.t); cam.r = goal.r; cam.th = goal.th; cam.ph = goal.ph; tween = 1; }
+  else { from = { t: cam.t.clone(), r: cam.r, th: cam.th, ph: cam.ph }; tween = 0; }
+  let sets = s.labels.slice();
+  if (s.k.layers) { if (layerState.share) sets.push('share'); if (layerState.veg) sets.push('ota'); if (layerState.ueno) sets.push('ueno'); if (layerState.hw) sets.push('ibk'); }
+  labels.forEach((L) => { L.on = sets.indexOf(L.set) >= 0; if (!L.on) L.el.style.display = 'none'; });
+  tip.hidden = true;
+}
+function go(i) {
+  if (i < 0 || i >= STOPS.length || i === cur) return;
+  cur = i; renderPanel(); SFX.whoosh();
+  try { history.replaceState(null, '', location.search + '#' + STOPS[i].id); } catch (e) { /* ok */ }
+  applyStop(STOPS[i], false);
+}
+
+/* ---- strip of stations ---- */
+(() => {
+  let h = '', idx = 0;
+  Object.keys(LINES).forEach((key) => {
+    const L = LINES[key], ss = STOPS.filter((s) => s.line === key); if (!ss.length) return;
+    h += '<div class="segm" style="--c:' + L.c + '"><p class="cap"><em>' + Object.keys(LINES).indexOf(key) + '</em>' + L.name + '</p><ol>' + ss.map((s) => '<li><button type="button" data-i="' + (idx++) + '" aria-label="' + s.short + '"><i></i><span>' + s.short + '</span></button></li>').join('') + '</ol></div>';
+  });
+  strip.innerHTML = h;
+  strip.querySelectorAll('.cap em').forEach((e) => { e.textContent = e.textContent === '0' ? '◆' : e.textContent; });
+  strip.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
+})();
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#bigd') && !$('#bigd').hidden) { closeBig(); return; }
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if ($('#bigd') && !$('#bigd').hidden) return;
+  if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+/* ---- clicks inside the panel, the screen and the projection ---- */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest && e.target.closest('button, input'); if (!t) return;
+  if (t.closest('[data-bigclose]')) { closeBig(); return; }
+  if (t.dataset.bigans || t.id === 'ansT') { showAns = !showAns; SFX.pop(); if (scr.querySelector('.live')) { scr.innerHTML = scrVote(); renderLive(); pollLive(true); } renderBig(); return; }
+  if (t.dataset.cls) { saved.cls = t.dataset.cls; persist(); document.querySelectorAll('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === saved.cls))); SFX.pop(); liveCache = null; if (SENSEI) { renderLive(); pollLive(true); } return; }
+  if (t.dataset.nv) { saved.vote.v = +t.dataset.nv; persist(); document.querySelectorAll('[data-nv]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.nv === saved.vote.v))); SFX.pop(); return; }
+  if (t.id === 'vSend') { sendVote(); return; }
+  if (t.id === 'bigOn') { openBig(); return; }
+  if (t.id === 'pingB') { pingTest(); return; }
+  if (t.dataset.dm !== undefined) { const d = distOf(saved.cls || '21'); const i = +t.dataset.dm; d[i] = Math.max(0, d[i] + (+t.dataset.d)); persist(); liveCache = null; renderLive(); SFX.tick(); return; }
+  if (t.id === 'gPlay') { if (gYear >= 2022) { gYear = 2000; g11done = false; const gm = $('#gMine'); if (gm) delete gm.dataset.done; } gPlay = !gPlay; t.textContent = gPlay ? '❚❚ 止める' : '▶ 再生'; SFX.tick(); return; }
+  if (t.dataset.layer) { const k = t.dataset.layer; layerState[k] = !layerState[k]; t.setAttribute('aria-pressed', String(layerState[k])); SFX.pop(); applyStop(STOPS[cur], false); return; }
+  if (t.dataset.ue) { uenoState.mode = t.dataset.ue; document.querySelectorAll('[data-ue]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ue === uenoState.mode))); SFX.pop(); if (K) K.configure(STOPS[cur].k); return; }
+  if (t.dataset.scclose) { scr.hidden = true; document.body.classList.remove('scron'); return; }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'gR') { gPlay = false; const b = $('#gPlay'); if (b) b.textContent = '▶ 再生'; gYear = +e.target.value; updateGraph(); } });
+
+/* ---- tools ---- */
+function togglePause() { paused = !paused; $('#pause').textContent = paused ? '再生' : '一時停止'; $('#pause').setAttribute('aria-pressed', String(paused)); }
+$('#pause').addEventListener('click', togglePause);
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button'); if (b && !b.closest('.nl') && !b.closest('.cls') && !b.closest('.lay') && !b.closest('.seg') && !b.closest('.mrow')) SFX.tick(); }, true);
+function setSound(v) { SFX.set(v); $('#tSound').setAttribute('aria-pressed', String(v)); $('#tSound').textContent = v ? '音' : '音なし'; saved.ui.sound = v; persist(); }
+$('#tSound').addEventListener('click', () => setSound(!SFX.on));
+$('#tFull').addEventListener('click', () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { toast('この画面では全画面にできません'); } });
+function setTool(id, cls, on) { document.body.classList.toggle(cls, on); $(id).setAttribute('aria-pressed', String(on)); saved.ui[cls] = on; persist(); }
+$('#tFuri').addEventListener('click', () => setTool('#tFuri', 'furi', !document.body.classList.contains('furi')));
+$('#tBig').addEventListener('click', () => setTool('#tBig', 'big', !document.body.classList.contains('big')));
+$('#tLite').addEventListener('click', () => { setTool('#tLite', 'lite', !document.body.classList.contains('lite')); applyLite(); });
+['furi', 'big'].forEach((c) => { if (c === 'furi' ? saved.ui.furi !== false : saved.ui[c]) { document.body.classList.add(c); $('#t' + { furi: 'Furi', big: 'Big' }[c]).setAttribute('aria-pressed', 'true'); } });
+if (saved.ui.lite === undefined ? (navigator.hardwareConcurrency || 8) <= 4 : saved.ui.lite) { document.body.classList.add('lite'); $('#tLite').setAttribute('aria-pressed', 'true'); }
+if (saved.ui.sound === false) setSound(false);
+if (SENSEI) { document.body.classList.add('sensei'); $('#sbadge').hidden = false; }
+FURIGANA.start();
+
+/* ---- orbit and picking ---- */
+const ptrs = new Map(); let pinch = 0, moved = 0;
+function userMoved() { tween = 1; goal.r = cam.r; goal.th = cam.th; goal.ph = cam.ph; goal.t.copy(cam.t); }
+function clampCam() { cam.ph = clamp(cam.ph, 0.12, 1.35); cam.r = clamp(cam.r, 4, 60); }
+canvas.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } canvas.classList.add('drag'); });
+canvas.addEventListener('pointermove', (e) => {
+  const p = ptrs.get(e.pointerId); if (!p || !renderer) return;
+  const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+  if (ptrs.size === 1) { userMoved(); cam.th += dx * 0.006; cam.ph -= dy * 0.005; clampCam(); }
+  else if (ptrs.size === 2) { const a = Array.from(ptrs.values()), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pinch) { userMoved(); cam.r *= pinch / d; clampCam(); } pinch = d; }
+});
+const ray = T ? new T.Raycaster() : null, ndc = T ? new T.Vector2() : null;
+canvas.addEventListener('pointerup', (e) => {
+  ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) canvas.classList.remove('drag');
+  if (moved > 6 || !renderer || !K) return;
+  const rect = canvas.getBoundingClientRect(); ndc.set((e.clientX - rect.left) / rect.width * 2 - 1, -(e.clientY - rect.top) / rect.height * 2 + 1);
+  ray.setFromCamera(ndc, camera); const res = K.pick(ray);
+  if (res) { tip.innerHTML = res.html; tip.hidden = false; tip._p = res.point.clone(); SFX.pop(); } else tip.hidden = true;
+});
+canvas.addEventListener('pointercancel', (e) => { ptrs.delete(e.pointerId); pinch = 0; canvas.classList.remove('drag'); });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); if (!renderer) return; userMoved(); cam.r *= Math.exp(e.deltaY * 0.0012); clampCam(); }, { passive: false });
+$('#reset').addEventListener('click', () => applyStop(STOPS[cur], false));
+
+/* ---- loop ---- */
+const v3 = T ? new T.Vector3() : null;
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  stepGraph(dt);
+  if (!renderer || !K) return;
+  if (tween < 1) {
+    tween = Math.min(1, tween + dt / 1.4); const k = tween * tween * (3 - 2 * tween);
+    cam.t.lerpVectors(from.t, goal.t, k); cam.r = lerp(from.r, goal.r, k); cam.ph = lerp(from.ph, goal.ph, k); cam.th = lerp(from.th, goal.th, k);
+  }
+  const sp = Math.sin(cam.ph);
+  camera.position.set(cam.t.x + cam.r * sp * Math.cos(cam.th), cam.t.y + cam.r * Math.cos(cam.ph), cam.t.z + cam.r * sp * Math.sin(cam.th));
+  camera.lookAt(cam.t);
+  K.update(paused ? 0 : dt);
+  renderer.render(K.scene, camera);
+  const w = view.clientWidth, h = view.clientHeight;
+  for (let i = 0; i < labels.length; i++) {
+    const L = labels[i]; if (!L.on) continue;
+    v3.copy(L.getPos()); v3.project(camera);
+    const ok = v3.z < 1 && v3.z > -1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+    L.el.style.display = ok ? 'block' : 'none';
+    if (ok) L.el.style.transform = 'translate(' + ((v3.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-v3.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+  }
+  if (!tip.hidden && tip._p) { v3.copy(tip._p).project(camera); tip.style.left = ((v3.x * 0.5 + 0.5) * w).toFixed(1) + 'px'; tip.style.top = ((-v3.y * 0.5 + 0.5) * h).toFixed(1) + 'px'; }
+}
+
+/* ---- start ---- */
+cur = Math.max(0, STOPS.findIndex((s) => '#' + s.id === location.hash));
+renderPanel();
+const lprog = $('#lprog'), lmsg = $('#lmsg'), lstart = $('#lstart');
+lprog.style.width = '30%';
+setTimeout(() => {
+  init3D(); lprog.style.width = '60%';
+  setTimeout(() => {
+    try { if (renderer) { K = buildKanto(); applyLite(); applyStop(STOPS[cur], true); } lprog.style.width = '100%'; lmsg.textContent = '準備ができました'; }
+    catch (e) { console.error(e); renderer = null; fail('3Dの表示でエラーが起きたので、文章だけのツアーになります。'); lmsg.textContent = '文章だけで進めます'; }
+    lstart.disabled = false; lstart.focus();
+  }, 30);
+}, 30);
+lstart.addEventListener('click', () => { SFX.unlock(); SFX.chime(); $('#loader').classList.add('out'); });
+window.TOUR = { go, STOPS, cam, goal, get cur() { return cur; } };
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
