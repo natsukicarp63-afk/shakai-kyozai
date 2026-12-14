@@ -179,7 +179,8 @@ body.sensei .tm { display: block; }
 .tbox .vl { color: var(--ink); }
 .tbtn { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .tbtn button { min-height: 48px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; }
-.tbtn button#bigOn { background: var(--l3); }
+.tbtn button#bigOn { background: #5b6470; }
+.tbtn a.tlink { display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border-radius: 10px; background: var(--l3); color: #fff; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; }
 .lvst { margin: 6px 0 0 !important; font-size: 13px; opacity: .75; }
 .dist { margin: 0 0 12px; padding: 16px; background: #0f1a26; color: #fff; border-radius: 12px; }
 .dist .dh { margin: 0 0 10px; font-weight: 700; font-size: 16px; }
@@ -528,7 +529,7 @@ const STOPS = [
     k: { fac: 'north', hw: true, trucks: true, shipOut: true }, screen: 'vote',
     body: '<p>右の画面で、<b class="k">組</b>と<b class="k">予想</b>をえらんで「送る」をおそう。送るのは1回だけ（送り直すと、前の答えと入れかわります）。</p><p>送ったら、「次へ」で資料２のグラフを見よう。</p>',
     ws: '予想は、プリントの資料２のそばに小さくメモしておこう',
-    after: tm(['【運営】約2分。先生用画面で組をえらぶと分布が4秒ごとに出る。「大きく映す」でプロジェクターへ。送れないときは「手で入れる」。', '【答え】4「5倍くらい」（グラフから読むと 2010年 約70万t → 2022年 約400万t）。'])
+    after: tm(['【運営】約2分。生徒は「送る」で新しいタブが開き「送りました！」と出たら閉じてもどる。先生用画面の「分布を映す（集計ページ）」で、組ごとの分布を4秒ごとに更新して映せる。送れないときは「手で入れる」。', '【答え】4「5倍くらい」（グラフから読むと 2010年 約70万t → 2022年 約400万t）。'])
   },
   {
     id: 'minato', line: 'a', short: '茨城港', title: '茨城港の輸出は、どう変わった？', tag: '資料２（教科書 p.242④）　プリント㉔ ２',
@@ -680,25 +681,25 @@ function voteHTML() {
   return '<div class="vote"><div class="vrow"><span class="vl">あなたの組</span>' + clsHTML() + '</div>' +
     '<div class="nl" role="group" aria-label="予想"><div class="nlbar"></div>' + OPS.map((t, i) => '<button type="button" data-nv="' + (i + 1) + '" aria-pressed="' + (v === i + 1) + '" style="--nc:' + ['#9aa3ad', '#7f9bb8', '#5b86b5', '#2f6fb3', '#1b3f73'][i] + '"><i>' + (i + 1) + '</i><span>' + t + '</span></button>').join('') + '</div>' +
     '<button type="button" class="sendb" id="vSend">送る</button><p class="vmsg" id="vMsg" aria-live="polite">' + (saved.vote.sent ? '送った予想：「' + OPS[saved.vote.sent - 1] + '」。変えたいときは、えらび直して送ろう。' : '') + '</p>' +
-    '<p class="vnote">送るのは「組」と「1〜5」だけです。名前や番号は送りません。送れないときは、先生の合図で指で1〜5を出そう。</p></div>';
+    '<p class="vnote">「送る」をおすと、新しいタブで学校の集計ページが開きます。送るのは「組」と「1〜5」だけで、名前や番号は送りません。送れないときは、先生の合図で指で1〜5を出そう。</p></div>';
 }
+function voteLink(v, c) { return VOTE_URL + '?' + new URLSearchParams({ ui: '1', a: 'vote', c, r: '1', v: String(v), id: vid(), t: OPS[v - 1] }).toString(); }
+function viewLink() { return VOTE_URL + '?' + new URLSearchParams({ a: 'view', c: saved.cls || '', r: '1', q: '2010年とくらべて、2022年の茨城港の輸出は？（北関東自動車道は2011年に全線開通）', l: OPS.join('|'), ans: String(ANS), col: OPC.map((x) => x.slice(1)).join(',') }).toString(); }
 function sendVote() {
   const v = saved.vote.v, c = saved.cls, msg = $('#vMsg');
   if (!c) { msg.textContent = '先に、自分の組をえらぼう。'; SFX.ng(); return; }
   if (!v) { msg.textContent = '1〜5から、1つえらぼう。'; SFX.ng(); return; }
-  const b = $('#vSend'); b.disabled = true; msg.textContent = '送っています…';
-  const tryVote = (n) => jsonp({ a: 'vote', c, r: 1, v, id: vid() }).catch((err) => { if (n <= 0) throw err; msg.textContent = 'こみあっています。もう一度送っています…'; return new Promise((ok) => setTimeout(ok, 800 + Math.random() * 2500)).then(() => tryVote(n - 1)); });
-  tryVote(2).then(() => { saved.vote.sent = v; persist(); msg.textContent = '送りました！「' + OPS[v - 1] + '」。「次へ」で答えを見よう。'; SFX.ok(); })
-    .catch(() => { msg.textContent = '送れませんでした。もう一度おしてみよう。だめなら、先生に知らせよう。'; SFX.ng(); })
-    .finally(() => { b.disabled = false; });
+  const url = voteLink(v, c);
+  let w = null; try { w = window.open(url, '_blank'); } catch (e) { w = null; }
+  saved.vote.sent = v; persist(); SFX.ok();
+  msg.innerHTML = '新しいタブに「送りました！」と出たら、そのタブを閉じて、ここにもどろう。' + (w ? '' : '<br>タブが開かないときは <a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:#ffc46b">ここをおして送る</a>');
 }
 const distOf = (c) => { if (!saved.dist[c]) saved.dist[c] = [0, 0, 0, 0, 0]; return saved.dist[c]; };
 let liveCache = null, liveT = 0, liveBusy = false, showAns = false;
 function teacherHTML() {
   return '<div class="tbox"><p class="tt">先生用：予想の分布</p><div class="vrow"><span class="vl">組</span>' + clsHTML() + '</div>' +
-    '<div class="tbtn"><button type="button" id="bigOn">大きく映す</button><button type="button" id="ansT" aria-pressed="' + showAns + '">' + (showAns ? '答えをかくす' : '答えを出す') + '</button><button type="button" id="pingB">接続テスト</button></div><p class="lvst" id="pingMsg" aria-live="polite"></p></div>' +
-    '<div class="dist live"><p class="dh">みんなの予想 <span id="lvCls"></span></p>' + OPS.map((t, i) => '<div class="drow' + (showAns && i + 1 === ANS ? ' ans' : '') + '"><span class="dl">' + (i + 1) + '　' + t + (showAns && i + 1 === ANS ? '　○' : '') + '</span><span class="dt"><span class="df" id="lf' + i + '" style="background:' + OPC[i] + '"></span></span><b class="dn" id="ln' + i + '">0</b></div>').join('') +
-    '<p class="dsum" id="lvSum"></p><p class="lvst" id="lvSt"></p></div>' +
+    '<div class="tbtn"><a id="viewA" class="tlink" href="' + esc(viewLink()) + '" target="_blank" rel="noopener">分布を映す（集計ページ）</a><button type="button" id="ansT" aria-pressed="' + showAns + '">' + (showAns ? '答えをかくす' : '答えを出す') + '</button><button type="button" id="bigOn">手入力を大きく映す</button></div>' +
+    '<p class="lvst">「分布を映す」で、学校のApps Scriptのページが新しいタブで開きます（組をえらぶと4秒ごとに更新、「答えを出す」もあります）。学校のアカウントだけでログインしたブラウザで開いてください。</p></div>' +
     '<details class="manual"><summary>送れないとき：指で1〜5を出させて、人数を手で入れる</summary>' + OPS.map((t, i) => '<div class="mrow"><span>' + (i + 1) + '　' + t + '</span><button type="button" data-dm="' + i + '" data-d="-1" aria-label="へらす">−</button><b id="mn' + i + '">0</b><button type="button" data-dm="' + i + '" data-d="1" aria-label="ふやす">＋</button></div>').join('') + '</details>';
 }
 function curCounts() {
@@ -1177,7 +1178,7 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest && e.target.closest('button, input'); if (!t) return;
   if (t.closest('[data-bigclose]')) { closeBig(); return; }
   if (t.dataset.bigans || t.id === 'ansT') { showAns = !showAns; SFX.pop(); if (scr.querySelector('.live')) { scr.innerHTML = scrVote(); renderLive(); pollLive(true); } renderBig(); return; }
-  if (t.dataset.cls) { saved.cls = t.dataset.cls; persist(); document.querySelectorAll('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === saved.cls))); SFX.pop(); liveCache = null; if (SENSEI) { renderLive(); pollLive(true); } return; }
+  if (t.dataset.cls) { saved.cls = t.dataset.cls; persist(); document.querySelectorAll('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === saved.cls))); const va = $('#viewA'); if (va) va.href = viewLink(); SFX.pop(); liveCache = null; if (SENSEI) { renderLive(); pollLive(true); } return; }
   if (t.dataset.nv) { saved.vote.v = +t.dataset.nv; persist(); document.querySelectorAll('[data-nv]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.nv === saved.vote.v))); SFX.pop(); return; }
   if (t.id === 'vSend') { sendVote(); return; }
   if (t.id === 'bigOn') { openBig(); return; }

@@ -388,7 +388,8 @@ body.big .zk-in { font-size: 115%; }
 .tbox .vl { color: var(--ink); }
 .tbtn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tbtn button { min-height: 48px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; }
-.tbtn button#bigOn { background: var(--l3); }
+.tbtn button#bigOn { background: #5b6470; }
+.tbtn a.tlink { display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border-radius: 10px; background: var(--l3); color: #fff; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; }
 .tbox .lvst { color: var(--ink); opacity: .8; margin-top: 8px !important; }
 .sbadge { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--l3); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; }
 .bg { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 3vh 3vw; background: #0f1a26; color: #fff; }
@@ -851,25 +852,26 @@ function voteHTML(round) {
     '<div class="nl" role="group" aria-label="数直線（1 得 から 5 損）"><div class="nlbar"></div>' + OPS.map((t, i) => '<button type="button" data-nv="' + (i + 1) + '" aria-pressed="' + (v === i + 1) + '" style="--nc:' + ['#e23b4e', '#f08a8f', '#9aa3ad', '#8db7e6', '#3c7fd0'][i] + '"><i>' + (i + 1) + '</i><span>' + t + '</span></button>').join('') + '</div>' +
     '<div class="nlends"><span>得</span><span>損</span></div>' +
     '<button type="button" class="sendb" id="vSend">送る</button><p class="vmsg" id="vMsg" aria-live="polite">' + (round === 2 && (saved.vote || {}).sent1 ? '1回目に送ったのは「' + OPS[saved.vote.sent1 - 1] + '」。いまのあなたは？' : '') + '</p>' +
-    '<p class="vnote">送るのは「組」と「1〜5」だけです。名前や番号は送りません。送り直すと、前の答えと入れかわります。送れないときは、先生の合図で指で1〜5を出そう。</p></div>';
+    '<p class="vnote">「送る」をおすと、新しいタブで学校の集計ページが開きます。送るのは「組」と「1〜5」だけで、名前や番号は送りません。送り直すと、前の答えと入れかわります。送れないときは、先生の合図で指で1〜5を出そう。</p></div>';
 }
+function voteLink(r, v, c) { return VOTE_URL + '?' + new URLSearchParams({ ui: '1', a: 'vote', c, r: String(r), v: String(v), id: vid(), t: OPS[v - 1] }).toString(); }
+function viewLink(r) { return VOTE_URL + '?' + new URLSearchParams({ a: 'view', c: saved.cls || '', r: String(r), two: '1', q: '東京への集中は、日本にとって得か損か', l: OPS.join('|') }).toString(); }
 function sendVote() {
   const box = Q('.vote'); if (!box) return;
   const r = +box.dataset.round, v = (saved.vote || {})['r' + r], c = saved.cls, msg = $('#vMsg');
   if (!c) { msg.textContent = '先に、自分の組をえらぼう。'; SFX.ng(); return; }
   if (!v) { msg.textContent = '数直線の1〜5から、1つえらぼう。'; SFX.ng(); return; }
-  if (!VOTE_URL) { msg.textContent = 'いまは集計につながっていません。ワークシートに印をつけて、先生の指示を待とう。'; return; }
-  const b = $('#vSend'); b.disabled = true; msg.textContent = '送っています…';
-  const tryVote = (n) => jsonp({ a: 'vote', c, r, v, id: vid() }).catch((err) => { if (n <= 0) throw err; msg.textContent = 'こみあっています。もう一度送っています…'; return new Promise((ok) => setTimeout(ok, 800 + Math.random() * 2500)).then(() => tryVote(n - 1)); });
-  tryVote(2).then(() => { saved.vote['sent' + r] = v; persist(); msg.textContent = '送りました！ 「' + OPS[v - 1] + '」。ワークシートにも同じ印をつけよう。'; SFX.ok(); })
-    .catch(() => { msg.textContent = '送れませんでした。もう一度おしてみよう。だめなら、先生に知らせよう。'; SFX.ng(); })
-    .finally(() => { b.disabled = false; });
+  const url = voteLink(r, v, c);
+  let w = null; try { w = window.open(url, '_blank'); } catch (e) { w = null; }
+  saved.vote['sent' + r] = v; persist(); SFX.ok();
+  msg.innerHTML = '新しいタブに「送りました！」と出たら、そのタブを閉じて、ここにもどろう。ワークシートにも同じ印をつけよう。' + (w ? '' : '<br>タブが開かないときは <a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:#ffc46b">ここをおして送る</a>');
 }
 function teacherHTML(round) {
   const cls = saved.cls;
   return '<div class="tbox"><p class="tt">先生用　' + round + '回目の分布</p><div class="vrow"><span class="vl">組</span><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === cls) + '">' + c + '組</button>').join('') + '</div></div>' +
-    '<div class="tbtn"><button type="button" id="bigOn">大きく映す</button><button type="button" id="pingB">接続テスト</button></div><p class="lvst" id="pingMsg" aria-live="polite"></p></div>' +
-    liveHTML(round, true) + '<details class="manual"><summary>送れないとき：指で1〜5を出させて、人数を手で入れる</summary>' + distHTML(round) + '</details>';
+    '<div class="tbtn"><a id="viewA" class="tlink" data-round="' + round + '" href="' + esc(viewLink(round)) + '" target="_blank" rel="noopener">分布を映す（集計ページ）</a><button type="button" id="bigOn">手入力を大きく映す</button></div>' +
+    '<p class="lvst">「分布を映す」で、学校のApps Scriptのページが新しいタブで開きます（組をえらぶと4秒ごとに更新。2回目は1回目のうすい棒と「考えが動いた人」も出ます）。学校のアカウントだけでログインしたブラウザで開いてください。</p></div>' +
+    '<details class="manual" open><summary>送れないとき：指で1〜5を出させて、人数を手で入れる（得と損の多い方で、ゆさぶりの駅を案内）</summary>' + distHTML(round) + '</details>';
 }
 function liveHTML(round, open) {
   return '<div class="dist live" data-round="' + round + '"><div class="dh"><b>みんなの分布（' + round + '回目）<small id="lvCls"></small></b>' + (open ? '' : '<button type="button" class="lvb" id="lvOn">分布を見る</button>') + '</div><div id="lvBody"' + (open ? '' : ' hidden') + '>' +
@@ -1328,7 +1330,7 @@ function onUI(e) {
   const dv = e.target.closest('[data-dv]');
   if (dv) { const d = distOf(saved.cls || '21'), round = +Q('.dist:not(.live)').dataset.round, arr = d['r' + round], i = +dv.dataset.dv; arr[i] = Math.max(0, arr[i] + (+dv.dataset.dd)); persist(); updateDist(); renderBig(); SFX.count(); return; }
   const cl = e.target.closest('[data-cls]');
-  if (cl) { saved.cls = cl.dataset.cls; persist(); QA('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === cl.dataset.cls))); updateDist(); liveCache = null; renderLive(); pollLive(true); SFX.tick(); return; }
+  if (cl) { saved.cls = cl.dataset.cls; persist(); { const va = $('#viewA'); if (va) va.href = viewLink(+va.dataset.round); } QA('[data-cls]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cls === cl.dataset.cls))); updateDist(); liveCache = null; renderLive(); pollLive(true); SFX.tick(); return; }
   const gt = e.target.closest('[data-go]');
   if (gt) { const i = STOPS.findIndex((x) => x.id === gt.dataset.go); if (i >= 0) go(i); return; }
   if (e.target.closest('[data-ex]')) { scr.querySelectorAll('.gd-ex').forEach((x, i) => setTimeout(() => x.classList.add('show'), i * 350)); SFX.pop(); return; }
@@ -1342,29 +1344,29 @@ function onUI(e) {
   if (ck) { ck.setAttribute('aria-pressed', String(ck.getAttribute('aria-pressed') !== 'true')); SFX.tick(); return; }
   const vw = e.target.closest('[data-view]');
   if (vw) { state.world = vw.dataset.view; panelBody.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === vw))); applyStop(STOPS[cur], false); SFX.whoosh(); return; }
-  if (e.target.id === 'skPlay') { if (state.sinkYr >= 25) state.sinkYr = 0; state.sinkPlay = !state.sinkPlay; updateSinkUI(); SFX.tick(); return; }
+  if (e.target.closest('#skPlay')) { if (state.sinkYr >= 25) state.sinkYr = 0; state.sinkPlay = !state.sinkPlay; updateSinkUI(); SFX.tick(); return; }
   if (y) { state.yr = +y.dataset.yr; updateYear(); if (japan) japan.set({ yr: state.yr }); }
   if (sh) { state.share = sh.dataset.share; const old = panelBody.querySelector('.bars'); const tmp = document.createElement('div'); tmp.innerHTML = barsShare(); old.nextElementSibling.remove(); old.replaceWith(...tmp.childNodes); if (japan) japan.set({ vessel: state.share }); }
   if (po) { const k = po.dataset.pol; state.pol[k] = !state.pol[k]; po.setAttribute('aria-pressed', String(state.pol[k])); polSum(); if (japan) japan.set({ pol: state.pol }); }
-  if (e.target.id === 'clkPlay') { state.clockPlay = !state.clockPlay; updateClockUI(); }
+  if (e.target.closest('#clkPlay')) { state.clockPlay = !state.clockPlay; updateClockUI(); }
   if (e.target.closest('[data-hint]')) { const q = $('#qhint'); if (q) q.hidden = false; }
   const zkb = e.target.closest('[data-zk]'); if (zkb) { openZukai(zkb.dataset.zk); return; }
   const hkb = e.target.closest('[data-hk]');
   if (hkb) { const u = $('#hq' + hkb.dataset.hk); if (u) { u.hidden = !u.hidden; hkb.textContent = u.hidden ? 'ヒントを見る' : 'ヒントをかくす'; if (!u.hidden) SFX.pop(); } return; }
   const nv = e.target.closest('[data-nv]');
   if (nv) { const r = +Q('.vote').dataset.round; saved.vote = saved.vote || {}; saved.vote['r' + r] = +nv.dataset.nv; persist(); QA('[data-nv]').forEach((b) => b.setAttribute('aria-pressed', String(b === nv))); SFX.count(); $('#vMsg').textContent = ''; return; }
-  if (e.target.id === 'vSend') { sendVote(); return; }
-  if (e.target.id === 'bigOn') { openBig(); return; }
-  if (e.target.id === 'pingB') { pingTest(); return; }
-  if (e.target.id === 'lvOn') { const b = $('#lvBody'); b.hidden = !b.hidden; e.target.textContent = b.hidden ? '分布を見る' : '分布をかくす'; if (!b.hidden) { SFX.whoosh(); pollLive(true); } return; }
+  if (e.target.closest('#vSend')) { sendVote(); return; }
+  if (e.target.closest('#bigOn')) { openBig(); return; }
+  if (e.target.closest('#pingB')) { pingTest(); return; }
+  if (e.target.closest('#lvOn')) { const b = $('#lvBody'); b.hidden = !b.hidden; e.target.closest('#lvOn').textContent = b.hidden ? '分布を見る' : '分布をかくす'; if (!b.hidden) { SFX.whoosh(); pollLive(true); } return; }
   const op = e.target.closest('[data-op]');
   if (op) { const k = op.dataset.op; saved.op[k] = Object.assign({}, saved.op[k], { v: +op.dataset.v }); persist(); panelBody.querySelectorAll('[data-op="' + k + '"]').forEach((b) => b.setAttribute('aria-pressed', String(b === op))); updateChange(); }
   if (e.target.closest('[data-clear]')) { saved = { op: {}, memo: {}, essay: {}, ui: saved.ui, pick: [], cause: {}, own: [], dist: {}, cls: saved.cls }; state.rev = {}; persist(); renderPanel(); toast('記録を消しました'); }
   const pm = e.target.closest('[data-pm]');
   if (pm) { const id = pm.dataset.pm, k = saved.pick.indexOf(id); if (k >= 0) saved.pick.splice(k, 1); else saved.pick.push(id); persist(); pm.setAttribute('aria-pressed', String(k < 0)); }
-  if (e.target.id === 'ownAdd') { const t = $('#ownT').value.trim(); if (t) { saved.own.push({ id: 'o' + Date.now(), s: $('#ownS').value, t, own: true }); persist(); const keep = panelBody.scrollTop; renderPanel(); panelBody.scrollTop = keep; } }
-  if (e.target.id === 'causeShow') { const box = $('#causeList'); const items = pmItems(true).filter((x) => saved.cause[x.id]); box.hidden = false; box.innerHTML = items.length ? items.map((x) => '<p><b>' + (x.s === '+' ? '＋' : '－') + '</b> ' + esc(saved.cause[x.id]) + '</p>').join('') : '<p>まだ原因が書かれていません。</p>'; }
-  if (e.target.id === 'copyEssay') {
+  if (e.target.closest('#ownAdd')) { const t = $('#ownT').value.trim(); if (t) { saved.own.push({ id: 'o' + Date.now(), s: $('#ownS').value, t, own: true }); persist(); const keep = panelBody.scrollTop; renderPanel(); panelBody.scrollTop = keep; } }
+  if (e.target.closest('#causeShow')) { const box = $('#causeList'); const items = pmItems(true).filter((x) => saved.cause[x.id]); box.hidden = false; box.innerHTML = items.length ? items.map((x) => '<p><b>' + (x.s === '+' ? '＋' : '－') + '</b> ' + esc(saved.cause[x.id]) + '</p>').join('') : '<p>まだ原因が書かれていません。</p>'; }
+  if (e.target.closest('#copyEssay')) {
     const o = saved.op.post || {};
     const txt = ESSAY.map((x) => '【' + x[1] + '】\n' + (saved.essay[x[0]] || '')).join('\n\n') + (o.v ? '\n\n【2回目の判断】' + OPS[o.v - 1] + (o.why ? '（' + o.why + '）' : '') : '');
     const box = $('#copyBox'), msg = $('#copyMsg');
@@ -1381,8 +1383,8 @@ panelBody.addEventListener('input', (e) => {
   if (t.dataset.essay) { saved.essay[t.dataset.essay] = t.value; persist(); }
   if (t.dataset.why) { saved.op[t.dataset.why] = Object.assign({}, saved.op[t.dataset.why], { why: t.value }); persist(); }
 });
-panelBody.addEventListener('input', (e) => { if (e.target.id === 'skR') { state.sinkYr = +e.target.value; state.sinkPlay = false; updateSinkUI(); } });
-panelBody.addEventListener('input', (e) => { if (e.target.id === 'clkR') { state.clock = +e.target.value; state.clockPlay = false; updateClockUI(); } });
+panelBody.addEventListener('input', (e) => { if (e.target.closest('#skR')) { state.sinkYr = +e.target.value; state.sinkPlay = false; updateSinkUI(); } });
+panelBody.addEventListener('input', (e) => { if (e.target.closest('#clkR')) { state.clock = +e.target.value; state.clockPlay = false; updateClockUI(); } });
 
 /* ---------- station strip ---------- */
 (function buildStrip() {
