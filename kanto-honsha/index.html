@@ -99,6 +99,7 @@ h1 { margin: 0 0 12px; font-size: 25px; line-height: 1.4; font-weight: 700; }
 .seg button { padding: 10px 4px; min-height: 46px; background: #fff; border: 0; border-right: 2px solid var(--ink); font-weight: 700; font-size: 15px; }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg.ue3 button { font-size: 14px; padding: 8px 2px; }
 .lay { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
 .lay button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 2px solid #c9cfd6; border-radius: 10px; background: #fff; font-weight: 700; font-size: 15px; text-align: left; }
 .lay button::before { content: ""; flex: 0 0 auto; width: 20px; height: 20px; border: 3px solid var(--ink); border-radius: 5px; }
@@ -561,7 +562,7 @@ const STOPS = [
     id: 'oizumi', line: 'b', short: '大泉町', title: '工場の町・群馬県大泉町', tag: '教科書 p.243「未来に向けて」　プリント㉔ ４',
     cam: { c: C(139.40, 36.27), r: 6.5, th: 1.5, ph: 0.85 }, labels: ['oizumi'],
     k: { fac: 'oizumi' },
-    body: '<p>大泉町と、となりの太田市には、自動車関連の工場がたくさんあります。工場で働く<b class="k">日系ブラジル人</b>とその家族が多く住んでいます。</p><p>町には、ポルトガル語の表示や、ブラジルの食材を売る店があります。町は、学校の日本語学級や、ポルトガル語の生活ガイドブックをつくって、ちがう文化をもつ人が暮らしやすいまちづくりをしています。</p><div class="sign" aria-label="あいさつの例"><div>こんにちは<small>日本語</small></div><div>Olá<small>ポルトガル語（オラ）</small></div></div><p class="hint">ブラジルで主に使われることばは、ポルトガル語です。</p>',
+    body: '<p>大泉町と、となりの太田市には、自動車関連の工場がたくさんあります。工場で働く<b class="k">日系ブラジル人</b>とその家族が多く住んでいます。</p><p>町には、ポルトガル語の表示や、ブラジルの食材を売る店があります。町は、学校の日本語学級や、ポルトガル語の生活ガイドブックをつくって、ちがう文化をもつ人がともに暮らす<b class="k">多文化の共生</b>を目指しています。</p><div class="sign" aria-label="あいさつの例"><div>こんにちは<small>日本語</small></div><div>Olá<small>ポルトガル語（オラ）</small></div></div><p class="hint">ブラジルで主に使われることばは、ポルトガル語です。</p>',
     ws: 'プリント㉔ ４を読もう',
     after: tm(['【運営】約3分。読むだけでよい。', '【注意】国籍・出身で生徒を指名しない。'])
   },
@@ -577,13 +578,13 @@ const STOPS = [
       tm(['【口頭で】教 p.245⑤：野菜の産地は？→茨城・千葉など東京のまわり。', '【解説】嬬恋村は夏でも涼しい高原の気候を生かしたキャベツ（教科書本文）。'])
   },
   {
-    id: 'ueno', line: 'c', short: '上野村', title: '山の村・上野村に、人がもどってきた', tag: '教科書 p.245　プリント㉔ ５',
-    cam: { c: C(139.20, 35.88), r: 16, th: 1.45, ph: 0.85 }, labels: ['ueno', 'tokyo'],
+    id: 'ueno', line: 'c', short: '上野村', title: '山の村・上野村に、人がもどってきた', tag: '教科書 p.245・資料４　プリント㉔ ５',
+    cam: { c: C(139.20, 35.88), r: 16, th: 1.45, ph: 0.85 }, labels: ['ueno'],
     k: { fac: 'none', ueno: true },
-    body: '<p>群馬県の南西、山の中の<b class="k">上野村</b>。若い人が都市へ出ていき、人がへって、お年よりの割合がふえていました。</p><p>村は、特産品づくり、働く場（村営の「きのこセンター」など）、村営住宅に取り組みました。いまは、都市から移り住んだ人が<b class="k">村の人口の約2割</b>です。</p>',
+    body: '<p>群馬県の南西、山の中の<b class="k">上野村</b>。若い人が都市へ出ていき、人がへって、お年よりの割合がふえていました（高齢化と過疎）。</p><p>村は、特産品づくり、働く場（村営の「きのこセンター」など）、村営住宅に取り組みました。いまは、村に移り住んだ人（移住者）が<b class="k">村の人口の約2割</b>です。</p>',
     ueno: true,
-    after: '<div class="two"><div><b>Uターン</b><p>地方から大都市へ出た人が、ふるさと（またはその近く）にもどること。</p></div><div><b>Iターン</b><p>大都市で生まれた人が、地方に移り住むこと。</p></div></div>' +
-      tm(['【運営】約3分。⑨⑩を埋めて◇４へ。p.248（宇都宮のLRT）は時間があれば紹介。'])
+    ws: '資料４を見ながら、⑧と⑨の人の動きを地図で確かめよう。ボタンで切りかえられます',
+    after: tm(['【運営】約5分。ボタンで「むかし」→「⑧」→「⑨」と切りかえて、資料４の矢印と見くらべさせる。ツアーでは⑧⑨の言葉（Uターン・Iターン）は出していない。⑦〜⑨を埋めて◇４へ。p.248（宇都宮のLRT）は時間があれば紹介。', '【解説】⑧は「出身地→大都市圏→出身地へもどる」でU字、⑨は「大都市圏の出身者→地方へ」で一直線のI字（資料４）。'])
   },
   {
     id: 'matome', line: 'd', short: 'ふりかえる', title: '地図で、今日の資料をふりかえろう', tag: 'プリント㉔ ６　まとめ',
@@ -600,7 +601,8 @@ const STOPS = [
 /* ================= panel ================= */
 const SENSEI = /(^|[?&])sensei(=|&|$)/.test(location.search);
 const layerState = { fac: true, hw: true, share: false, veg: false, ueno: false };
-const uenoState = { mode: 'in' };
+const uenoState = { mode: 'u' };
+const UE = [['out', 'むかし：村→都市', '灰色の人：若い人が村を出て、都市へ。村の人はへっていきました。'], ['u', '資料４の⑧', 'オレンジの人：村（出身地）から進学・就職で都市へ。そのあと、出身地（またはその近く）にもどる。'], ['i', '資料４の⑨', 'オレンジの人：都市（大都市圏）で生まれ育った人が、村に移り住む。']];
 let cur = 0, paused = reduce;
 
 function barsHTML(kind) {
@@ -623,8 +625,8 @@ function barsHTML(kind) {
 }
 function uenoHTML() {
   const pp = Array.from({ length: 10 }, (_, k) => '<svg viewBox="-10 -30 20 31" class="' + (k >= 8 ? 'on' : '') + '" style="--k:' + k + '"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg>').join('');
-  return '<div class="ppl" aria-label="10人のうち2人が移住者">' + pp + '</div><p class="ppl-n">村の人を10人とすると、<span class="o">オレンジの2人</span>が、UターンやIターンで移り住んだ人。</p>' +
-    '<div class="seg" role="group" aria-label="人の動き"><button type="button" data-ue="out" aria-pressed="' + (uenoState.mode === 'out') + '">むかし：村から都市へ</button><button type="button" data-ue="in" aria-pressed="' + (uenoState.mode === 'in') + '">いま：都市から村へも</button></div>';
+  return '<div class="ppl" aria-label="10人のうち2人が移住者">' + pp + '</div><p class="ppl-n">村の人を10人とすると、<span class="o">オレンジの2人</span>が、村に移り住んだ人（移住者）。</p>' +
+    '<div class="seg ue3" role="group" aria-label="人の動き">' + UE.map((u) => '<button type="button" data-ue="' + u[0] + '" aria-pressed="' + (uenoState.mode === u[0]) + '">' + u[1] + '</button>').join('') + '</div><p class="hint">' + UE.find((u) => u[0] === uenoState.mode)[2] + '</p>';
 }
 function layersHTML() {
   const L = [['fac', '工場（資料１）'], ['hw', '高速道路と港'], ['share', '本社・情報（東京）'], ['veg', '野菜の産地'], ['ueno', '上野村']];
@@ -1050,7 +1052,12 @@ function buildKanto() {
   const tkM = new T.Mesh(new T.CylinderGeometry(0.45, 0.45, 0.6, 24), mat(0x1b2430)); tkM.position.set(px(TOKYO_C[0]), LAND + 0.3, pz(TOKYO_C[1])); uenoG.add(tkM);
   label('ueno', '上野村（群馬県）', () => uM.position.clone(), -30, -34, 'hot big');
   const arcPt = (t) => { const a = [px(UENO[0]), pz(UENO[1])], b = [px(TOKYO_C[0]), pz(TOKYO_C[1])]; return new T.Vector3(lerp(a[0], b[0], t), LAND + 0.5 + Math.sin(Math.PI * t) * 2.2, lerp(a[1], b[1], t)); };
-  const arcLine = new T.Line(new T.BufferGeometry().setFromPoints(Array.from({ length: 41 }, (_, i) => arcPt(i / 40))), new T.LineBasicMaterial({ color: lin(0x5b6470), transparent: true, opacity: 0.5 })); uenoG.add(arcLine);
+  const backPt = (t) => { const a = [px(TOKYO_C[0]), pz(TOKYO_C[1])], b = [px(UENO[0]), pz(UENO[1])]; return new T.Vector3(lerp(a[0], b[0], t), LAND + 0.5 + Math.sin(Math.PI * t) * 0.9, lerp(a[1], b[1], t) + Math.sin(Math.PI * t) * 1.1); };
+  const iPt = (t) => { const a = [px(TOKYO_C[0]), pz(TOKYO_C[1])], b = [px(UENO[0]), pz(UENO[1])]; return new T.Vector3(lerp(a[0], b[0], t), LAND + 0.55, lerp(a[1], b[1], t)); };
+  const mkLine = (fn, col) => { const l = new T.Line(new T.BufferGeometry().setFromPoints(Array.from({ length: 41 }, (_, i) => fn(i / 40))), new T.LineBasicMaterial({ color: lin(col), transparent: true, opacity: 0.7 })); uenoG.add(l); return l; };
+  const arcLine = mkLine(arcPt, 0x8a94a0), backLine = mkLine(backPt, 0xe08a00), iLine = mkLine(iPt, 0xe08a00);
+  label('ueno', '大都市圏（東京）', () => tkM.position.clone().setY(LAND + 0.7), 30, 26);
+  const ueLab = label('ueno', '', () => (uenoState.mode === 'i' ? iPt(0.5) : uenoState.mode === 'u' ? backPt(0.5) : arcPt(0.5)), 0, -30, 'or big');
   const pplM = { out: mat(0x8a94a0, { emissive: lin(0x222222) }), in: mat(0xe08a00, { emissive: lin(0x5a3000) }) };
   const people = Array.from({ length: 14 }, (_, n) => { const g = new T.Group(); const head = new T.Mesh(new T.SphereGeometry(0.11, 12, 8), pplM.in); head.position.y = 0.3; const body = new T.Mesh(new T.CylinderGeometry(0.05, 0.12, 0.26, 10), pplM.in); body.position.y = 0.13; g.add(head, body); uenoG.add(g); return { g, head, body, t: n / 14 }; });
 
@@ -1080,8 +1087,9 @@ function buildKanto() {
     shareG.visible = want.share; if (!want.share) shareCols.forEach((c) => { c.h = 0.0001; });
     vegG.visible = want.veg;
     uenoG.visible = want.ueno;
-    const pm = pplM[uenoState.mode]; people.forEach((p) => { p.head.material = pm; p.body.material = pm; });
-    arcLine.material.color.copy(lin(uenoState.mode === 'in' ? 0xe08a00 : 0x8a94a0));
+    const md = uenoState.mode;
+    arcLine.visible = md !== 'i'; backLine.visible = md === 'u'; iLine.visible = md === 'i';
+    ueLab.el.querySelector('span').textContent = md === 'u' ? '⑧' : md === 'i' ? '⑨' : 'むかし';
   }
   function update(dt) {
     discs.forEach((d) => { d.op = approach(d.op, d.opT, 4, dt); d.sy = approach(d.sy, d.syT, 5, dt); d.m.opacity = d.op; d.mesh.scale.y = Math.max(0.01, d.sy); d.mesh.position.y = LAND + 0.14 * d.mesh.scale.y; if (d.op < 0.01 && d.opT === 0) d.mesh.visible = false; });
@@ -1092,7 +1100,13 @@ function buildKanto() {
     agriCols.forEach((c) => { if (!c.g.visible) return; c.h = approach(c.h, c.hT, 2.2, dt); let y = 0; c.segs.forEach((m, i) => { const hh = Math.max(0.001, c.h * c.a.s[i] / 100); m.scale.y = hh; m.position.y = y + hh / 2; y += hh; }); });
     if (shareG.visible) shareCols.forEach((c, n) => { c.h = approach(c.h, c.hT, 1.3 - n * 0.25, dt); c.liq.scale.y = Math.max(0.001, c.h * (VH - 0.12)); c.liq.position.y = 0.12 + c.liq.scale.y / 2; });
     if (vegG.visible) vegTrucks.forEach((tr) => { tr.t = (tr.t + dt * 0.09) % 1; const q = tr.p.at(tr.t); tr.g.position.set(q[0], LAND + 0.03, q[1]); tr.g.rotation.y = q[2]; });
-    if (uenoG.visible) people.forEach((p) => { p.t = (p.t + dt * 0.12) % 1; const t = uenoState.mode === 'out' ? p.t : 1 - p.t; p.g.position.copy(arcPt(t)); p.g.position.y -= 0.15; });
+    if (uenoG.visible) people.forEach((p) => {
+      p.t = (p.t + dt * 0.1) % 1; const md = uenoState.mode; let pos, m;
+      if (md === 'out') { pos = arcPt(p.t); m = pplM.out; }
+      else if (md === 'i') { pos = iPt(p.t); m = pplM.in; }
+      else if (p.t < 0.5) { pos = arcPt(p.t * 2); m = pplM.out; } else { pos = backPt((p.t - 0.5) * 2); m = pplM.in; }
+      p.head.material = m; p.body.material = m; p.g.position.copy(pos); p.g.position.y -= 0.15;
+    });
   }
   function pick(ray) {
     const hits = ray.intersectObjects(discs.filter((d) => d.mesh.visible && d.op > 0.12).map((d) => d.mesh), false);
@@ -1186,7 +1200,7 @@ document.addEventListener('click', (e) => {
   if (t.dataset.dm !== undefined) { const d = distOf(saved.cls || '21'); const i = +t.dataset.dm; d[i] = Math.max(0, d[i] + (+t.dataset.d)); persist(); liveCache = null; renderLive(); SFX.tick(); return; }
   if (t.id === 'gPlay') { if (gYear >= 2022) { gYear = 2000; g11done = false; const gm = $('#gMine'); if (gm) delete gm.dataset.done; } gPlay = !gPlay; t.textContent = gPlay ? '❚❚ 止める' : '▶ 再生'; SFX.tick(); return; }
   if (t.dataset.layer) { const k = t.dataset.layer; layerState[k] = !layerState[k]; t.setAttribute('aria-pressed', String(layerState[k])); SFX.pop(); applyStop(STOPS[cur], false); return; }
-  if (t.dataset.ue) { uenoState.mode = t.dataset.ue; document.querySelectorAll('[data-ue]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ue === uenoState.mode))); SFX.pop(); if (K) K.configure(STOPS[cur].k); return; }
+  if (t.dataset.ue) { uenoState.mode = t.dataset.ue; document.querySelectorAll('[data-ue]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ue === uenoState.mode))); { const hp = t.closest('.seg').nextElementSibling; if (hp) hp.textContent = UE.find((u) => u[0] === uenoState.mode)[2]; } SFX.pop(); if (K) K.configure(STOPS[cur].k); return; }
   if (t.dataset.scclose) { scr.hidden = true; document.body.classList.remove('scron'); return; }
 });
 document.addEventListener('input', (e) => { if (e.target.id === 'gR') { gPlay = false; const b = $('#gPlay'); if (b) b.textContent = '▶ 再生'; gYear = +e.target.value; updateGraph(); } });
