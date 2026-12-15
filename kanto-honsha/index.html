@@ -1380,7 +1380,7 @@ function joinGo() {
   call('tourJoin', { code, id: vid() }).then((r) => {
     live.code = code; live.cls = r.cls; live.on = true; saved.liveCode = code; saved.cls = r.cls; persist();
     $('#joinD').hidden = true; SFX.ok(); applyState(r);
-    if (!allowed(cur)) { const i = live.open; cur = -1; go(i); }
+    if (!allowed(cur)) go(live.open);
     toast(r.cls + '組に参加しました'); poll();
   }).catch((e) => { m.textContent = /コード/.test(e.message) ? 'コードがちがいます。先生のコードをもう一度見てみよう。' : 'つながりません。もう一度おしてみよう。'; SFX.ng(); })
     .finally(() => { b.disabled = false; });
