@@ -1749,7 +1749,9 @@ function updateSky() {
   hud.hidden = !on; if (!on) return;
   const h = state.clock, day = h >= 6 && h < 18, t = day ? (h - 6) / 12 : ((h - 18 + 24) % 24) / 12;
   const x = 210 - 190 * Math.cos(Math.PI * t), y = 118 - 104 * Math.sin(Math.PI * t);
-  const b = hud.querySelector('.sh-body'); b.className = 'sh-body ' + (day ? 'sun' : 'moon'); const sv = hud.querySelector('svg'); b.style.left = (sv.offsetLeft + x / 420 * sv.clientWidth) + 'px'; b.style.top = (sv.offsetTop + y / 130 * sv.clientHeight) + 'px';
+  const b = hud.querySelector('.sh-body'); b.className = 'sh-body ' + (day ? 'sun' : 'moon'); /* svg 要素には offsetLeft がないので、箱の位置の差で計算する */
+  const sr = hud.querySelector('svg').getBoundingClientRect(), hr = hud.getBoundingClientRect();
+  if (sr.width) { b.style.left = (sr.left - hr.left - hud.clientLeft + x / 420 * sr.width) + 'px'; b.style.top = (sr.top - hr.top - hud.clientTop + y / 130 * sr.height) + 'px'; }
   const ph = h < 5 ? '夜' : h < 6.5 ? '夜明け' : h < 10.5 ? '朝' : h < 16 ? '昼' : h < 17.5 ? '夕方' : '夜';
   $('#shTime').textContent = clockText(h); $('#shPhase').textContent = ph;
   const f = city ? city.atWork : 0, mv = city ? city.moving : 0;
