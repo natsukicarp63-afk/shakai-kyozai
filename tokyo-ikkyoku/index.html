@@ -561,12 +561,12 @@ body.scron #labels, body.scron #tip { display: none; }
 @keyframes tapPulse { 50% { transform: scale(1.18); } }
 body.phseen .lab-tap { animation: none; opacity: .75; }
 .tapnote { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff0f2; border: 2px solid #e23b4e; font-weight: 800; line-height: 1.6; }
-#phBox .phd { max-width: min(760px, 86vw); margin: 8px auto 0; color: #fff; font-size: clamp(15px, 1.7vw, 21px); font-weight: 700; line-height: 1.7; text-align: left; }
+#phBox .phd { max-width: min(760px, 86vw); margin: 8px auto 0; color: #fff; font-size: clamp(15px, 1.7vw, 21px); font-weight: 700; line-height: 1.7; text-align: center; }
 #phBox img { max-height: 62vh; }
 .lab span.ph span { position: static; padding: 0; border: 0; background: none; box-shadow: none; transform: none; font: inherit; }
 .lab-th { height: 22px; width: auto; max-width: 40px; object-fit: cover; border-radius: 3px; border: 1px solid #fff; background: #fff; }
 #phBox { position: fixed; inset: 0; z-index: 92; display: grid; place-items: center; background: rgba(15, 20, 28, .82); cursor: zoom-out; } #phBox[hidden] { display: none; }
-#phBox figure { margin: 0; text-align: center; } #phBox img { display: block; max-width: 86vw; max-height: 76vh; border-radius: 10px; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+#phBox figure { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; } #phBox img { display: block; margin: 0 auto; max-width: 86vw; max-height: 76vh; border-radius: 10px; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
 #phBox figcaption { margin-top: 12px; color: #fff; font-size: clamp(18px, 2.2vw, 28px); font-weight: 900; }
 #phBox .phx { position: fixed; top: 18px; right: 22px; min-height: 46px; padding: 6px 16px; border: 2px solid #fff; border-radius: 10px; background: #1b2430; color: #fff; font-weight: 800; font-size: 16px; }
 .jk-ex { margin: 0 0 12px; } .jk-eq { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .jk-eq i { font-style: normal; font-size: 26px; font-weight: 900; color: var(--soft); }
