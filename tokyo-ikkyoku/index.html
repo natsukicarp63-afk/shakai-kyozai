@@ -552,6 +552,12 @@ body.scron #labels, body.scron #tip { display: none; }
 .qwait { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-weight: 700; line-height: 1.6; }
 .choices button.pk { border-color: var(--l3); background: #fff4e0; box-shadow: inset 0 0 0 2px var(--l3); }
 .lab span.ph { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding-right: 3px; }
+.lab-tap { font-style: normal; padding: 1px 6px; border-radius: 999px; background: #e23b4e; color: #fff; font-size: 10.5px; font-weight: 900; animation: tapPulse 1.2s ease-in-out infinite; }
+@keyframes tapPulse { 50% { transform: scale(1.18); } }
+body.phseen .lab-tap { animation: none; opacity: .75; }
+.tapnote { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff0f2; border: 2px solid #e23b4e; font-weight: 800; line-height: 1.6; }
+#phBox .phd { max-width: min(760px, 86vw); margin: 8px auto 0; color: #fff; font-size: clamp(15px, 1.7vw, 21px); font-weight: 700; line-height: 1.7; text-align: left; }
+#phBox img { max-height: 62vh; }
 .lab span.ph span { position: static; padding: 0; border: 0; background: none; box-shadow: none; transform: none; font: inherit; }
 .lab-th { height: 22px; width: auto; max-width: 40px; object-fit: cover; border-radius: 3px; border: 1px solid #fff; background: #fff; }
 #phBox { position: fixed; inset: 0; z-index: 92; display: grid; place-items: center; background: rgba(15, 20, 28, .82); cursor: zoom-out; } #phBox[hidden] { display: none; }
@@ -564,7 +570,7 @@ body.scron #labels, body.scron #tip { display: none; }
 .jk-c { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 120px; padding: 30px 10px 10px; border: 2px solid #c9cfd6; border-radius: 14px; background: #fff; text-align: center; }
 .jk-c.top { min-height: 200px; border-width: 3px; border-color: #1b2430; } .jk-c.r1 { min-height: 240px; border-color: #d4a017; background: #fffbea; } .jk-c.r2 { border-color: #9aa3ad; } .jk-c.r3 { border-color: #b87333; }
 .jk-r { position: absolute; top: 8px; left: 10px; font-size: 26px; font-weight: 900; line-height: 1; } .jk-r small { font-size: 13px; } .jk-c.r1 .jk-r { color: #b8860b; }
-.jk-c img { max-width: 78%; max-height: 74px; object-fit: contain; } .jk-c.top img { max-height: 96px; } .jk-c.r1 img { max-height: 118px; } .jk-low img { max-height: 46px; }
+.jk-c img { width: 86%; height: 70px; object-fit: contain; } .jk-c.top img { height: 104px; } .jk-c.r1 img { height: 132px; }
 .jk-q { font-size: 72px; font-weight: 900; color: #c9cfd6; line-height: 1; }
 .jk-n { margin: 4px 0 0; font-size: 14px; font-weight: 800; line-height: 1.35; } .jk-c.top .jk-n { font-size: 16px; }
 .jk-v { margin: 0; font-size: 18px; font-weight: 900; color: #1b2430; } .jk-c.r1 .jk-v { font-size: 24px; color: #b3172f; }
@@ -572,6 +578,15 @@ body.scron #labels, body.scron #tip { display: none; }
 .jk-c.flip { animation: jkFlip .7s cubic-bezier(.2, .9, .3, 1.2) both; } @keyframes jkFlip { from { transform: rotateY(90deg) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 .jk-ctl { margin: 12px 0 8px; } .jk-ctl .sc-exb { margin-top: 0; min-width: 200px; font-size: 18px; }
 .jk-after { padding: 10px 14px; border-left: 6px solid var(--l3); background: #fff7e8; font-weight: 700; line-height: 1.6; } .jk-after p { margin: 0 0 4px; } .jk-after b { color: #b3172f; } .jk-after[hidden] { display: none; }
+#kjWipe { position: absolute; right: calc(min(560px, 100% - 500px) + 34px); bottom: 112px; z-index: 5; width: 300px; border: 3px solid #1b2430; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgba(27, 36, 48, .25); overflow: hidden; }
+#kjWipe[hidden] { display: none; }
+.kw-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 10px; background: #1b2430; color: #fff; font-size: 12.5px; } .kw-h span { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+#kwS { display: block; width: 100%; height: auto; background: #f4f6f8; }
+#kwL { position: relative; height: 0; } #kwL span { position: absolute; bottom: 2px; transform: translateX(-50%); font-size: 10px; font-weight: 800; color: #1b2430; }
+.kw-f { display: flex; align-items: center; gap: 8px; padding: 6px 10px 8px; border-top: 1px solid var(--rule); }
+.kw-f button { flex: none; width: 40px; height: 40px; border: 2px solid #1b2430; border-radius: 50%; background: #fff; font-size: 15px; font-weight: 900; }
+.kw-f p { margin: 0; font-size: 11.5px; line-height: 1.45; } .kw-f b { display: block; font-size: 15px; color: #b3172f; }
+@media (max-width: 860px) { #kjWipe { right: 10px; bottom: auto; top: 60px; width: 220px; } }
 .kj { display: grid; gap: 8px; }
 .kj-route { position: relative; border: 2px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; } .kj-route svg, .kj-stage svg { display: block; width: 100%; height: auto; }
 #kjRL span { position: absolute; bottom: 1px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--soft); white-space: nowrap; } #kjRL span.b { color: #1b2430; font-size: 13px; font-weight: 900; }
@@ -614,7 +629,7 @@ body.scron #labels, body.scron #tip { display: none; }
 .icbb { position: absolute; top: 10px; right: 10px; pointer-events: auto; min-height: 32px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 800; font-size: 12.5px; }
 #icBig { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; background: rgba(15, 20, 28, .55); }
 #icBig[hidden] { display: none; }
-#icBig .icbig-c { position: relative; width: calc(min(1100px, 92vw) / 1.6); max-height: calc(84vh / 1.6); overflow: auto; padding: 22px 26px; border-radius: 14px; background: #fff; zoom: 1.6; }
+#icBig .icbig-c { position: relative; width: 640px; padding: 22px 26px; border-radius: 14px; background: #fff; transform-origin: center center; }
 #icBig .icbig-c .icbb { display: none; }
 #icBig .icbig-x { position: fixed; top: 18px; right: 22px; z-index: 89; min-height: 48px; padding: 6px 18px; border: 2px solid #fff; border-radius: 10px; background: #1b2430; color: #fff; font-size: 17px; font-weight: 800; }
 .ick-pie { display: inline-block; width: 34px; height: 34px; margin-right: 8px; vertical-align: middle; border-radius: 50%; background: conic-gradient(#e08a00 calc(var(--p) * 1%), #e8ecf0 0); border: 2px solid #1b2430; }
@@ -871,12 +886,12 @@ const STOPS = [
   },
   {
     id: 'chiyoda', line: 'a', short: '千代田区', scene: 'city', title: '答え：約17倍。国の中心が千代田区に集まる',
-    cam: { t: [-0.7, 0.8, -1.1], r: 15.5, th: 1.32, ph: 0.92 }, labels: ['toshin', 'pop'], preLabels: ['term'],
+    cam: { t: [-0.7, 0.8, -1.1], r: 15.5, th: 1.32, ph: 0.92 }, labels: ['toshin', 'pop'], preLabels: ['toshin'], preNote: '<p class="tapnote">👆 地図の写真つきのラベルをタップすると、どんな場所か見られるよ。答えを待っている間に見てみよう。</p>',
     quiz: { q: 'プリント㉒「千代田区の昼と夜」のふりかえり。東京駅のある千代田区。昼の人口は、夜の人口の何倍？', ch: ['約2倍', '約5倍', '約17倍', '約50倍'], a: 2, hint: '千代田区には会社や役所が多く、住んでいる人は少ない。' },
     unlock: ['k1p', 'k1m'],
     pre: {},
     city: { toshin: true, pop: true },
-    body: '<p>国会議事堂、霞が関の省庁、皇居、大手町・丸の内の大会社の本社、テレビ局。国の政治・経済・情報の中心が、すぐ近くに集まっています。</p><p class="hint">地図のラベルの小さな写真をタップすると、大きく見られます。</p>',
+    body: '<p>国会議事堂、霞が関の省庁、皇居、大手町・丸の内の大会社の本社、テレビ局。国の政治・経済・情報の中心が、すぐ近くに集まっています。</p><p class="tapnote">👆 地図の写真つきのラベルをタップすると、どんな場所か見られるよ。</p>',
     legend: sw('#e8b4b8', '千代田区・中央区・港区（都心3区）') + sw('#80c241', '山手線'),
     hk: 0
   },
@@ -886,8 +901,8 @@ const STOPS = [
     quiz: { q: 'プリント㉓「東京大都市圏の広がり」のふりかえり。ほかの県から東京都へ、毎日通勤・通学してくる人は？', ch: ['約34万人', '約336万人', '約3360万人'], a: 1, hint: '神奈川県からだけで、約128万人。' },
     unlock: ['k2p', 'k2m1', 'k2m2', 'k2m3'],
     pre: {},
-    city: { commute: true }, screen: 'kenji',
-    body: '<p>神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人（2020年）。藤沢からも、東海道線や小田急線で東京へ通えます。</p><p>右の「ケンジさんの一日」を再生してみよう。下の時計を動かしても、同じ時刻になります。</p>',
+    city: { commute: true },
+    body: '<p>神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人（2020年）。藤沢からも、東海道線や小田急線で東京へ通えます。</p><p>地図の上の小さな画面（ワイプ）で、ケンジさんの一日を再生しよう。時計といっしょに、地図の上の人の動きや昼と夜も変わります。</p>',
     hk: 1
   },
   {
@@ -1380,8 +1395,125 @@ document.addEventListener('click', (e) => {
   jkStep = Math.min(3, jkStep + 1); jkDraw(false);
   const c = $('#jkB .jk-c.r' + (4 - jkStep)); if (c) { c.classList.add('flip'); }
   SFX.chime();
-  if (jkStep === 3 && LIVE && SENSEI && live.code) teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false });
+  if (jkStep === 3 && LIVE && SENSEI && live.code) teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false, rvl: rvAdd(cur) });
 });
+/* ---------- ケンジさんの一日：地図の上の小さなワイプ（立体のジオラマ） ---------- */
+const KI = 8.6;
+function kiP(x, y, z) { return [150 + (x - y) * 0.866 * KI, 158 + (x + y) * 0.5 * KI - z * KI]; }
+function kiPoly(pts, fill, st) { return '<path d="M' + pts.map((p) => kiP(p[0], p[1], p[2]).map((v) => v.toFixed(1)).join(' ')).join(' L') + 'Z" fill="' + fill + '"' + (st ? ' stroke="' + st + '" stroke-width="1"' : '') + '/>'; }
+function kiBox(x, y, z, w, d, h, c) {
+  const t = c[0], l = c[1] || t, r = c[2] || l, s = c[3] || 'rgba(27,36,48,.35)';
+  return kiPoly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l, s) +
+    kiPoly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r, s) +
+    kiPoly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t, s);
+}
+function kiWallY(y, x0, x1, h, c) { return kiPoly([[x0, y, 0], [x1, y, 0], [x1, y, h], [x0, y, h]], c, 'rgba(27,36,48,.25)'); }
+function kiWallX(x, y0, y1, h, c) { return kiPoly([[x, y0, 0], [x, y1, 0], [x, y1, h], [x, y0, h]], c, 'rgba(27,36,48,.25)'); }
+function kiMan(x, y, col, o) {
+  o = o || {}; const [px, py] = kiP(x, y, o.z || 0), s = o.s || 0.48;
+  return kjMan(px, py, s, col, o);
+}
+function kiScene(h, ph) {
+  const sc = kjScene(h)[2], sky = kjSky(h);
+  const ground = (c) => kiBox(-8, -8, -0.8, 16, 16, 0.8, c || ['#d9c29a', '#b89a70', '#a3865e']);
+  let g = '';
+  if (sc === 'sleep0' || sc === 'sleep' || sc === 'wake' || sc === 'dinner') {
+    g += ground() + kiWallY(-8, -8, 8, 9, '#efe6d4') + kiWallX(-8, -8, 8, 9, '#e3d8c2') +
+      kiPoly([[0.5, -8, 3.8], [6.5, -8, 3.8], [6.5, -8, 7.6], [0.5, -8, 7.6]], sky, '#8c7a5e') + kiPoly([[3.5, -8, 3.8], [3.5, -8, 7.6]], 'none', '#8c7a5e');
+    if (h > 18.8 || h < 5.2) { const [mx, my] = kiP(5.4, -8, 6.8); g += '<circle cx="' + mx + '" cy="' + my + '" r="5" fill="#f4f1c9"/>'; }
+    if (sc !== 'dinner') {
+      g += kiBox(-7.5, -6, 0, 5, 9, 1.4, ['#fff', '#e6e9ee', '#d7dce2']) + kiBox(-7.5, -6, 1.4, 5, 2, 0.6, ['#fff', '#eee', '#ddd']);
+      if (sc !== 'wake') { const [hx, hy] = kiP(-5, -4.8, 2.4); g += kiBox(-7.2, -3.6, 1.4, 4.4, 6.3, 0.7, ['#7aa6d6', '#5f8cc0', '#4f7bb0']) + '<circle cx="' + hx + '" cy="' + hy + '" r="5.5" fill="#f5c9a0"/><path d="M' + (hx - 5) + ' ' + (hy - 1) + ' q5 -7 10 0" fill="#2a1d14"/>'; const [zx, zy] = kiP(-3, -6, 6); g += '<g font-size="15" font-weight="800" fill="#5b6470" opacity="' + (0.5 + 0.5 * Math.sin(ph * 2)) + '"><text x="' + zx + '" y="' + zy + '">Z</text><text x="' + (zx + 12) + '" y="' + (zy - 12) + '" font-size="11">z</text></g>'; }
+      else {
+        const ring = h < 5.9; const [cx, cy] = kiP(-1.5, -7, 3);
+        g += kiBox(-2.5, -7.6, 0, 2.5, 1.5, 2.4, ['#a0784f', '#8a6a45', '#7a5c3a']) + '<g transform="translate(' + cx + ' ' + (cy - 4) + ')' + (ring ? ' rotate(' + (Math.sin(ph * 30) * 10) + ')' : '') + '"><circle r="6" fill="#e23b4e"/><circle r="4" fill="#fff"/></g>' +
+          kiBox(2.5, 1, 0, 4, 2.5, 2.3, ['#c8a27a', '#a0784f', '#8a6a45']) + kiMan(ring ? -1 : 3, ring ? -2 : 4.5, KJC, { kj: true, s: 0.55 });
+      }
+    } else {
+      g += kiBox(-2, -2, 0, 6, 3.4, 2.3, ['#c8a27a', '#a0784f', '#8a6a45']) + kiMan(-0.5, 2.8, KJC, { kj: true, s: 0.55 }) + kiMan(2.8, 2.8, '#d98aa0', { s: 0.5 });
+      const [px, py] = kiP(0.2, -0.5, 2.35); g += '<ellipse cx="' + px + '" cy="' + py + '" rx="7" ry="3" fill="#fff" stroke="#8c7a5e"/>';
+    }
+    if (sc === 'sleep0' || sc === 'sleep') g = '<g>' + g + '</g><rect width="300" height="300" fill="#0b1020" opacity=".35"/>';
+  } else if (sc === 'stationF') {
+    const ar = h >= 6.55 && h < 6.68, ty = ar ? -8 + (1 - Math.min(1, (h - 6.55) / 0.1)) * 18 : h < 6.55 ? 12 : -8;
+    g += ground(['#c9c4b8', '#a9a395', '#97917f']) + kiBox(3.2, -8, 0, 0.4, 16, 0.15, ['#f0d24a']) + kiBox(4.5, -8, -0.7, 3.5, 16, 0.2, ['#7a7468', '#6a6458', '#5a5448']);
+    const ppl = []; for (let k = 0; k < 9; k++) ppl.push([1.8 + (k % 2) * 0.9, -6.5 + k * 1.5]);
+    const kx = h < 19 ? 1.5 : 0, ky = h < 19 ? -8 + Math.min(1, (h - 6.4) / 0.15) * 7 : 0 + Math.min(1, (h - 18.95) / 0.3) * 8;
+    const items = ppl.map((p) => [p[0] + p[1], kiMan(p[0], p[1], '#8f98a3', { s: 0.42 })]).concat([[kx + ky, kiMan(kx, ky, KJC, { kj: true, s: 0.5, walk: ph * 8, bag: true })]]);
+    items.sort((a, b) => a[0] - b[0]); g += items.map((x) => x[1]).join('');
+    if (ty < 10) g += '<g clip-path="url(#kiClip)">' + kiBox(4.6, ty, 0, 3.2, 14, 4, ['#f2f4f6', '#e6e9ee', '#d7dce2']) + kiPoly([[7.8, ty, 2.2], [7.8, ty + 14, 2.2], [7.8, ty + 14, 2.8], [7.8, ty, 2.8]], '#f08a24') + '</g>';
+  } else if (sc === 'train') {
+    const back = h >= 18, sh = (ph * 3) % 4;
+    g += kiBox(-8, -4, -0.6, 16, 9, 0.6, ['#c9cfd6', '#9aa3ad', '#8a929c']) + kiWallY(-4, -8, 8, 8, '#e6e9ee');
+    for (let k = 0; k < 4; k++) g += kiPoly([[-7 + k * 4, -4, 3.2], [-4.2 + k * 4, -4, 3.2], [-4.2 + k * 4, -4, 6.8], [-7 + k * 4, -4, 6.8]], sky, '#9aa3ad');
+    for (let k = 0; k < 5; k++) { const x0 = -8 + ((k * 4 + (back ? sh : -sh)) % 20 + 20) % 20 - 2; if (x0 > -7.5 && x0 < 7) g += kiPoly([[x0, -4, 3.3], [x0 + 0.8, -4, 3.3], [x0 + 0.8, -4, 3.3 + (k % 3) + 1.2], [x0, -4, 3.3 + (k % 3) + 1.2]], back ? '#3c4760' : '#7b8ca8'); }
+    const ppl = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) ppl.push([-7 + c * 2 + (r % 2), -2 + r * 2.2]);
+    const kk = 11; const items = ppl.map((p, k) => [p[0] + p[1], kiMan(p[0], p[1] + Math.sin(ph * 3 + k) * 0.05, k === kk ? KJC : (k % 3 ? '#8f98a3' : '#6f7884'), { kj: k === kk, s: k === kk ? 0.5 : 0.46 })]);
+    items.sort((a, b) => a[0] - b[0]); g += items.map((x) => x[1]).join('');
+  } else if (sc === 'street') {
+    const eve = h >= 17;
+    g += ground(['#c9c4b8', '#a9a395', '#97917f']);
+    const B = [[-8, -8, 4, 3, 11], [-3.5, -8, 3, 3, 8], [0, -8, 3.5, 3, 12], [4, -8, 4, 3, 9], [-8, -4, 3, 4, 7], [-8, 0.5, 3, 3.5, 10]];
+    B.forEach((b) => { g += kiBox(b[0], b[1], 0, b[2], b[3], b[4], eve ? ['#56627c', '#3c4760', '#2f3a52'] : ['#a5b4cc', '#7b8ca8', '#6a7b97']); });
+    const ppl = []; for (let k = 0; k < 12; k++) { const sp = (k % 2 ? 1 : -1) * (0.6 + (k % 4) * 0.2); const x = ((k * 2.7 + ph * sp) % 13 + 13) % 13 - 4; ppl.push([x, -2 + (k % 4) * 2]); }
+    const kx = eve ? 5 - (h - 17.5) / 0.5 * 9 : -4 + (h - 7.58) / 0.92 * 9, ky = 3;
+    const items = ppl.map((p, k) => [p[0] + p[1], kiMan(p[0], p[1], '#7c8590', { s: 0.42, walk: ph * 6 + k })]).concat([[kx + ky, kiMan(kx, ky, KJC, { kj: true, s: 0.5, walk: ph * 8, bag: true })]]);
+    items.sort((a, b) => a[0] - b[0]); g += items.map((x) => x[1]).join('');
+  } else if (sc === 'office') {
+    g += ground(['#dfe4ea', '#b9c1cc', '#a7b0bc']) + kiWallY(-8, -8, 8, 9, '#e9edf2') + kiWallX(-8, -8, 8, 9, '#dde2e8');
+    for (let k = 0; k < 3; k++) g += kiPoly([[-7 + k * 5, -8, 2], [-3 + k * 5, -8, 2], [-3 + k * 5, -8, 8], [-7 + k * 5, -8, 8]], sky, '#b5bcc6');
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 2; j++) g += kiPoly([[-6.5 + k * 5 + j * 2, -8, 2], [-5.5 + k * 5 + j * 2, -8, 2], [-5.5 + k * 5 + j * 2, -8, 4 + ((k + j) % 3) * 1.3], [-6.5 + k * 5 + j * 2, -8, 4 + ((k + j) % 3) * 1.3]], '#8797b0');
+    [[-5, -3], [1, -3], [-5, 3], [1, 3]].forEach((d, k) => { g += kiBox(d[0], d[1], 0, 4, 2, 2.2, ['#c8a27a', '#a0784f', '#8a6a45']) + kiBox(d[0] + 1.2, d[1] + 0.2, 2.2, 1.6, 0.3, 1.4, ['#1b2430']) + kiMan(d[0] + 2, d[1] + 3, k === 1 ? KJC : '#8f98a3', { kj: k === 1, s: 0.5 }); });
+  } else if (sc === 'lunch') {
+    g += ground(['#c9c4b8', '#a9a395', '#97917f']) + kiBox(-8, -8, 0, 6, 5, 6, ['#f1e6d2', '#e2d3b8', '#d4c3a4']) + kiPoly([[-2, -8, 4.2], [-2, -3, 4.2], [-2, -3, 5.6], [-2, -8, 5.6]], '#e23b4e');
+    const items = []; for (let k = 0; k < 10; k++) items.push([-1 + k * 0.85, -5 + k * 1.1, k === 5]);
+    g += items.map((p) => kiMan(p[0], p[1], p[2] ? KJC : '#8f98a3', { kj: p[2], s: p[2] ? 0.5 : 0.44 })).join('');
+  }
+  return g;
+}
+function kiRoute(h) {
+  const r = kjRoute(h), X0 = 70, X1 = 230, x = r <= -1 ? 34 : r < 0 ? 34 + (r + 1) * (X0 - 34) : r <= 1 ? X0 + r * (X1 - X0) : r < 2 ? X1 + (r - 1) * 36 : 266;
+  return '<g transform="translate(0 276)"><path d="M' + X0 + ' 8 H' + X1 + '" stroke="#f08a24" stroke-width="5" stroke-linecap="round"/><path d="M34 8 H' + X0 + ' M' + X1 + ' 8 H266" stroke="#9aa3ad" stroke-width="2" stroke-dasharray="3 3"/>' +
+    [X0, X1].map((v) => '<circle cx="' + v + '" cy="8" r="4.5" fill="#fff" stroke="#1b2430" stroke-width="2"/>').join('') + '<circle cx="' + x + '" cy="8" r="7" fill="' + KJC + '" stroke="#fff" stroke-width="2"/></g>';
+}
+const KW = { iv: 0, on: false };
+function kjWipeSync(s) {
+  let w = $('#kjWipe');
+  const show = s && s.id === 'tsukin' && isOpen(s);
+  if (!show) { if (w) w.hidden = true; if (KW.iv) { clearInterval(KW.iv); KW.iv = 0; } KJ.play = false; return; }
+  if (!w) {
+    w = document.createElement('div'); w.id = 'kjWipe';
+    w.innerHTML = '<div class="kw-h"><b>藤沢市に住む ケンジさんの一日</b><span id="kwClk"></span></div><svg viewBox="0 0 300 300" id="kwS" aria-hidden="true"><defs><clipPath id="kiClip"><path d="M' + [[-8, -8], [8, -8], [8, 8], [-8, 8]].map((p) => kiP(p[0], p[1], 0).join(' ')).join(' L') + 'Z M0 0 H300 V140 H0Z"/></clipPath></defs><g id="kwG"></g></svg><div id="kwL"></div>' +
+      '<div class="kw-f"><button type="button" id="kwP">再生</button><p><b id="kwT"></b><span id="kwC"></span></p></div>';
+    document.getElementById('app').appendChild(w);
+    $('#kwL').innerHTML = '<span style="left:' + (34 / 3) + '%">家</span><span style="left:' + (70 / 3) + '%">藤沢</span><span style="left:' + (230 / 3) + '%">東京</span><span style="left:' + (266 / 3) + '%">会社</span>';
+    $('#kwP').addEventListener('click', () => { if (state.clock >= 23.9) state.clock = 5.3; KJ.play = !KJ.play; kjWipeDraw(); SFX.tick(); });
+  }
+  w.hidden = false;
+  if (!KW.iv) {
+    state.clockPlay = false; if (state.clock < 4.5 || state.clock > 23.9) state.clock = 5.3; KJ.play = !reduce;
+    let last = performance.now();
+    KW.iv = setInterval(() => {
+      const now = performance.now(), dt = Math.min(0.2, (now - last) / 1000); last = now;
+      if ($('#kjWipe').hidden) return;
+      KJ.t += dt;
+      if (state.clockPlay) { state.clockPlay = false; KJ.play = true; }
+      if (KJ.play && !paused) { state.clock = Math.min(24, state.clock + dt * kjRate(state.clock)); if (state.clock >= 24) KJ.play = false; }
+      kjWipeDraw();
+    }, 80);
+  }
+  kjWipeDraw();
+}
+function kjWipeDraw() {
+  const g = $('#kwG'); if (!g) return;
+  const h = state.clock, sc = kjScene(h);
+  g.innerHTML = '<rect width="300" height="300" fill="' + kjSky(h) + '" opacity=".35"/>' + kiScene(h, KJ.t) + kiRoute(h);
+  $('#kwClk').textContent = clockText(h);
+  if ($('#kwT').dataset.k !== sc[2] + sc[0]) { $('#kwT').dataset.k = sc[2] + sc[0]; $('#kwT').textContent = sc[3]; $('#kwC').textContent = sc[4]; }
+  $('#kwP').textContent = KJ.play ? '❚❚' : '▶';
+  $('#kwP').setAttribute('aria-label', KJ.play ? '一時停止' : '再生');
+  if (typeof updateClockUI === 'function') updateClockUI();
+}
 /* ---------- 先生だけ：判断する・まとめるの画面を大きく映す ---------- */
 function scrBarDraw() {
   const bar = $('#scrBar'); if (!bar) return;
@@ -1480,7 +1612,8 @@ document.addEventListener('click', (e) => {
   let z = $('#icBig');
   if (!z) { z = document.createElement('div'); z.id = 'icBig'; z.hidden = true; z.innerHTML = '<button type="button" class="icbig-x" data-icbigx="1">× もとの画面にもどる</button><div class="icbig-c"></div>'; document.body.appendChild(z); z.addEventListener('click', (ev) => { if (ev.target === z) z.hidden = true; }); }
   if (b.dataset.icbigx) { z.hidden = true; return; }
-  z.querySelector('.icbig-c').innerHTML = $('#infocard').innerHTML; z.hidden = false; SFX.tick();
+  const c = z.querySelector('.icbig-c'); c.innerHTML = $('#infocard').innerHTML; c.style.transform = 'none'; z.hidden = false;
+  const k = Math.min(window.innerWidth * 0.96 / c.offsetWidth, (window.innerHeight - 90) / c.offsetHeight); c.style.transform = 'scale(' + k.toFixed(3) + ')'; SFX.tick();
 });
 window.addEventListener('keydown', (e) => { const z = $('#icBig'); if (e.key === 'Escape' && z && !z.hidden) z.hidden = true; });
 function icTsukin() {
@@ -1507,6 +1640,7 @@ function icKadai() {
 }
 /* ---------- 千代田区の昼と夜（ピクトグラム） ---------- */
 function renderInfo(s) {
+  kjWipeSync(s);
   const el = $('#infocard'); if (!el) return;
   if (!isOpen(s) || (s.screen && !(s.screen === 'kenji' && KJ.map))) { el.hidden = true; return; }
   const card = s.id === 'tsukin' ? icTsukin() : s.id === 'chiho' ? icChiho() : s.id === 'kadai' ? icKadai() : '';
@@ -1813,8 +1947,11 @@ function updateChange() {
 function quizScore() { const qs = STOPS.filter((x) => x.quiz); const done = qs.filter((x) => state.rev[x.id] && state.rev[x.id].pick >= 0); return { n: qs.length, ok: done.filter((x) => state.rev[x.id].pick === x.quiz.a).length, done: done.length }; }
 const state = { yr: 2020, share: 'hq', clock: 5, clockPlay: true, pol: { gov: false, hq: false, uni: false, tele: false }, rev: {}, world: 'kor', sinkYr: 0, sinkPlay: false };
 // 授業モードの生徒は、先生が「答えを発表」するまで答えが見えない（先に進んだ駅のクイズは発表ずみ）
-function ansShown2(s) { if (live.all) return true; const i = STOPS.indexOf(s); return i < live.open || (i === live.open && !!live.rv); }
-function ansShown(s) { if (!s || !LIVE || SENSEI || live.all) return true; const i = STOPS.indexOf(s); return i < live.open || (i === live.open && !!live.rv); }
+/* 答えの発表：先生が「答えを発表する」をおした駅だけ（live.rvl）。古い集計スクリプトのときは、ひらいた駅の前までを発表ずみとみなす */
+function rvDone(i) { if (live.rvl) return live.rvl.indexOf(i) >= 0; return i < live.open || (i === live.open && !!live.rv); }
+function rvAdd(i) { const a = (live.rvl || []).slice(); if (a.indexOf(i) < 0) a.push(i); return a.join(','); }
+function ansShown2(s) { if (live.all) return true; return rvDone(STOPS.indexOf(s)); }
+function ansShown(s) { if (!s || !LIVE || SENSEI || live.all) return true; return rvDone(STOPS.indexOf(s)); }
 const isOpen = (s) => !s.quiz || (!!state.rev[s.id] && ansShown(s));
 let cur = 0, paused = reduce;
 
@@ -1836,8 +1973,8 @@ function renderPanel() {
     const r = state.rev[s.id];
     h += '<p class="qq">Q. ' + s.quiz.q + '</p><div class="choices" role="group" aria-label="答えをえらぶ">' + s.quiz.ch.map((c, i) => { const rs = r && ansShown(s), cl = rs ? (i === s.quiz.a ? 'ok' : (i === r.pick ? 'ng' : '')) : (r && i === r.pick ? 'pk' : ''); return '<button type="button" data-ans="' + i + '"' + (r ? ' disabled class="' + cl + '"' : '') + '>' + (cl === 'ok' ? '○ ' : cl === 'ng' ? '× ' : '') + c + '</button>'; }).join('') + '</div>';
     const tRev = LIVE && SENSEI && live.code ? (ansShown2(s) ? '<p class="trev done">✓ 生徒の画面にも答えが出ています</p>' : '<button type="button" class="trev" data-tc="reveal">答えを発表する（生徒の画面にも出す）</button>') : '';
-    if (r && !ansShown(s)) { h += '<p class="qwait">えらんだね。先生が答えを発表するまで、まわりと「なぜそう思った？」を話して待とう。</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
-    if (!r) { h += '<p class="hint">' + (LIVE && !SENSEI ? 'えらんだら、先生の発表を待とう。' : 'えらぶと、地図が動いて答えがわかります。') + '<button type="button" class="linkb" data-hint="1">ヒント</button>' + (LIVE && (!SENSEI || live.code) ? '' : '<button type="button" class="linkb" data-ans="-1">答えだけ見る</button>') + '</p>' + tRev + '<p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
+    if (r && !ansShown(s)) { h += (s.preNote || '') + '<p class="qwait">えらんだね。先生が答えを発表するまで、まわりと「なぜそう思った？」を話して待とう。</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
+    if (!r) { h += '<p class="hint">' + (LIVE && !SENSEI ? 'えらんだら、先生の発表を待とう。' : 'えらぶと、地図が動いて答えがわかります。') + '<button type="button" class="linkb" data-hint="1">ヒント</button>' + (LIVE && (!SENSEI || live.code) ? '' : '<button type="button" class="linkb" data-ans="-1">答えだけ見る</button>') + '</p>' + tRev + '<p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + (s.preNote || '') + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
     h += tRev;
     if (r.pick >= 0) h += '<p class="verdict ' + (r.pick === s.quiz.a ? 'ok' : 'ng') + '">' + (r.pick === s.quiz.a ? '正解！' : 'ざんねん！') + '</p>';
   }
@@ -2044,7 +2181,14 @@ panelBody.addEventListener('input', (e) => { if (e.target.closest('#clkR')) { st
   strip.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
 })();
 $('#prev').addEventListener('click', () => go(cur - 1));
-$('#next').addEventListener('click', () => { const n = cur + 1; go(n); if (LIVE && SENSEI && live.code && !live.all && n < STOPS.length && n > live.open) teacherSet({ open: n, all: false }); });
+$('#next').addEventListener('click', () => {
+  const c0 = cur, n = cur + 1, q = STOPS[c0] && (STOPS[c0].quiz || STOPS[c0].screen === 'jika');
+  go(n);
+  if (!(LIVE && SENSEI && live.code && !live.all) || n >= STOPS.length) return;
+  const needRv = q && live.rvl && live.rvl.indexOf(c0) < 0, needOpen = n > live.open;
+  /* 先生が次へ進んだら、いまの駅のクイズの答えも発表したことにする（生徒が答えを見られないまま終わらないように） */
+  if (needOpen || needRv) teacherSet(Object.assign({ open: Math.max(n, live.open), all: false }, needRv ? { rvl: rvAdd(c0) } : {}));
+});
 window.addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 window.addEventListener('hashchange', () => { const i = STOPS.findIndex((s) => '#' + s.id === location.hash); if (i >= 0 && i !== cur) go(i, true); });
 function togglePause() { paused = !paused; $('#pause').textContent = paused ? '再生' : '一時停止'; $('#pause').setAttribute('aria-pressed', String(paused)); }
@@ -2156,21 +2300,23 @@ let renderer = null, camera = null, japan = null, city = null, active = null;
 const labels = [];
 // 千代田区の駅：地図のラベルに小さな写真。タップすると大きく
 const PHOTOS = {
-  '東京駅': [['ph_tokyo_st.jpg', '東京駅（千代田区）']],
-  '皇居': [['ph_kokyo.jpg', '皇居（千代田区）']],
-  '国会議事堂': [['ph_kokkai.jpg', '国会議事堂（千代田区）']],
-  '大手町・丸の内（大会社の本社）': [['ph_otemachi.jpg', '大手町のビル街（千代田区）'], ['ph_marunouchi_air.jpg', '丸の内・大手町を空から（千代田区）']],
-  'テレビ局（汐留）': [['logo_ntv.png', '日本テレビ（港区汐留）']],
-  'テレビ局（赤坂）': [['logo_tbs.png', 'TBS（港区赤坂）']],
-  'テレビ局（六本木）': [['ph_tvasahi.jpg', 'テレビ朝日（港区六本木）']],
-  '東京都庁': [['ph_tocho.jpg', '東京都庁（新宿区）']]
+  '東京駅': [['ph_tokyo_st.jpg', '東京駅（千代田区）', '1914年にできた、赤れんがの駅。新幹線や東海道線など、たくさんの路線が集まる「東京の玄関口」です。藤沢から東海道線に乗ると、この駅に着きます。']],
+  '皇居': [['ph_kokyo.jpg', '皇居（千代田区）', '天皇がくらしている場所で、むかしの江戸城のあとです。ビル街のまん中に、大きな森とお堀が広がっています。']],
+  '国会議事堂': [['ph_kokkai.jpg', '国会議事堂（千代田区）', '国の法律や予算を決める「国会」が開かれる建物です。全国から選ばれた国会議員が、ここに集まります。']],
+  '大手町・丸の内（大会社の本社）': [['ph_otemachi.jpg', '大手町のビル街（千代田区）', '銀行や新聞社、大きな会社の本社が入った高いビルがならびます。平日の昼は、まわりの県から通ってくる人でいっぱいです。']],
+  '霞が関（国の役所）': [['ph_marunouchi_air.jpg', '霞が関を空から（千代田区）', '国の仕事をする役所（省庁）が集まっています。たとえば、学校のことを考える文部科学省も霞が関にあります。']],
+  'テレビ局（汐留）': [['logo_ntv.png', '日本テレビ（港区汐留）', '全国に番組を流すテレビ局の本社です。全国放送のテレビ局の本社は、どこも東京にあります。']],
+  'テレビ局（赤坂）': [['logo_tbs.png', 'TBS（港区赤坂）', '全国に番組を流すテレビ局の本社です。ニュースやドラマの多くが、東京でつくられています。']],
+  'テレビ局（六本木）': [['ph_tvasahi.jpg', 'テレビ朝日（港区六本木）', '全国に番組を流すテレビ局の本社です。千代田区のとなりの港区にも、テレビ局や大きな会社が集まっています。']]
 };
-function phOpen(src, cap) {
+PHOTOS['東京都庁'] = [['ph_tocho.jpg', '東京都庁（新宿区）', '東京都の仕事をする役所です。高さは約243m。新宿駅の西側の、高いビルが集まるところにあります。']];
+function phOpen(src, cap, desc) {
+  document.body.classList.add('phseen');
   let z = $('#phBox');
-  if (!z) { z = document.createElement('div'); z.id = 'phBox'; z.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="phx">× とじる</button>'; document.body.appendChild(z); z.addEventListener('click', () => { z.hidden = true; }); }
-  z.querySelector('img').src = IMGB + src; z.querySelector('img').alt = cap; z.querySelector('figcaption').textContent = cap; z.hidden = false; SFX.pop();
+  if (!z) { z = document.createElement('div'); z.id = 'phBox'; z.innerHTML = '<figure><img alt=""><figcaption></figcaption><p class="phd"></p></figure><button type="button" class="phx">× とじる</button>'; document.body.appendChild(z); z.addEventListener('click', () => { z.hidden = true; }); }
+  z.querySelector('img').src = IMGB + src; z.querySelector('img').alt = cap; z.querySelector('figcaption').textContent = cap; z.querySelector('.phd').textContent = desc || ''; z.hidden = false; SFX.pop();
 }
-document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-ph]'); if (!t) return; e.stopPropagation(); phOpen(t.dataset.ph, t.dataset.cap); }, true);
+document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-ph]'); if (!t) return; e.stopPropagation(); phOpen(t.dataset.ph, t.dataset.cap, t.dataset.desc); }, true);
 window.addEventListener('keydown', (e) => { const z = $('#phBox'); if (e.key === 'Escape' && z && !z.hidden) z.hidden = true; });
 function label(scene, set, text, getPos, dx, dy, cls) {
   const el = document.createElement('div'); el.className = 'lab' + (cls ? ' ' + cls : '');
@@ -2179,7 +2325,7 @@ function label(scene, set, text, getPos, dx, dy, cls) {
   el.innerHTML = '<svg width="2" height="2"><line x1="0" y1="0" x2="' + dx + '" y2="' + dy + '"/></svg><i></i><span></span>';
   const chip = el.querySelector('span'); chip.textContent = text;
   const ph = scene === 'city' && set === 'toshin' && PHOTOS[text];
-  if (ph) { chip.classList.add('ph'); chip.dataset.ph = ph[0][0]; chip.dataset.cap = ph[0][1]; chip.insertAdjacentHTML('beforeend', ph.map((x) => '<img class="lab-th" data-ph="' + x[0] + '" data-cap="' + x[1] + '" src="' + IMGB + x[0] + '" alt="' + x[1] + '">').join('')); }
+  if (ph && ph.length) { chip.classList.add('ph'); chip.dataset.ph = ph[0][0]; chip.dataset.cap = ph[0][1]; chip.dataset.desc = ph[0][2]; chip.insertAdjacentHTML('beforeend', ph.map((x) => '<img class="lab-th" data-ph="' + x[0] + '" data-cap="' + x[1] + '" data-desc="' + x[2] + '" src="' + IMGB + x[0] + '" alt="' + x[1] + '">').join('') + '<em class="lab-tap">タップ</em>'); }
   chip.style.left = dx + 'px'; chip.style.top = dy + 'px';
   chip.style.transform = 'translate(' + (dx < 0 ? '-100%' : '0') + ',' + (dy < 0 ? '-100%' : '0') + ')';
   document.getElementById('labels').appendChild(el);
@@ -2970,7 +3116,7 @@ const call = (fn, arg) => LIVE.call(fn, arg).then((r) => { if (!r || !r.ok) thro
 function applyState(r) {
   const prevOpen = live.open, prevAll = live.all, wasShown = ansShown(STOPS[cur]);
   const raw = Math.max(0, Math.floor(+r.open || 0));
-  live.open = Math.min(STOPS.length - 1, Math.floor(raw / 2)); live.rv = raw % 2 === 1; live.all = !!r.all;
+  live.open = Math.min(STOPS.length - 1, Math.floor(raw / 2)); live.rv = raw % 2 === 1; live.all = !!r.all; live.rvl = Array.isArray(r.rvl) ? r.rvl.map(Number) : null;
   if ('tm' in r) tmApply(r.tm, r.now);
   if (!SENSEI) {
     if (live.all && !prevAll) { toast('全部の駅がひらきました。自由に見なおそう'); SFX.chime(); }
@@ -3017,8 +3163,8 @@ function teacherRender() {
   const el = $('#tctl'); if (!el) return;
   if (!live.code) {
     const old = (saved.tcodes || []).slice(-6).reverse();
-    el.innerHTML = '<p class="th">組をえらんで、クラスコードを発行</p><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-newcode="' + c + '">' + c + '組</button>').join('') + '</div>' +
-      (old.length ? '<p class="old">前のコードを使う：' + old.map((x) => '<button type="button" data-oldcode="' + esc(x.code) + '">' + esc(x.cls) + '組 ' + esc(x.code) + '</button>').join('') + '</p>' : '') + '<p class="tst" id="tst"></p>';
+    el.innerHTML = '<p class="th">組をえらんで、クラスコードを発行<button type="button" class="tx" data-tc="close" aria-label="小さくする" title="小さくする（下の「…」でまた開けます）">－</button></p><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-newcode="' + c + '">' + c + '組</button>').join('') + '</div>' +
+      '<p class="tst" style="margin-top:-2px">「－」で小さくできます。下の「…」でまた開けます。</p>' + (old.length ? '<p class="old">前のコードを使う：' + old.map((x) => '<button type="button" data-oldcode="' + esc(x.code) + '">' + esc(x.cls) + '組 ' + esc(x.code) + '</button>').join('') + '</p>' : '') + '<p class="tst" id="tst"></p>';
     tNavUI(); return;
   }
   const st = live.stat, n = st ? st.n : 0;
@@ -3057,7 +3203,7 @@ if (LIVE) {
     if (b.dataset.cbclose) { $('#codeBig').hidden = true; return; }
     if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); tMenu(false); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
     if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); tMenu(false); poll(); } return; }
-    if (b.dataset.tc === 'reveal') { const s = STOPS[cur]; if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false }); return; }
+    if (b.dataset.tc === 'reveal') { const s = STOPS[cur]; if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false, rvl: rvAdd(cur) }); return; }
     if (b.dataset.tc === 'here') { tMenu(false); teacherSet({ open: cur, all: false }); return; }
     if (b.dataset.tc === 'all') { tMenu(false); teacherSet({ all: !live.all }); return; }
     if (b.dataset.tc === 'big') { tMenu(false); codeBig(); return; }

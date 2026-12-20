@@ -1408,8 +1408,8 @@ function teacherRender() {
   const el = $('#tctl'); if (!el) return;
   if (!live.code) {
     const old = (saved.tcodes || []).slice(-6).reverse();
-    el.innerHTML = '<p class="th">組をえらんで、クラスコードを発行</p><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-newcode="' + c + '">' + c + '組</button>').join('') + '</div>' +
-      (old.length ? '<p class="old">前のコードを使う：' + old.map((x) => '<button type="button" data-oldcode="' + esc(x.code) + '">' + esc(x.cls) + '組 ' + esc(x.code) + '</button>').join('') + '</p>' : '') + '<p class="tst" id="tst"></p>';
+    el.innerHTML = '<p class="th">組をえらんで、クラスコードを発行<button type="button" class="tx" data-tc="close" aria-label="小さくする" title="小さくする（下の「…」でまた開けます）">－</button></p><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-newcode="' + c + '">' + c + '組</button>').join('') + '</div>' +
+      '<p class="tst" style="margin-top:-2px">「－」で小さくできます。下の「…」でまた開けます。</p>' + (old.length ? '<p class="old">前のコードを使う：' + old.map((x) => '<button type="button" data-oldcode="' + esc(x.code) + '">' + esc(x.cls) + '組 ' + esc(x.code) + '</button>').join('') + '</p>' : '') + '<p class="tst" id="tst"></p>';
     tNavUI(); return;
   }
   const st = live.stat, n = st ? st.n : 0;
