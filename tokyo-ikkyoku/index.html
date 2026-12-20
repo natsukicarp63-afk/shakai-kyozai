@@ -514,8 +514,13 @@ body.scron #labels, body.scron #tip { display: none; }
 .sh-body { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; transition: left .15s linear, top .15s linear; }
 .sh-body.sun { background: radial-gradient(circle, #fff6b0 0 35%, #ffcc33 60%, #ff9f1a 100%); box-shadow: 0 0 24px 8px rgba(255, 190, 60, .65); }
 .sh-body.moon { background: #f4f1de; box-shadow: inset -12px -4px 0 0 #b9b5a0, 0 0 18px 4px rgba(240, 240, 220, .35); }
-.sh-t { margin: 2px 0 0; display: flex; justify-content: center; align-items: baseline; gap: 12px; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
-.sh-t b { font-size: 28px; font-variant-numeric: tabular-nums; } .sh-t span { font-size: 18px; font-weight: 800; }
+.sh-t { margin: 20px 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.sh-t p { margin: 0; }
+.sh-tl { display: flex; align-items: baseline; gap: 10px; padding-left: 4px; }
+.sh-tl b { font-size: 28px; font-variant-numeric: tabular-nums; } .sh-tl span { font-size: 18px; font-weight: 800; }
+.sh-tr { text-align: right; line-height: 1.25; padding-right: 2px; }
+.sh-tr small { display: block; font-size: 11px; font-weight: 700; opacity: .9; }
+.sh-tr b { font-size: 17px; font-variant-numeric: tabular-nums; } .sh-tr span { margin-left: 6px; font-size: 12.5px; font-weight: 800; }
 @media (max-width: 860px) { #scr { position: absolute; inset: 0; border-radius: 0; padding: 16px; } .sc-grid, .sc-vgrid { grid-template-columns: 1fr; } .sc-side { order: 2; } .sc-side .wm { max-width: 160px; } .sc-tab th, .sc-tab td { padding: 8px; } #infocard { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px 12px; } #skyhud { left: 50%; top: 56px; width: 300px; } .sh-t b { font-size: 20px; } .sh-t span { font-size: 14px; } }
 .an-flow { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 10px; padding: 0; list-style: none; }
 .an-flow li { display: flex; align-items: center; gap: 6px; animation: popIn .35s calc(var(--i) * 90ms) ease both; }
@@ -578,15 +583,21 @@ body.phseen .lab-tap { animation: none; opacity: .75; }
 .jk-c.flip { animation: jkFlip .7s cubic-bezier(.2, .9, .3, 1.2) both; } @keyframes jkFlip { from { transform: rotateY(90deg) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 .jk-ctl { margin: 12px 0 8px; } .jk-ctl .sc-exb { margin-top: 0; min-width: 200px; font-size: 18px; }
 .jk-after { padding: 10px 14px; border-left: 6px solid var(--l3); background: #fff7e8; font-weight: 700; line-height: 1.6; } .jk-after p { margin: 0 0 4px; } .jk-after b { color: #b3172f; } .jk-after[hidden] { display: none; }
-#kjWipe { position: absolute; right: calc(min(560px, 100% - 500px) + 34px); bottom: 112px; z-index: 5; width: 300px; border: 3px solid #1b2430; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgba(27, 36, 48, .25); overflow: hidden; }
+/* ワイプ：空の時計（#skyhud）の左どなり。大きさは JS（kwPlace）で、新宿のラベルにかからないように決める */
+#kjWipe { position: absolute; left: 470px; top: 74px; z-index: 5; width: 360px; height: 210px; display: flex; flex-direction: column; border: 3px solid #1b2430; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgba(27, 36, 48, .25); overflow: hidden; }
+.kw-b { flex: 1; min-height: 0; display: flex; }
+.kw-pic { position: relative; flex: none; height: 100%; aspect-ratio: 1; background: #f4f6f8; }
+.kw-pic #kwS { width: 100%; height: 100%; }
 #kjWipe[hidden] { display: none; }
 .kw-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 10px; background: #1b2430; color: #fff; font-size: 12.5px; } .kw-h span { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
-#kwS { display: block; width: 100%; height: auto; background: #f4f6f8; }
-#kwL { position: relative; height: 0; } #kwL span { position: absolute; bottom: 2px; transform: translateX(-50%); font-size: 10px; font-weight: 800; color: #1b2430; }
-.kw-f { display: flex; align-items: center; gap: 8px; padding: 6px 10px 8px; border-top: 1px solid var(--rule); }
-.kw-f button { flex: none; width: 40px; height: 40px; border: 2px solid #1b2430; border-radius: 50%; background: #fff; font-size: 15px; font-weight: 900; }
-.kw-f p { margin: 0; font-size: 11.5px; line-height: 1.45; } .kw-f b { display: block; font-size: 15px; color: #b3172f; }
-@media (max-width: 860px) { #kjWipe { right: 10px; bottom: auto; top: 60px; width: 220px; } }
+#kwS { display: block; background: #f4f6f8; }
+#kwL { position: absolute; left: 0; right: 0; bottom: 0; height: 0; } #kwL span { position: absolute; bottom: 2px; transform: translateX(-50%); font-size: 10px; font-weight: 800; color: #1b2430; }
+.kw-f { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; padding: 8px 10px; border-left: 1px solid var(--rule); }
+.kw-f button { flex: none; width: 38px; height: 38px; border: 2px solid #1b2430; border-radius: 50%; background: #fff; font-size: 15px; font-weight: 900; }
+.kw-f p { margin: 0; font-size: 11.5px; line-height: 1.45; overflow: hidden; } .kw-f b { display: block; font-size: 15px; line-height: 1.3; color: #b3172f; }
+#kjWipe.lg .kw-f b { font-size: 17px; } #kjWipe.lg .kw-f p { font-size: 13px; }
+#kjWipe.sm .kw-f span { display: none; } #kjWipe.sm .kw-h b { font-size: 11px; }
+
 .kj { display: grid; gap: 8px; }
 .kj-route { position: relative; border: 2px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; } .kj-route svg, .kj-stage svg { display: block; width: 100%; height: auto; }
 #kjRL span { position: absolute; bottom: 1px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--soft); white-space: nowrap; } #kjRL span.b { color: #1b2430; font-size: 13px; font-weight: 900; }
@@ -627,6 +638,22 @@ body.phseen .lab-tap { animation: none; opacity: .75; }
 .ick { display: grid; grid-template-columns: 5.6em 1fr 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.5; } .ick.hd { padding-top: 0; font-size: 15px; } .ick-k { font-weight: 800; color: var(--soft); font-size: 12.5px; }
 .ick-bar { display: block; height: 12px; margin-bottom: 3px; border-radius: 3px; background: #e08a00; } .ick em { font-style: normal; font-weight: 900; } .ick em.dn { color: #e23b4e; } .ick em.st { color: #2e7d32; }
 .icbb { position: absolute; top: 10px; right: 10px; pointer-events: auto; min-height: 32px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 800; font-size: 12.5px; }
+/* 先生だけ：クイズを大きく映す（生徒の端末が使えないときも、先生の画面だけで進められるように） */
+.qzbig { display: block; width: 100%; min-height: 44px; margin: 8px 0 4px; border: 2px solid #1b2430; border-radius: 10px; background: #1b2430; color: #fff; font-weight: 900; font-size: 15px; }
+#qzBig { position: fixed; inset: 0; z-index: 89; display: flex; flex-direction: column; gap: 2.2vh; padding: 3vh 4vw 2.5vh; background: #f4f6f8; color: #1b2430; overflow: auto; }
+#qzBig[hidden] { display: none; }
+#qzBig .qb-k { margin: 0; font-size: clamp(14px, 1.6vw, 24px); font-weight: 800; color: #b3172f; }
+#qzBig .qb-q { margin: 0; font-size: clamp(24px, 3.4vw, 54px); font-weight: 900; line-height: 1.35; }
+#qzBig .qb-ch { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 1.6vw; }
+#qzBig .qb-ch div { display: flex; align-items: center; gap: .6em; min-height: 11vh; padding: 1vh 1.4vw; border: 4px solid #1b2430; border-radius: 16px; background: #fff; font-size: clamp(22px, 3vw, 48px); font-weight: 900; }
+#qzBig .qb-ch div i { flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #1b2430; color: #fff; font-style: normal; font-size: .7em; }
+#qzBig.rv .qb-ch div { opacity: .35; } #qzBig.rv .qb-ch div.ok { opacity: 1; border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; } #qzBig.rv .qb-ch div.ok i { background: #2e7d32; }
+#qzBig .qb-a { margin: 0; padding: 1.4vh 1.6vw; border-left: 10px solid #2e7d32; background: #fff; border-radius: 10px; font-size: clamp(18px, 2.2vw, 34px); font-weight: 900; line-height: 1.4; }
+#qzBig .qb-a small { display: block; margin-top: .4em; font-size: .62em; font-weight: 700; line-height: 1.6; color: #333; }
+#qzBig .qb-bar { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+#qzBig .qb-bar button { min-height: 56px; padding: 6px 22px; border: 3px solid #1b2430; border-radius: 12px; background: #fff; color: #1b2430; font-size: clamp(16px, 1.5vw, 22px); font-weight: 900; }
+#qzBig .qb-bar button.rev { border-color: #e23b4e; background: #e23b4e; color: #fff; }
+#qzBig .qb-bar button:disabled { opacity: .4; }
 #icBig { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; background: rgba(15, 20, 28, .55); }
 #icBig[hidden] { display: none; }
 #icBig .icbig-c { position: relative; width: 640px; padding: 22px 26px; border-radius: 14px; background: #fff; transform-origin: center center; }
@@ -730,7 +757,7 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
     <div id="labels" aria-hidden="true"></div>
     <div id="tip" hidden></div>
     <div id="scr" hidden></div>
-    <div id="skyhud" hidden aria-hidden="true"><svg viewBox="0 0 420 130" width="420" height="130"><path d="M20 118 A190 104 0 0 1 400 118" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 6"/><line x1="10" y1="118" x2="410" y2="118" stroke="rgba(255,255,255,.7)" stroke-width="2"/></svg><i class="sh-body"></i><p class="sh-t"><b id="shTime"></b><span id="shPhase"></span></p></div>
+    <div id="skyhud" hidden aria-hidden="true"><svg viewBox="0 0 420 130" width="420" height="130"><path d="M20 118 A190 104 0 0 1 400 118" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 6"/><line x1="10" y1="118" x2="410" y2="118" stroke="rgba(255,255,255,.7)" stroke-width="2"/></svg><i class="sh-body"></i><div class="sh-t"><p class="sh-tl"><b id="shTime"></b><span id="shPhase"></span></p><p class="sh-tr"><small>いま23区にいる人（目安）</small><b id="shWard"></b><span id="shMove"></span></p></div></div>
     <div id="infocard" hidden aria-hidden="true"></div>
     <div id="wipe"></div>
     <p id="nogl" hidden></p>
@@ -1480,11 +1507,11 @@ const KW = { iv: 0, on: false };
 function kjWipeSync(s) {
   let w = $('#kjWipe');
   const show = s && s.id === 'tsukin' && isOpen(s);
-  if (!show) { if (w) w.hidden = true; if (KW.iv) { clearInterval(KW.iv); KW.iv = 0; } KJ.play = false; return; }
+  if (!show) { if (w) w.hidden = true; if ($('#skyhud')) $('#skyhud').style.left = ''; if (KW.iv) { clearInterval(KW.iv); KW.iv = 0; } KJ.play = false; return; }
   if (!w) {
     w = document.createElement('div'); w.id = 'kjWipe';
-    w.innerHTML = '<div class="kw-h"><b>藤沢市に住む ケンジさんの一日</b><span id="kwClk"></span></div><svg viewBox="0 0 300 300" id="kwS" aria-hidden="true"><defs><clipPath id="kiClip"><path d="M' + [[-8, -8], [8, -8], [8, 8], [-8, 8]].map((p) => kiP(p[0], p[1], 0).join(' ')).join(' L') + 'Z M0 0 H300 V140 H0Z"/></clipPath></defs><g id="kwG"></g></svg><div id="kwL"></div>' +
-      '<div class="kw-f"><button type="button" id="kwP">再生</button><p><b id="kwT"></b><span id="kwC"></span></p></div>';
+    w.innerHTML = '<div class="kw-h"><b>藤沢市に住む ケンジさんの一日</b><span id="kwClk"></span></div><div class="kw-b"><div class="kw-pic"><svg viewBox="0 0 300 300" id="kwS" aria-hidden="true"><defs><clipPath id="kiClip"><path d="M' + [[-8, -8], [8, -8], [8, 8], [-8, 8]].map((p) => kiP(p[0], p[1], 0).join(' ')).join(' L') + 'Z M0 0 H300 V140 H0Z"/></clipPath></defs><g id="kwG"></g></svg><div id="kwL"></div></div>' +
+      '<div class="kw-f"><p><b id="kwT"></b><span id="kwC"></span></p><button type="button" id="kwP">再生</button></div></div>';
     document.getElementById('app').appendChild(w);
     $('#kwL').innerHTML = '<span style="left:' + (34 / 3) + '%">家</span><span style="left:' + (70 / 3) + '%">藤沢</span><span style="left:' + (230 / 3) + '%">東京</span><span style="left:' + (266 / 3) + '%">会社</span>';
     $('#kwP').addEventListener('click', () => { if (state.clock >= 23.9) state.clock = 5.3; KJ.play = !KJ.play; kjWipeDraw(); SFX.tick(); });
@@ -1504,6 +1531,27 @@ function kjWipeSync(s) {
   }
   kjWipeDraw();
 }
+function kwPlace() {
+  const w = $('#kjWipe'); if (!w || w.hidden) return;
+  const app = $('#app').getBoundingClientRect(), pr = $('#panel').getBoundingClientRect(), hud = $('#skyhud');
+  const L = Math.round(pr.right - app.left + 14), T = 74;
+  let R = app.width - 16;
+  if (hud && !hud.hidden) {
+    hud.style.left = '';
+    let hr = hud.getBoundingClientRect();
+    /* せまい画面：空の時計を右へよせて、ワイプの場所をあける */
+    if (hr.width && hr.left - app.left - 12 - L < 330) { hud.style.left = (app.width - 20 - hr.width / 2) + 'px'; hr = hud.getBoundingClientRect(); }
+    if (hr.width) R = Math.min(R, hr.left - app.left - 12);
+  }
+  let W = Math.max(300, Math.min(420, R - L)), H = Math.round(W * 0.6);
+  /* 新宿のラベルにかからないように、高さ（と幅）をちぢめる */
+  const sj = labels.find((x) => x.on && x.el.style.display !== 'none' && /新宿/.test(x.el.textContent));
+  if (sj) { const e = (sj.el.firstElementChild || sj.el).getBoundingClientRect(), lx = e.left - app.left, ly = e.top - app.top;
+    if (e.width && lx < L + W && e.right - app.left > L && ly > T) { const h2 = Math.floor(ly - T - 8); if (h2 < H) { H = Math.max(180, h2); W = Math.max(300, Math.min(W, Math.round(H / 0.6))); } } }
+  w.style.left = L + 'px'; w.style.top = T + 'px'; w.style.width = W + 'px'; w.style.height = H + 'px';
+  w.classList.toggle('sm', W < 320); w.classList.toggle('lg', W >= 380);
+}
+window.addEventListener('resize', () => kwPlace());
 function kjWipeDraw() {
   const g = $('#kwG'); if (!g) return;
   const h = state.clock, sc = kjScene(h);
@@ -1513,7 +1561,47 @@ function kjWipeDraw() {
   $('#kwP').textContent = KJ.play ? '❚❚' : '▶';
   $('#kwP').setAttribute('aria-label', KJ.play ? '一時停止' : '再生');
   if (typeof updateClockUI === 'function') updateClockUI();
+  kwPlace();
 }
+/* ---------- 先生だけ：クイズを大きく映す ---------- */
+function qzRevealed(s) { return !!state.rev[s.id] && (!(LIVE && live.code) || ansShown2(s)); }
+function qzReveal() {
+  const s = STOPS[cur]; if (!s || !s.quiz) return;
+  if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 };
+  renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); SFX.chime();
+  if (LIVE && SENSEI && live.code && !ansShown2(s)) teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false, rvl: rvAdd(cur) }).then(() => qzDraw());
+  qzDraw();
+}
+function qzDraw() {
+  let z = $('#qzBig');
+  const s = STOPS[cur];
+  if (!s || !s.quiz) { if (z) z.hidden = true; return; }
+  if (!z) { z = document.createElement('div'); z.id = 'qzBig'; z.hidden = true; document.body.appendChild(z); }
+  const rv = qzRevealed(s), n = cur + 1, mk = ['ア', 'イ', 'ウ', 'エ'];
+  const p1 = (s.body.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '';
+  z.className = rv ? 'rv' : '';
+  z.innerHTML = '<p class="qb-k">クイズ（' + esc(s.short) + '）</p><p class="qb-q">Q. ' + s.quiz.q + '</p>' +
+    '<div class="qb-ch">' + s.quiz.ch.map((c, i) => '<div class="' + (i === s.quiz.a ? 'ok' : '') + '"><i>' + (rv && i === s.quiz.a ? '○' : mk[i]) + '</i><span>' + c + '</span></div>').join('') + '</div>' +
+    (rv ? '<p class="qb-a">' + s.title + (p1 ? '<small>' + p1 + '</small>' : '') + '</p>' : '') +
+    '<div class="qb-bar"><button type="button" data-qb="prev"' + (cur === 0 ? ' disabled' : '') + '>← 前へ</button>' +
+    (rv ? '' : '<button type="button" data-qb="rev" class="rev">📣 答えを発表する' + (LIVE && live.code ? '（生徒の画面にも出す）' : '') + '</button>') +
+    '<button type="button" data-qb="next"' + (n >= STOPS.length ? ' disabled' : '') + '>' + (n < STOPS.length ? '次へ：' + esc(STOPS[n].short) + ' →' : '終点') + '</button>' +
+    '<button type="button" data-qb="timer">⏱ タイマー</button><button type="button" data-qb="close">× もとの画面にもどる</button></div>';
+  z.innerHTML = rubyfy(z.innerHTML);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-qz],[data-qb]'); if (!b) return;
+  const k = b.dataset.qz || b.dataset.qb;
+  if (k === 'big') { qzDraw(); $('#qzBig').hidden = false; SFX.tick(); return; }
+  if (k === 'close') { $('#qzBig').hidden = true; return; }
+  if (k === 'rev') { qzReveal(); return; }
+  if (k === 'timer') { if (typeof tmOpenPanel === 'function') tmOpenPanel($('#tmPanel').hidden); return; }
+  if (k === 'prev' || k === 'next') {
+    $(k === 'prev' ? '#prev' : '#next').click();
+    setTimeout(() => { const s = STOPS[cur]; if (s && s.quiz) qzDraw(); else { $('#qzBig').hidden = true; if (s && s.screen && SENSEI) { document.body.classList.add('scrbig'); scrBarDraw(); } } }, 60);
+  }
+});
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#qzBig') && !$('#qzBig').hidden && $('#tmPanel').hidden) $('#qzBig').hidden = true; });
 /* ---------- 先生だけ：判断する・まとめるの画面を大きく映す ---------- */
 function scrBarDraw() {
   const bar = $('#scrBar'); if (!bar) return;
@@ -1661,9 +1749,12 @@ function updateSky() {
   hud.hidden = !on; if (!on) return;
   const h = state.clock, day = h >= 6 && h < 18, t = day ? (h - 6) / 12 : ((h - 18 + 24) % 24) / 12;
   const x = 210 - 190 * Math.cos(Math.PI * t), y = 118 - 104 * Math.sin(Math.PI * t);
-  const b = hud.querySelector('.sh-body'); b.className = 'sh-body ' + (day ? 'sun' : 'moon'); b.style.left = (x / 420 * 100) + '%'; b.style.top = (y / 130 * 100) + '%';
-  const ph = h < 5 ? '夜（まだ暗い）' : h < 6.5 ? '夜明け' : h < 10 ? '朝：通勤ラッシュ' : h < 16 ? '昼：都心で仕事中' : h < 17.5 ? '夕方' : h < 20.5 ? '夜：帰宅ラッシュ' : '夜';
+  const b = hud.querySelector('.sh-body'); b.className = 'sh-body ' + (day ? 'sun' : 'moon'); const sv = hud.querySelector('svg'); b.style.left = (sv.offsetLeft + x / 420 * sv.clientWidth) + 'px'; b.style.top = (sv.offsetTop + y / 130 * sv.clientHeight) + 'px';
+  const ph = h < 5 ? '夜' : h < 6.5 ? '夜明け' : h < 10.5 ? '朝' : h < 16 ? '昼' : h < 17.5 ? '夕方' : '夜';
   $('#shTime').textContent = clockText(h); $('#shPhase').textContent = ph;
+  const f = city ? city.atWork : 0, mv = city ? city.moving : 0;
+  $('#shWard').textContent = man(9733276 + (12870173 - 9733276) * f) + '人';
+  $('#shMove').textContent = mv > 0.08 ? (h < 13 ? '通勤ラッシュ' : '帰宅ラッシュ') : (f > 0.5 ? '都心で仕事中' : '家にいる時間');
   const el = Math.sin(Math.PI * (h - 6) / 12), dayF = clamp((el + 0.15) / 0.5, 0, 1);
   hud.style.setProperty('--sky', dayF > 0.6 ? 'rgba(80,150,220,.55)' : dayF > 0.15 ? 'rgba(225,130,70,.55)' : 'rgba(10,25,55,.7)');
 }
@@ -1971,11 +2062,12 @@ function renderPanel() {
   let h = '<p class="kicker">' + L.name + '<span>' + k + ' / ' + n.length + (s.quiz ? '　クイズ' : '') + '</span></p>';
   if (s.quiz) {
     const r = state.rev[s.id];
+    /* 先生の画面：クイズを開いたときから「答えを発表する」を出す（えらばなくてよい） */
+    const tRev = LIVE && SENSEI ? (live.code ? (ansShown2(s) ? '<p class="trev done">✓ 生徒の画面にも答えが出ています</p>' : '<button type="button" class="trev" data-tc="reveal">📣 答えを発表する（生徒の画面にも出す）</button>') : (r ? '' : '<button type="button" class="trev" data-tc="reveal">📣 答えを発表する</button>')) : '';
     h += '<p class="qq">Q. ' + s.quiz.q + '</p><div class="choices" role="group" aria-label="答えをえらぶ">' + s.quiz.ch.map((c, i) => { const rs = r && ansShown(s), cl = rs ? (i === s.quiz.a ? 'ok' : (i === r.pick ? 'ng' : '')) : (r && i === r.pick ? 'pk' : ''); return '<button type="button" data-ans="' + i + '"' + (r ? ' disabled class="' + cl + '"' : '') + '>' + (cl === 'ok' ? '○ ' : cl === 'ng' ? '× ' : '') + c + '</button>'; }).join('') + '</div>';
-    const tRev = LIVE && SENSEI && live.code ? (ansShown2(s) ? '<p class="trev done">✓ 生徒の画面にも答えが出ています</p>' : '<button type="button" class="trev" data-tc="reveal">答えを発表する（生徒の画面にも出す）</button>') : '';
+    h += tRev + (SENSEI ? '<button type="button" class="qzbig" data-qz="big">⛶ クイズを大きく映す</button>' : '');
     if (r && !ansShown(s)) { h += (s.preNote || '') + '<p class="qwait">えらんだね。先生が答えを発表するまで、まわりと「なぜそう思った？」を話して待とう。</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
-    if (!r) { h += '<p class="hint">' + (LIVE && !SENSEI ? 'えらんだら、先生の発表を待とう。' : 'えらぶと、地図が動いて答えがわかります。') + '<button type="button" class="linkb" data-hint="1">ヒント</button>' + (LIVE && (!SENSEI || live.code) ? '' : '<button type="button" class="linkb" data-ans="-1">答えだけ見る</button>') + '</p>' + tRev + '<p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + (s.preNote || '') + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
-    h += tRev;
+    if (!r) { h += '<p class="hint">' + (LIVE && !SENSEI ? 'えらんだら、先生の発表を待とう。' : LIVE && SENSEI ? '生徒がえらび終わったら、上のボタンで答えを発表します。' : 'えらぶと、地図が動いて答えがわかります。') + '<button type="button" class="linkb" data-hint="1">ヒント</button>' + (LIVE && (!SENSEI || live.code) ? '' : '<button type="button" class="linkb" data-ans="-1">答えだけ見る</button>') + '</p>' + '<p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + (s.preNote || '') + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
     if (r.pick >= 0) h += '<p class="verdict ' + (r.pick === s.quiz.a ? 'ok' : 'ng') + '">' + (r.pick === s.quiz.a ? '正解！' : 'ざんねん！') + '</p>';
   }
   h += '<h1>' + s.title + '</h1>' + s.body;
@@ -1983,7 +2075,7 @@ function renderPanel() {
     h += '<div class="ctl"><div class="seg" role="group" aria-label="年">' + YEARS.map((y) => '<button type="button" data-yr="' + y + '" aria-pressed="' + (state.yr === y) + '">' + y + '年</button>').join('') + '</div><div class="meters"><div><b id="mPop"></b><span>東京圏の人口</span></div><div><b id="mShare"></b><span>日本の人口にしめる割合</span></div></div></div>';
   }
   if (s.controls === 'clock') {
-    h += '<div class="ctl"><div class="clock"><output id="clk"></output><button type="button" id="clkPlay"></button></div><input type="range" id="clkR" min="4" max="24" step="0.05" aria-label="時刻"><div class="ticks"><span>4時</span><span>8時</span><span>12時</span><span>16時</span><span>20時</span><span>24時</span></div><div class="meters"><div><b id="mWard"></b><span>いま23区にいる人（目安）</span></div><div><b id="mMove"></b><span>いまの様子</span></div></div></div><p class="hint">23区の人口は夜 約973万人、昼 約1287万人（2020年）。その間を時刻に合わせてえがいた目安です。光の点は人の動きのイメージです。</p>';
+    h += '<div class="ctl"><div class="clock"><output id="clk"></output><button type="button" id="clkPlay"></button></div><input type="range" id="clkR" min="4" max="24" step="0.05" aria-label="時刻"><div class="ticks"><span>4時</span><span>8時</span><span>12時</span><span>16時</span><span>20時</span><span>24時</span></div></div><p class="hint">23区の人口は夜 約973万人、昼 約1287万人（2020年）。その間を時刻に合わせてえがいた目安です。光の点は人の動きのイメージです。</p>';
   }
   if (s.controls === 'share') h += barsShare();
   if (s.bars === 'age') {
@@ -2040,9 +2132,6 @@ function updateClockUI() {
   const o = $('#clk'); if (!o) { updateSky(); return; }
   o.textContent = clockText(state.clock); updateSky();
   $('#clkPlay').textContent = state.clockPlay ? '止める' : '動かす';
-  const f = city ? city.atWork : 0, mv = city ? city.moving : 0;
-  $('#mWard').textContent = man(9733276 + (12870173 - 9733276) * f) + '人';
-  $('#mMove').textContent = mv > 0.08 ? (state.clock < 13 ? '通勤ラッシュ' : '帰宅ラッシュ') : (f > 0.5 ? '都心で仕事中' : '家にいる時間');
 }
 function tmHTML() { return ''; }
 const distOf = (c) => { saved.dist = saved.dist || {}; if (!saved.dist[c]) saved.dist[c] = { r1: [0, 0, 0, 0, 0], r2: [0, 0, 0, 0, 0] }; return saved.dist[c]; };
@@ -3203,7 +3292,7 @@ if (LIVE) {
     if (b.dataset.cbclose) { $('#codeBig').hidden = true; return; }
     if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); tMenu(false); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
     if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); tMenu(false); poll(); } return; }
-    if (b.dataset.tc === 'reveal') { const s = STOPS[cur]; if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false, rvl: rvAdd(cur) }); return; }
+    if (b.dataset.tc === 'reveal') { const s = STOPS[cur]; if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); if (live.code) teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false, rvl: rvAdd(cur) }); return; }
     if (b.dataset.tc === 'here') { tMenu(false); teacherSet({ open: cur, all: false }); return; }
     if (b.dataset.tc === 'all') { tMenu(false); teacherSet({ all: !live.all }); return; }
     if (b.dataset.tc === 'big') { tMenu(false); codeBig(); return; }
