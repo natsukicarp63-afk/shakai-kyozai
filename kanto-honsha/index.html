@@ -301,17 +301,22 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
 .segm button.lock i { border-style: dashed; background: #fff; opacity: .5; }
 .segm button.lock::after { content: "🔒"; position: absolute; top: -9px; left: calc(50% + 6px); font-size: 11px; }
 .segm button b.cnt { position: absolute; top: -13px; left: calc(50% + 6px); min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
-.tctl { padding: 10px 16px 4px; border-top: 1px solid var(--rule); background: #fff7e8; }
+.tctl { position: absolute; right: 14px; bottom: 84px; z-index: 30; width: min(330px, calc(100% - 28px)); padding: 12px 14px 6px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 0 14px 36px rgba(27, 36, 48, .28); }
 .tctl .th { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; font-size: 14px; font-weight: 700; }
 .tctl .th big { font-size: 22px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
 .tctl .th span { color: var(--soft); font-weight: 400; }
-.tctl .tb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.tctl .th .tx { margin-left: auto; min-width: 34px; min-height: 30px; padding: 0; border-width: 1px; font-size: 16px; }
+.tctl .tb { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 6px; }
 .tctl button { min-height: 40px; padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 13.5px; }
-.tctl button.pri { background: var(--l3); border-color: var(--l3); color: #fff; }
 .tctl button[aria-pressed="true"] { background: #2e7d32; border-color: #2e7d32; color: #fff; }
 .tctl .cls { margin-bottom: 6px; } .tctl .cls button { min-width: 0; min-height: 38px; color: var(--ink); border: 2px solid var(--ink); }
 .tctl .old { margin: 0 0 6px; font-size: 12.5px; } .tctl .old button { min-height: 32px; margin: 0 4px 4px 0; font-size: 12.5px; border-width: 1px; }
 .tctl .tst { margin: 0 0 6px; font-size: 12px; color: var(--soft); }
+.pager .tk { min-width: 46px; padding: 6px 10px; font-size: 13px; }
+.pager #tOpen { border-color: var(--l3); color: #8a5200; }
+.pager #tMore[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.pager #next.topen { background: var(--l3); border-color: var(--l3); }
+.pager #next small { display: block; font-size: 11px; font-weight: 400; opacity: .9; }
 .jd { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(15, 26, 38, .55); }
 .jd[hidden] { display: none !important; }
 .jd form, .jd .jin { width: min(460px, 100%); padding: 28px 26px 22px; background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(27, 36, 48, .3); border-top: 8px solid var(--l2); }
@@ -354,6 +359,8 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
     <div class="pager">
       <button type="button" id="prev" aria-label="前の駅へ">←</button>
       <button type="button" id="next">次へ →</button>
+      <button type="button" class="tk" id="tOpen" data-tc="here" title="いまの駅まで、生徒にひらく" hidden>🔓 ここまで</button>
+      <button type="button" class="tk" id="tMore" data-tc="more" aria-label="先生用メニュー" aria-expanded="false" title="先生用メニュー（全部ひらく・コード・別の組）" hidden>…</button>
     </div>
   </aside>
 </div>
@@ -717,12 +724,13 @@ function refreshNav() {
   $('#next').textContent = cur === STOPS.length - 1 ? '終点' : '次へ：' + STOPS[cur + 1].short + ' →';
   if (cur < STOPS.length - 1 && !allowed(cur + 1)) { $('#next').disabled = true; $('#next').textContent = '🔒 先生の合図を待とう'; }
   strip.querySelectorAll('button[data-i]').forEach((b) => {
-    const i = +b.dataset.i; b.classList.toggle('lock', !allowed(i));
+    const i = +b.dataset.i; b.classList.toggle('lock', !allowed(i) || !!(SENSEI && live.code && !live.all && i > live.open));
     let c = b.querySelector('b.cnt'); const n = SENSEI && live.stat && live.stat.at ? (live.stat.at[i] || 0) : 0;
     if (n) { if (!c) { c = document.createElement('b'); c.className = 'cnt'; b.appendChild(c); } c.textContent = n; } else if (c) c.remove();
   });
   const lb = $('#lbadge');
-  if (LIVE && live.code) { lb.hidden = false; lb.classList.toggle('wait', !live.all); lb.textContent = SENSEI ? live.cls + '組　コード ' + live.code : live.cls + '組' + (live.all ? '　全部ひらいています（復習）' : '　🔒 先生がひらいた駅まで進めます'); } else lb.hidden = true;
+  if (LIVE && live.code) { lb.hidden = false; lb.classList.toggle('wait', !live.all); lb.textContent = SENSEI ? live.cls + '組　' + live.code + '　参加' + (live.stat ? live.stat.n : 0) + '人・' + (live.all ? '全部ひらいた' : (live.open + 1) + '駅目までひらいた') : live.cls + '組' + (live.all ? '　全部ひらいています（復習）' : '　🔒 先生がひらいた駅まで進めます'); } else lb.hidden = true;
+  tNavUI();
 }
 function voteHTML() {
   const v = saved.vote.v;
@@ -1241,7 +1249,7 @@ function go(i) {
   strip.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
 })();
 $('#prev').addEventListener('click', () => go(cur - 1));
-$('#next').addEventListener('click', () => go(cur + 1));
+$('#next').addEventListener('click', () => { const n = cur + 1; go(n); if (LIVE && SENSEI && live.code && !live.all && n < STOPS.length && n > live.open) teacherSet({ open: n, all: false }); });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#bigd') && !$('#bigd').hidden) { closeBig(); return; }
   if (e.target.closest && e.target.closest('input,textarea,select')) return;
@@ -1390,7 +1398,7 @@ function poll() {
   const next = () => { pollT = setTimeout(poll, 3500 + Math.random() * 1500); };
   if (SENSEI) {
     if (!live.code) return;
-    call('tourStat', { code: live.code, key: live.key }).then((r) => { live.stat = r; liveCache = { r1: r.votes || [0, 0, 0, 0, 0] }; applyState(r); teacherRender(); renderLive(); }).catch(() => { const t = $('#tst'); if (t) t.textContent = 'つながりません。少し待つと、もう一度ためします。'; }).finally(next);
+    call('tourStat', { code: live.code, key: live.key }).then((r) => { live.stat = r; liveCache = { r1: r.votes || [0, 0, 0, 0, 0] }; applyState(r); teacherRender(); renderLive(); }).catch(() => { const t = $('#tst'); if (t) t.textContent = 'つながりません。少し待つと、もう一度ためします。'; const lb = $('#lbadge'); if (lb && live.code) lb.textContent = live.cls + '組　' + live.code + '　⚠ つながりません（自動でためし直します）'; }).finally(next);
   } else {
     call('tourPoll', { code: live.code, id: vid(), at: cur }).then(applyState).catch(() => { /* try again soon */ }).finally(next);
   }
@@ -1402,14 +1410,25 @@ function teacherRender() {
     const old = (saved.tcodes || []).slice(-6).reverse();
     el.innerHTML = '<p class="th">組をえらんで、クラスコードを発行</p><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-newcode="' + c + '">' + c + '組</button>').join('') + '</div>' +
       (old.length ? '<p class="old">前のコードを使う：' + old.map((x) => '<button type="button" data-oldcode="' + esc(x.code) + '">' + esc(x.cls) + '組 ' + esc(x.code) + '</button>').join('') + '</p>' : '') + '<p class="tst" id="tst"></p>';
-    return;
+    tNavUI(); return;
   }
   const st = live.stat, n = st ? st.n : 0;
-  el.innerHTML = '<p class="th"><span>' + esc(live.cls) + '組</span><big>' + esc(live.code) + '</big><span>参加 ' + n + '人・ひらいた駅：' + (live.all ? '全部' : (live.open + 1) + '駅目まで') + '</span></p>' +
-    '<div class="tb"><button type="button" class="pri" data-tc="here">この駅までひらく</button><button type="button" class="pri" data-tc="next">次へ進めてひらく ▶</button>' +
-    '<button type="button" data-tc="all" aria-pressed="' + live.all + '">' + (live.all ? '全部ひらいています（復習）' : '全部ひらく（復習）') + '</button><button type="button" data-tc="big">コードを大きく映す</button></div>' +
-    '<p class="tst" id="tst">駅の上の数字＝その駅にいる人数。<button type="button" data-tc="other" style="min-height:28px;border-width:1px;font-size:12px">別の組のコード</button></p>';
+  el.innerHTML = '<p class="th"><span>' + esc(live.cls) + '組</span><big>' + esc(live.code) + '</big><button type="button" class="tx" data-tc="close" aria-label="メニューをとじる">×</button><span style="flex-basis:100%">参加 ' + n + '人・ひらいた駅：' + (live.all ? '全部' : (live.open + 1) + '駅目まで') + '</span></p>' +
+    '<div class="tb"><button type="button" data-tc="here">いまの駅までひらく（この先は🔒にもどす）</button>' +
+    '<button type="button" data-tc="all" aria-pressed="' + live.all + '">' + (live.all ? '全部ひらいています（復習）' : '全部ひらく（復習）') + '</button><button type="button" data-tc="big">コードを大きく映す</button><button type="button" data-tc="other">別の組のコードにする</button></div>' +
+    '<p class="tst" id="tst">駅の上の数字＝その駅にいる人数。「次へ」をおすと、次の駅も生徒にひらきます。</p>';
+  tNavUI();
 }
+function tNavUI() {
+  const nb = $('#next'), ob = $('#tOpen'), mb = $('#tMore'); if (!mb) return;
+  const on = !!(LIVE && SENSEI); mb.hidden = !on; if (!on) { ob.hidden = true; return; }
+  const has = !!live.code, n = cur + 1, el = $('#tctl');
+  mb.setAttribute('aria-expanded', String(!!el && !el.hidden));
+  ob.hidden = !(has && !live.all && cur > live.open);
+  nb.classList.remove('topen');
+  if (has && !live.all && n < STOPS.length && n > live.open) { nb.innerHTML = '次へ：' + esc(STOPS[n].short) + ' ▶<small>生徒にもひらく</small>'; nb.classList.add('topen'); }
+}
+function tMenu(open) { const el = $('#tctl'); if (!el) return; el.hidden = !open; tNavUI(); }
 function teacherSet(patch) {
   return call('tourSet', Object.assign({ code: live.code, key: live.key }, patch)).then((r) => { applyState(r); teacherRender(); SFX.pop(); }).catch(() => { toast('つながりません。もう一度おしてください'); SFX.ng(); });
 }
@@ -1420,17 +1439,20 @@ function codeBig() {
 }
 if (LIVE) {
   document.addEventListener('click', (e) => {
+    const tc = $('#tctl');
+    if (tc && !tc.hidden && live.code && e.target.closest && !e.target.closest('#tctl') && !e.target.closest('#tMore')) tMenu(false);
     const b = e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.dataset.tc === 'more') { tMenu($('#tctl').hidden); return; }
+    if (b.dataset.tc === 'close') { tMenu(false); return; }
     if (b.dataset.cbclose) { $('#codeBig').hidden = true; return; }
-    if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
-    if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); poll(); } return; }
-    if (b.dataset.tc === 'here') { teacherSet({ open: cur, all: false }); return; }
-    if (b.dataset.tc === 'next') { const n = Math.min(STOPS.length - 1, cur + 1); go(n); teacherSet({ open: n, all: false }); return; }
-    if (b.dataset.tc === 'all') { teacherSet({ all: !live.all }); return; }
-    if (b.dataset.tc === 'big') { codeBig(); return; }
-    if (b.dataset.tc === 'other') { clearTimeout(pollT); live.code = ''; live.key = ''; live.stat = null; refreshNav(); teacherRender(); return; }
+    if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); tMenu(false); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
+    if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); tMenu(false); poll(); } return; }
+    if (b.dataset.tc === 'here') { tMenu(false); teacherSet({ open: cur, all: false }); return; }
+    if (b.dataset.tc === 'all') { tMenu(false); teacherSet({ all: !live.all }); return; }
+    if (b.dataset.tc === 'big') { tMenu(false); codeBig(); return; }
+    if (b.dataset.tc === 'other') { clearTimeout(pollT); live.code = ''; live.key = ''; live.stat = null; refreshNav(); teacherRender(); tMenu(true); return; }
   });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#codeBig') && !$('#codeBig').hidden) $('#codeBig').hidden = true; });
+  window.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('#codeBig') && !$('#codeBig').hidden) { $('#codeBig').hidden = true; return; } if (live.code && !$('#tctl').hidden) tMenu(false); });
 }
 window.TOUR = { go, STOPS, cam, goal, get cur() { return cur; }, live };
 requestAnimationFrame(frame);

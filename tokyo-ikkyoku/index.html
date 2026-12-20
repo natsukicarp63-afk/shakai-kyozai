@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>東京一極集中 3Dツアー</title>
-<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。インドネシアの地図とジャカルタの地盤沈下の断面模型から始まり、これまでの関東の学習をクイズでふりかえって＋／－表をつくり、東京への集中が得か損かを判断して、ゆさぶりと韓国の例を経てまとめる。駅をたどる路線図のように進む。">
+<meta name="claude:search" content="中学校の社会科で使う、東京一極集中を3Dで見るツアー。日本地図の都道府県が人口に合わせて立ち上がり、東京23区の街の模型では通勤の流れやビル、ランドマークが見られる。インドネシアの地図とジャカルタの地盤沈下の断面模型と、昔の東京の地盤沈下から始まり、これまでの関東の学習をクイズでふりかえって＋／－表をつくり、東京への集中が得か損かを判断して、ノートにまとめる。駅をたどる路線図のように進む。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -549,17 +549,22 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
 .segm button.lock i { border-style: dashed; background: #fff; opacity: .5; }
 .segm button.lock::after { content: "🔒"; position: absolute; top: -9px; left: calc(50% + 6px); font-size: 11px; }
 .segm button b.cnt { position: absolute; top: -13px; left: calc(50% + 6px); min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
-.tctl { padding: 10px 16px 4px; border-top: 1px solid var(--rule); background: #fff7e8; }
+.tctl { position: absolute; right: 14px; bottom: 84px; z-index: 30; width: min(330px, calc(100% - 28px)); padding: 12px 14px 6px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 0 14px 36px rgba(27, 36, 48, .28); }
 .tctl .th { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; font-size: 14px; font-weight: 700; }
 .tctl .th big { font-size: 22px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
 .tctl .th span { color: var(--soft); font-weight: 400; }
-.tctl .tb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.tctl .th .tx { margin-left: auto; min-width: 34px; min-height: 30px; padding: 0; border-width: 1px; font-size: 16px; }
+.tctl .tb { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 6px; }
 .tctl button { min-height: 40px; padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 13.5px; }
-.tctl button.pri { background: var(--l3); border-color: var(--l3); color: #fff; }
 .tctl button[aria-pressed="true"] { background: #2e7d32; border-color: #2e7d32; color: #fff; }
 .tctl .cls { margin-bottom: 6px; } .tctl .cls button { min-width: 0; min-height: 38px; color: var(--ink); border: 2px solid var(--ink); }
 .tctl .old { margin: 0 0 6px; font-size: 12.5px; } .tctl .old button { min-height: 32px; margin: 0 4px 4px 0; font-size: 12.5px; border-width: 1px; }
 .tctl .tst { margin: 0 0 6px; font-size: 12px; color: var(--soft); }
+.pager .tk { min-width: 46px; padding: 6px 10px; font-size: 13px; }
+.pager #tOpen { border-color: var(--l3); color: #8a5200; }
+.pager #tMore[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.pager #next.topen { background: var(--l3); border-color: var(--l3); }
+.pager #next small { display: block; font-size: 11px; font-weight: 400; opacity: .9; }
 .jd { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(15, 26, 38, .55); }
 .jd[hidden] { display: none !important; }
 .jd form, .jd .jin { width: min(460px, 100%); padding: 28px 26px 22px; background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(27, 36, 48, .3); border-top: 8px solid var(--l2); }
@@ -605,6 +610,8 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
     <div class="pager">
       <button type="button" id="prev" aria-label="前の駅へ">←</button>
       <button type="button" id="next">次へ →</button>
+      <button type="button" class="tk" id="tOpen" data-tc="here" title="いまの駅まで、生徒にひらく" hidden>🔓 ここまで</button>
+      <button type="button" class="tk" id="tMore" data-tc="more" aria-label="先生用メニュー" aria-expanded="false" title="先生用メニュー（全部ひらく・コード・別の組）" hidden>…</button>
     </div>
   </aside>
 </div>
@@ -677,7 +684,7 @@ const change = (i) => POP[2020][i] / POP[1960][i] - 1;
 const DOWN = POP[2020].filter((v, i) => v < POP[1960][i]).length;
 
 /* ---------- the tour ---------- */
-const LINES = { s: { name: '導入', c: '#5b6470', hex: '#5b6470' }, a: { name: 'ふりかえる（これまでの関東）', c: 'var(--l1)', hex: '#e60012' }, b: { name: '判断する', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'ゆさぶる・まとめる', c: 'var(--l3)', hex: '#e08a00' } };
+const LINES = { s: { name: '導入', c: '#5b6470', hex: '#5b6470' }, a: { name: 'ふりかえる（これまでの関東）', c: 'var(--l1)', hex: '#e60012' }, b: { name: '判断する', c: 'var(--l2)', hex: '#0079c2' }, c: { name: 'まとめる', c: 'var(--l3)', hex: '#e08a00' } };
 const sw = (c, t) => '<li><span class="sw" style="background:' + c + '"></span>' + t + '</li>';
 const SHARES = [
   { k: 'pop', t: '人口', v: 0.111, src: '2020年 国勢調査' },
@@ -697,7 +704,7 @@ const STOPS = [
     quiz: { q: '1年で学んだインドネシア。首都をジャカルタから別の島へ移すことにしたのは、なぜ？', ch: ['人が集まりすぎた（過密）。地盤沈下も進んだ', '人口が減って、まちがさびれた', '寒くて雪が多く、冬にくらしにくい', '海から遠く、貿易がしにくい'], a: 0, hint: 'ジャカルタは、世界でもとくに速く沈んでいる大都市の一つ。' },
     pre: { focus: 'idn', move: false },
     asia: { focus: 'idn', move: true },
-    body: '<div class="two"><div><b>過密</b><p>ジャカルタの都市圏には約3000万人。ジャワ島に国の人口の半分以上が集まり、渋滞がひどい。</p></div><div><b>自然の危うさ</b><p>地下水のくみ上げすぎで、地面が最大で年に約15cm沈む。市の約40%は海面より低い。</p></div></div><p>新しい首都は、カリマンタン島の<b class="k">ヌサンタラ</b>。ジャカルタから直線で約1200km。2028年に「政治の首都」として動かす方針ですが、正式な首都はまだジャカルタです（2026年）。</p>',
+    body: '<div class="two"><div><b>過密</b><p>ジャカルタの都市圏には約3000万人。ジャワ島に国の人口の半分以上が集まり、渋滞がひどい。</p></div><div><b>自然の危うさ</b><p>地下水のくみ上げすぎで、地面が最大で年に約15cm沈む。市の約40%は海面より低い。</p></div></div><p class="ask" style="margin-top:0">どちらも、もとは「一か所に集まりすぎた」こと。人が多いぶん、地下水をたくさんくみ上げて、地面が沈んだ。</p><p>新しい首都は、カリマンタン島の<b class="k">ヌサンタラ</b>。ジャカルタから直線で約1200km。2028年に「政治の首都」として動かす方針ですが、正式な首都はまだジャカルタです（2026年）。</p>',
     after: '<p class="hint">右上のボタンで、ふりがな・文字の大きさ・効果音を切りかえられます。地図が重いときは「動きを軽く」をおそう。</p>'
   },
   {
@@ -705,13 +712,27 @@ const STOPS = [
     cam: { t: [-1.2, -1.0, 0], r: 33, th: 1.28, ph: 1.15 }, labels: ['sink'], controls: 'sink',
     sink: {},
     body: '<p>ジャカルタでは、地下水をくみ上げすぎたことで、地面が<b class="k">最大で年に約15cm</b>沈んでいるところがあります。年を進めて、海岸のまちの断面を見てみよう。</p>',
-    after: '<p class="hint">イメージです。最初の地面の高さ（海面から+1.5m）や堤防の高さは、わかりやすくするために決めた値です。1年に15cmのまま沈み続けると考えて動かしています。</p>'
+    after: '<p class="hint">イメージです。最初の地面の高さ（海面から+1.5m）や堤防の高さは、わかりやすくするために決めた値です。1年に15cmのまま沈み続けると考えて動かしています。</p><p class="ws"><span>次の駅：じつは東京でも、同じことが起きていた？</span></p>'
   },
   {
-    id: 'kadai', line: 's', short: '東京は？', scene: 'japan', title: '東京にも「過密」と「自然の危うさ」はある？',
+    id: 'koto', line: 's', short: '東京も沈んだ', scene: 'city', title: '答え：約4.5m。東京も、地下水のくみ上げすぎで沈んだ',
+    cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
+    quiz: { q: 'じつは東京でも、地面が沈んだことがある。東京湾に近い江東区南砂。1918年から、地面は何m沈んだ？', ch: ['約45cm', '約1.5m', '約4.5m', '約15m'], a: 2, hint: '学校の1階から、2階のゆかよりも高いくらい。' },
+    pre: { overview: true },
+    city: { overview: true },
+    body: '<p>ジャカルタと同じ理由です。東京の東側（江東区など）に工場や建物が集まり、<b class="k">地下水をくみ上げすぎた</b>ため、地面が沈みました。</p>' +
+      '<p>そこで1960年代から、法律や都の条例で地下水のくみ上げを規制しました。1970年代の半ばから、沈むのはほぼ止まっています。</p>',
+    stats: () => [['約4.5m', '江東区南砂で沈んだ深さ（1918年から）'], ['約20%', '満潮のとき、海面より低い土地（23区の面積のうち）'], ['1960年代〜', '地下水のくみ上げを規制'], ['ほぼ止まった', '1970年代の半ばから']],
+    after: '<p class="hint">資料：江東区「地盤沈下」、環境省「関東平野南部 地盤環境情報（東京都）」。</p>'
+  },
+  {
+    id: 'kadai', line: 's', short: '東京は？', scene: 'japan', title: 'インドネシアは「移す」を選んだ。東京は？',
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
     japan: { mode: 'pop', yr: 2020, color: 'ken' },
-    body: '<p>地図の高さは都道府県の人口です。赤い1都3県（東京圏）の面積は日本の約3.6%なのに、人口の<b class="k">約3割</b>が住んでいます。そして東京では、首都直下地震が心配されています。</p>' + ASK + '<p class="hint">得＝便利・もうかる。損＝混む・あぶない・地方から人が減る。この意味で考えよう。</p>',
+    body: '<p>地図の高さは都道府県の人口です。赤い1都3県（東京圏）の面積は日本の約3.6%なのに、人口の<b class="k">約3割</b>が住んでいます。</p>' +
+      '<div class="two"><div><b>ジャカルタ</b><p>都市圏に約3000万人</p><p>地面はいまも沈む（最大で年に約15cm）</p><p>→ 首都を移す</p></div>' +
+      '<div><b>東京</b><p>東京圏に約3700万人</p><p>沈むのは止めた。でも首都直下地震が心配</p><p>→ ？</p></div></div>' +
+      '<p>同じように一か所に集まった東京。集まっていることは、日本にとって得なのか、損なのか。これまでの関東の学習をふりかえって考えよう。</p>' + ASK + '<p class="hint">得＝便利・もうかる。損＝混む・あぶない・地方から人が減る。この意味で考えよう。</p>',
     ws: 'ワークシートの「今日の問い」を確かめよう'
   },
   {
@@ -771,55 +792,18 @@ const STOPS = [
     ws: 'ワークシート１の表に書こう（10分）'
   },
   {
-    id: 'hantei', line: 'b', short: '1回目の判断', scene: 'japan', title: '数直線で、1回目の判断をしよう',
-    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
-    japan: { mode: 'pop', yr: 2020, color: 'ken' }, screen: 'vote', dist: 1,
-    body: ASK + '<p>表を見なおして、得と損のどちらが大きいと思うか決めよう。右の数直線から1つえらんで「送る」。まわりは見ないで、自分で決めよう。</p>',
-    ws: 'ワークシート２の数直線に○をつけよう。理由は書かずに、となりの人に話そう',
-    after: '<p class="hint">話すときの話型：根拠は、プリント（　）で学んだ（　　）。</p>'
-  },
-  {
     id: 'genin', line: 'b', short: '原因', scene: 'city', title: '得も損も、もとをたどると同じ',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
     city: { overview: true }, screen: 'genin',
     body: '<p>得の理由と損の理由を、資料をもとに「それは、なぜ起きる？」とたどってみよう。右の「次へ」を押すと、1つずつ出てきます。</p><p class="hint">ここは書かなくてよい。聞いて、見て、考えよう。</p>'
   },
   {
-    id: 'jishin', line: 'c', short: '地震', scene: 'city', title: 'その「得」は、全部一か所にある。首都直下地震が起きたら？',
-    cam: { t: [0.5, 0, 0], r: 22, th: 1.2, ph: 0.9 }, labels: ['quake'],
-    city: { quake: true },
-    body: '<p class="tag">学級の判断が「得」に多いとき</p><p>国は、首都の真下で起きる<b class="k">首都直下地震</b>が、30年以内に70%くらいの確率で起こると考えています。下は、2025年12月に国が出した被害の想定です。</p>',
-    stats: () => [['約1.8万人', '亡くなる人（最大）'], ['約40万棟', '全壊・焼失する建物（最大）'], ['約83兆円', '経済の被害'], ['70%程度', '30年以内に起こる確率']],
-    yusaburi: ['建物がこわれなくても、電気や交通が止まったら、国の仕事や会社はどうなる？', '「得」が大きいほど、止まったときの「損」はどうなる？'],
-    ws: '班で話そう（書かなくてよい）',
-    after: '<p class="hint">赤い波は地震のイメージです。想定は「都心南部直下地震」（内閣府 令和8年版 防災白書）より。</p>'
-  },
-  {
-    id: 'bunsan', line: 'c', short: '分けたら', scene: 'japan', title: '全部分けてしまったら、便利さはどうなる？',
-    cam: { t: [0.4, 0, 1.0], r: 29, th: 1.44, ph: 0.7 }, labels: ['policy'],
-    japan: { mode: 'low', color: 'tokyo', flows: 'spread' },
-    body: '<p class="tag">学級の判断が「損」に多いとき</p><p>東京に集まっている役所や会社を、全国に分けてしまったとしたら。地図の光は、そのイメージです。</p>',
-    yusaburi: ['会社どうしが近いから生まれていた便利さは、どうなる？', '分けたら、東京に住む人、地方に住む人、それぞれにとってどう変わる？'],
-    ws: '班で話そう（書かなくてよい）'
-  },
-  {
-    id: 'sekai', line: 'c', short: '世界', scene: 'asia', title: 'インドネシアは首都ごと移す。韓国は役所を移した。日本はどうする？',
-    controls: 'world',
-    views: {
-      kor: { cam: { t: [9.6, 0, -21.0], r: 15, th: 1.5, ph: 0.8 }, labels: ['korBase', 'korMove', 'cKor'], asia: { focus: 'kor', move: true } },
-      idn: { cam: { t: [-5.2, 0, 18.4], r: 36, th: 1.5, ph: 0.8 }, labels: ['idnBase', 'idnMove', 'cIdn'], asia: { focus: 'idn', move: true } }
-    },
-    cam: { t: [9.6, 0, -21.0], r: 15, th: 1.5, ph: 0.8 }, labels: ['korBase', 'korMove', 'cKor'], asia: { focus: 'kor', move: true },
-    body: '<div class="two"><div><b>インドネシア：首都ごと移す</b><p>ジャカルタからヌサンタラへ（直線で約1200km）。2019年に計画を決め、建設中。正式な首都は、まだジャカルタ。</p></div><div><b>韓国：役所を移した</b><p>首都圏に人口の約半分（約51%）。ソウルの南、約120kmの<b class="k">世宗市</b>へ、2012〜2021年に省庁の多く（公務員約1万4700人）が移った。国会などはソウルに残り、行き来の負担が指摘されている。</p></div></div><p>韓国は2026年10月、外交部や国防部など44の機関・約1万人を、2031年ごろまでにさらに世宗へ移す方針を決めました。国会の世宗議事堂も2033年の完成を予定しています。</p>',
-    yusaburi: ['一か所に集まっていることで困らないためには、どうしておけばよいだろう？（班で）'],
-    ws: '班で話そう（書かなくてよい）。プリントの資料３も見よう'
-  },
-  {
-    id: 'nikai', line: 'c', short: '2回目の判断', scene: 'city', title: 'もう一度、判断しよう',
+    id: 'hantei', line: 'b', short: '判断', scene: 'city', title: '数直線で、判断しよう',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
-    city: { overview: true }, screen: 'vote', dist: 2,
-    body: ASK + '<p>ゆさぶりのあと、あなたの考えは動いた？ 右の数直線から、いまの考えを1つえらんで送ろう。</p>',
-    ws: 'ワークシート４の数直線に○をつけよう（1回目と色を変えるか◎で）'
+    city: { overview: true }, screen: 'vote', dist: 1,
+    body: ASK + '<p>インドネシアは「損が大きい」と考えて、首都を移すことにした。東京はどうだろう。表と、いまの解説をもとに、得と損のどちらが大きいと思うか決めよう。右の数直線から1つえらんで「送る」。まわりは見ないで、自分で決めよう。</p>',
+    ws: 'ワークシート２の数直線に○をつけよう',
+    after: '<p class="hint">このあと、理由をノートに書きます（◇１）。</p>'
   },
   {
     id: 'matome', line: 'c', short: 'まとめ', scene: 'city', title: '話型を使って、自分の考えを書こう',
@@ -834,6 +818,7 @@ const STOPS = [
       '<li><a href="https://www.toukei.metro.tokyo.lg.jp/tyukanj/2020/tj20gaiyou.pdf">東京都「東京都の昼間人口（令和2年）」</a></li>' +
       '<li><a href="https://www.toukei.metro.tokyo.lg.jp/ecensus/kzsensuska/2021/ka21tfpress.pdf">東京都「令和3年経済センサス-活動調査 結果」</a></li>' +
       '<li><a href="https://prtimes.jp/main/html/rd/p/000000014.000165558.html">Compalyze「上場企業の本社はどこにあるか」（2026年7月）</a></li>' +
+      '<li><a href="https://www.city.koto.lg.jp/380303/machizukuri/sekatsu/dojoosen/7332.html">江東区「地盤沈下」</a>／<a href="https://www.env.go.jp/water/jiban/directory/13kantouminami.html">環境省「関東平野南部 地盤環境情報（東京都）」</a></li>' +
       '<li><a href="https://www.bousai.go.jp/kaigirep/hakusho/r08/honbun/t1_2s_02_02.html">内閣府「令和8年版 防災白書」首都直下地震の被害想定</a></li>' +
       '<li><a href="https://www.bousai.go.jp/jishin/syuto/higaisotei/pdf/r7sankou.pdf">内閣府 首都直下地震の被害想定 参考資料（30年以内70%程度：地震調査研究推進本部の評価）</a></li>' +
       '<li><a href="https://www.businessinsider.jp/article/286431/">Business Insider Japan「世界最速で沈む巨大都市ジャカルタを離れ…」</a>／<a href="https://www.indonesiasoken.com/news/update-on-the-planned-relocation-of-the-indonesian-capital-objectives-plans-and-economic-benefits/">インドネシア総合研究所「首都移転の進捗」</a></li>' +
@@ -885,16 +870,17 @@ function refreshNav() {
   $('#next').textContent = cur === STOPS.length - 1 ? '終点' : '次へ：' + STOPS[cur + 1].short + ' →';
   if (cur < STOPS.length - 1 && !allowed(cur + 1)) { $('#next').disabled = true; $('#next').textContent = '🔒 先生の合図を待とう'; }
   strip.querySelectorAll('button[data-i]').forEach((b) => {
-    const i = +b.dataset.i; b.classList.toggle('lock', !allowed(i));
+    const i = +b.dataset.i; b.classList.toggle('lock', !allowed(i) || !!(SENSEI && live.code && !live.all && i > live.open));
     let c = b.querySelector('b.cnt'); const n = SENSEI && live.stat && live.stat.at ? (live.stat.at[i] || 0) : 0;
     if (n) { if (!c) { c = document.createElement('b'); c.className = 'cnt'; b.appendChild(c); } c.textContent = n; } else if (c) c.remove();
   });
   const lb = $('#lbadge');
-  if (LIVE && live.code) { lb.hidden = false; lb.classList.toggle('wait', !live.all); lb.textContent = SENSEI ? live.cls + '組　コード ' + live.code : live.cls + '組' + (live.all ? '　全部ひらいています（復習）' : '　🔒 先生がひらいた駅まで進めます'); } else lb.hidden = true;
+  if (LIVE && live.code) { lb.hidden = false; lb.classList.toggle('wait', !live.all); lb.textContent = SENSEI ? live.cls + '組　' + live.code + '　参加' + (live.stat ? live.stat.n : 0) + '人・' + (live.all ? '全部ひらいた' : (live.open + 1) + '駅目までひらいた') : live.cls + '組' + (live.all ? '　全部ひらいています（復習）' : '　🔒 先生がひらいた駅まで進めます'); } else lb.hidden = true;
+  tNavUI();
 }
 function voteHTML(round) {
   const v = (saved.vote || {})['r' + round], cls = saved.cls;
-  return '<div class="vote" data-round="' + round + '"><p class="vh"><span class="vb">' + round + '回目</span><span>数直線で、あなたの判断を送ろう</span></p>' +
+  return '<div class="vote" data-round="' + round + '"><p class="vh"><span class="vb">判断</span><span>数直線で、あなたの判断を送ろう</span></p>' +
     (LIVE ? '' : '<div class="vrow"><span class="vl">組</span><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === cls) + '">' + c + '組</button>').join('') + '</div></div>') +
     '<div class="nl" role="group" aria-label="数直線（1 得 から 5 損）"><div class="nlbar"></div>' + OPS.map((t, i) => '<button type="button" data-nv="' + (i + 1) + '" aria-pressed="' + (v === i + 1) + '" style="--nc:' + ['#e23b4e', '#f08a8f', '#9aa3ad', '#8db7e6', '#3c7fd0'][i] + '"><i>' + (i + 1) + '</i><span>' + t + '</span></button>').join('') + '</div>' +
     '<div class="nlends"><span>得</span><span>損</span></div>' +
@@ -923,14 +909,14 @@ function sendVote() {
 }
 function teacherHTML(round) {
   const cls = saved.cls;
-  if (LIVE) return '<div class="tbox"><p class="tt">先生用　' + round + '回目の分布（' + esc(live.cls) + '組・コード ' + esc(live.code) + '）</p><div class="tbtn"><button type="button" id="bigOn">大きく映す</button></div><p class="lvst">4秒ごとに自動で更新します。ゆさぶりの駅へのボタンをおすと、その駅もひらきます。</p></div>' + liveHTML(round, true);
-  return '<div class="tbox"><p class="tt">先生用　' + round + '回目の分布</p><div class="vrow"><span class="vl">組</span><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === cls) + '">' + c + '組</button>').join('') + '</div></div>' +
+  if (LIVE) return '<div class="tbox"><p class="tt">先生用　みんなの分布（' + esc(live.cls) + '組・コード ' + esc(live.code) + '）</p><div class="tbtn"><button type="button" id="bigOn">大きく映す</button></div><p class="lvst">4秒ごとに自動で更新します。</p></div>' + liveHTML(round, true);
+  return '<div class="tbox"><p class="tt">先生用　みんなの分布</p><div class="vrow"><span class="vl">組</span><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === cls) + '">' + c + '組</button>').join('') + '</div></div>' +
     '<div class="tbtn"><a id="viewA" class="tlink" data-round="' + round + '" href="' + esc(viewLink(round)) + '" target="_blank" rel="noopener">分布を映す（集計ページ）</a><button type="button" id="bigOn">手入力を大きく映す</button></div>' +
-    '<p class="lvst">「分布を映す」で、学校のApps Scriptのページが新しいタブで開きます（組をえらぶと4秒ごとに更新。2回目は1回目のうすい棒と「考えが動いた人」も出ます）。学校のアカウントだけでログインしたブラウザで開いてください。</p></div>' +
-    '<details class="manual" open><summary>送れないとき：指で1〜5を出させて、人数を手で入れる（得と損の多い方で、ゆさぶりの駅を案内）</summary>' + distHTML(round) + '</details>';
+    '<p class="lvst">「分布を映す」で、学校のApps Scriptのページが新しいタブで開きます（組をえらぶと4秒ごとに更新）。学校のアカウントだけでログインしたブラウザで開いてください。</p></div>' +
+    '<details class="manual" open><summary>送れないとき：指で1〜5を出させて、人数を手で入れる</summary>' + distHTML(round) + '</details>';
 }
 function liveHTML(round, open) {
-  return '<div class="dist live" data-round="' + round + '"><div class="dh"><b>みんなの分布（' + round + '回目）<small id="lvCls"></small></b>' + (open ? '' : '<button type="button" class="lvb" id="lvOn">分布を見る</button>') + '</div><div id="lvBody"' + (open ? '' : ' hidden') + '>' +
+  return '<div class="dist live" data-round="' + round + '"><div class="dh"><b>みんなの分布<small id="lvCls"></small></b>' + (open ? '' : '<button type="button" class="lvb" id="lvOn">分布を見る</button>') + '</div><div id="lvBody"' + (open ? '' : ' hidden') + '>' +
     OPS.map((t, i) => '<div class="drow lrow"><span class="dl">' + (i + 1) + '　' + t + '</span><span class="dt"><span class="dg" id="lg' + i + '"></span><span class="df" id="lf' + i + '" style="background:' + ['#e23b4e', '#f08a8f', '#c9cfd6', '#8db7e6', '#3c7fd0'][i] + '"></span></span><b class="dn" id="ln' + i + '">0</b></div>').join('') +
     '<p class="dsum" id="lvSum"></p><p class="lvst" id="lvSt"></p></div></div>';
 }
@@ -961,7 +947,7 @@ function renderLive() {
   if (!d || !n) { el.textContent = 'まだだれも送っていません。'; return; }
   if (round === 1) {
     const t = tok(a), l = son(a);
-    el.innerHTML = n + '人が送信　得の側 ' + t + '人／まん中 ' + a[2] + '人／損の側 ' + l + '人<br>' + (t > l ? '得の側が多い → ゆさぶりは「地震」へ<br><button type="button" data-go="jishin">「地震」の駅へ</button>' : l > t ? '損の側が多い → ゆさぶりは「分けたら」へ<br><button type="button" data-go="bunsan">「分けたら」の駅へ</button>' : '得と損が同じくらい。どちらのゆさぶりでもよい');
+    el.innerHTML = n + '人が送信　得の側 ' + t + '人／まん中 ' + a[2] + '人／損の側 ' + l + '人<br>' + (t > l ? '得の側が多い' : l > t ? '損の側が多い' : '得と損が同じくらい') + '。理由を何人かに聞いてみよう';
   } else {
     const m = d.mv || [[0, 0, 0], [0, 0, 0], [0, 0, 0]], moved = m[0][1] + m[0][2] + m[1][0] + m[1][2] + m[2][0] + m[2][1];
     el.innerHTML = n + '人が送信（うすい棒は1回目）<br>得の側 ' + tok(g) + '→' + tok(a) + '人／まん中 ' + g[2] + '→' + a[2] + '人／損の側 ' + son(g) + '→' + son(a) + '人<br><b>考えが動いた人：' + moved + '人</b>（得→損 ' + m[0][2] + '人、損→得 ' + m[2][0] + '人、まん中へ ' + (m[0][1] + m[2][1]) + '人、まん中から ' + (m[1][0] + m[1][2]) + '人）';
@@ -974,10 +960,8 @@ function wsMini(page, hl) {
   let h = '<div class="wm"><p class="wm-cap">プリント㉕　' + page + 'ページ目</p><div class="wm-page"><div class="wm-head"></div>';
   if (page === 1) h += '<div class="wm-q">東京への集中は、日本にとって得か損か</div>' +
     B('s1', 'wm-tab', '<b>１　＋／－表</b><span class="wm-rows"><i></i><i></i><i></i></span>') +
-    B('r1', 'wm-chart', '<b>資料１</b><span class="wm-bars"><i style="width:18%"></i><i style="width:40%"></i><i style="width:45%"></i><i style="width:80%"></i><i style="width:95%"></i></span>') +
-    B('s2', 'wm-nl', '<b>２　1回目の判断</b><em>1　2　3　4　5</em>');
-  else h += B('s3', 'wm-yusa', '<b>３　ゆさぶり（話す）</b><span class="wm-bars"><i style="width:100%"></i><i style="width:100%"></i><i style="width:100%"></i></span>') +
-    B('s4', 'wm-nl', '<b>４　2回目の判断</b><em>1　2　3　4　5</em><span class="wm-ck">◇１はノートへ</span>');
+    B('r1', 'wm-chart', '<b>資料１</b><span class="wm-bars"><i style="width:18%"></i><i style="width:40%"></i><i style="width:45%"></i><i style="width:80%"></i><i style="width:95%"></i></span>');
+  else h += B('s2', 'wm-nl', '<b>２　判断とまとめ</b><em>1　2　3　4　5</em><span class="wm-ck">◇１はノートへ</span>');
   return h + '</div></div>';
 }
 function timerHTML(min) { return '<div class="sc-timer"><button type="button" class="tmb" data-timer="' + (min * 60) + '">タイマー ' + min + '分</button><output class="tmo"></output></div>'; }
@@ -1002,8 +986,8 @@ function scrHyou() {
     '</table></div></div>';
 }
 function scrVote(round) {
-  const head = '<div class="sc-vhead"><p class="sc-k">ワークシート' + (round === 1 ? '２' : '４') + '</p><h2 class="sc-h">' + round + '回目の判断' + (SENSEI ? '（先生用）' : '') + '</h2></div>';
-  return '<div class="sc-vgrid"><div class="sc-vmain">' + head + (SENSEI ? teacherHTML(round) : voteHTML(round)) + '</div><div class="sc-side sm">' + wsMini(round === 1 ? 1 : 2, round === 1 ? 's2' : 's4') + '</div></div>';
+  const head = '<div class="sc-vhead"><p class="sc-k">ワークシート２</p><h2 class="sc-h">判断' + (SENSEI ? '（先生用）' : '') + '</h2></div>';
+  return '<div class="sc-vgrid"><div class="sc-vmain">' + head + (SENSEI ? teacherHTML(round) : voteHTML(round)) + '</div><div class="sc-side sm">' + wsMini(2, 's2') + '</div></div>';
 }
 function scrGenin() {
   const bx = (n, t, src) => '<div class="gx-box st" data-st="' + n + '">' + t + (src ? '<small>' + src + '</small>' : '') + '</div>';
@@ -1012,7 +996,7 @@ function scrGenin() {
     '<div class="gx"><div class="gx-col p"><p class="gd-t">＋　得</p>' + bx(1, '新しい仕事やアイデアが生まれる', '資料：新しい発明の届け出の55%が東京都から（人口は約11%）') + ar(2, '↓ それは、なぜ？') + bx(2, '人や情報・会社が近くに集まり、仕事を回し合える', '資料：アニメの会社の分業。杉並区だけで149社') + '</div>' +
     '<div class="gx-col m"><p class="gd-t">－　損</p>' + bx(3, '毎朝の通勤ラッシュ。家賃や土地が高い', '資料：まわりの県から毎日約336万人が東京へ') + ar(4, '↓ それは、なぜ？') + bx(4, '仕事や学校が東京に集まり、みんなが東京へ通う', '資料：上場企業の本社の約55%が東京都') + '</div></div>' +
     ar(5, '↓　もとをたどると　↓', true) + '<div class="gx-box last st" data-st="5">人・会社・情報が、東京の一か所に集まっていること</div>' +
-    '<p class="gx-q st" data-st="5">便利さ（得）と困りごと（損）は、同じ原因から生まれている。だから、どちらか一方だけを取り出すことはむずかしい。</p>' +
+    '<p class="gx-q st" data-st="5">便利さ（得）と困りごと（損）は、同じ原因から生まれている。だから、どちらか一方だけを取り出すことはむずかしい。ジャカルタの地盤沈下も、昔の東京の地盤沈下も、もとは「集まりすぎ」だった。</p>' +
     '<div class="gx-ctl"><button type="button" class="sc-exb" data-gx="1">次へ</button><button type="button" class="sc-hb" data-gx="all">ぜんぶ見る</button><span class="gx-n" id="gxN">0 / 5</span></div></div>';
 }
 function scrAnime() { return '<div class="zk-in flat"><p class="sc-k">資料　プリント㉔「東京に集まる本社と情報」</p>' + animeBody(false) + '</div>'; }
@@ -1025,9 +1009,9 @@ function gxShow(n) {
 function scrKaku() {
   return '<div class="sc-grid"><div class="sc-side"><div class="wm"><p class="wm-cap">ノート</p><div class="nb-page"><span class="wm-here">ここに書く</span><b>◇１　東京への集中は、日本にとって得か損か</b><i></i><i></i><i></i><i></i><i></i><i></i></div></div>' + timerHTML(15) + '</div>' +
     '<div class="sc-main"><p class="sc-k">ノート（◇１）　今日いちばん大事な時間</p><h2 class="sc-h">話型を使って、ノートに書こう</h2>' +
-    '<div class="wk"><p>わたしは、東京への集中は（<b>得</b>・<b>損</b>）だと思う。</p><p>根拠は、プリント（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p>なぜなら、……。</p><p class="wk2">はじめは（　　）だったが、（　　　　）を知って……。</p></div>' +
-    '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">これまでのプリントの、具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">得と損の、両方にふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
-    (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">2回目の分布を大きく映す</button></p>' : '') + '</div></div>';
+    '<div class="wk"><p><b>①判断</b>　わたしは、東京への集中は（得・どちらかといえば得・どちらともいえない・どちらかといえば損・損）だと思う。</p><p><b>②根拠</b>　根拠は、プリント（<span class="bl">　　</span>）で学んだ（<span class="bl">　　　　　　</span>）。</p><p><b>③反対の面</b>　たしかに（得なら損の面、損なら得の面）もある。でも、……だから、やはり……。</p><p class="wk2"><b>④考えの変化</b>　はじめは（　　）だったが、（　　　　）を知って、考えが（動いた・動かなかった）。</p></div>' +
+    '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">プリントの具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">反対の面にもふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
+    (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">分布を大きく映す</button></p>' : '') + '</div></div>';
 }
 function renderScreen(s) {
   document.body.classList.toggle('scron', !!s.screen);
@@ -1075,8 +1059,9 @@ function renderBig() {
   const { round, a, g, mv, src } = bigData(), mx = Math.max(1, ...a, ...(g || [0]));
   const sum = (x) => x.reduce((p, q) => p + q, 0), n = sum(a), tok = (x) => x[0] + x[1], son = (x) => x[3] + x[4];
   const moved = mv ? mv[0][1] + mv[0][2] + mv[1][0] + mv[1][2] + mv[2][0] + mv[2][1] : null;
-  z.querySelector('.bg-h').textContent = (saved.cls ? saved.cls + '組　' : '') + round + '回目の判断（' + n + '人・' + src + '）';
+  z.querySelector('.bg-h').textContent = (saved.cls ? saved.cls + '組　' : '') + round + '判断（' + n + '人・' + src + '）';
   z.querySelector('.bg-bars').innerHTML = OPS.map((t, i) => '<div class="bg-row"><span class="bg-l">' + (i + 1) + '<small>' + t + '</small></span><span class="bg-t">' + (g ? '<i class="bg-g" style="width:' + (g[i] / mx * 100) + '%"></i>' : '') + '<i class="bg-f" style="width:' + (a[i] / mx * 100) + '%;background:' + ['#e23b4e', '#f08a8f', '#9aa3ad', '#8db7e6', '#3c7fd0'][i] + '"></i></span><b>' + a[i] + '</b></div>').join('');
+  const bn = z.querySelector('.bg-n'); if (bn) bn.hidden = !g;
   z.querySelector('.bg-s').innerHTML = !n ? 'まだだれも送っていません' : round === 1 ? '得の側 <b>' + tok(a) + '</b>人　まん中 <b>' + a[2] + '</b>人　損の側 <b>' + son(a) + '</b>人' :
     (g ? '得の側 ' + tok(g) + '→<b>' + tok(a) + '</b>人　まん中 ' + g[2] + '→<b>' + a[2] + '</b>人　損の側 ' + son(g) + '→<b>' + son(a) + '</b>人' : '') + (moved !== null ? '<span class="bg-m">考えが動いた人　<b>' + moved + '</b>人</span>' : '');
 }
@@ -1209,7 +1194,7 @@ let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {
 saved.op = saved.op || {}; saved.memo = saved.memo || {}; saved.essay = saved.essay || {}; saved.ui = saved.ui || {}; saved.pick = saved.pick || []; saved.cause = saved.cause || {}; saved.own = saved.own || [];
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* this browser keeps nothing; the page still works */ } };
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ESSAY = [['claim', 'わたしは、東京への集中は（得・損）だと思う。'], ['r1', '根拠は、プリント（　）で学んだ（　）。教科書のページも書こう'], ['r2', 'そう考えた理由（得と損の原因にもふれられると、なおよい）'], ['moved', 'ゆさぶりのあと、考えは動いた？ 動いた（動かなかった）理由']];
+const ESSAY = [['claim', 'わたしは、東京への集中は（得・損）だと思う。'], ['r1', '根拠は、プリント（　）で学んだ（　）。教科書のページも書こう'], ['r2', 'そう考えた理由（得と損の原因にもふれられると、なおよい）'], ['moved', 'はじめの考えから動いた？ 動いた（動かなかった）理由']];
 function opinionUI(key) {
   const o = saved.op[key] || {};
   let h = '<div class="op"><p class="opq">' + (key === 'pre' ? '東京への集中は、日本にとって得？ 損？（1回目）' : 'もう一度。東京への集中は、日本にとって得？ 損？（2回目）') + '</p><div class="scale" role="group" aria-label="考え">' +
@@ -1319,7 +1304,7 @@ function tmHTML() { return ''; }
 const distOf = (c) => { saved.dist = saved.dist || {}; if (!saved.dist[c]) saved.dist[c] = { r1: [0, 0, 0, 0, 0], r2: [0, 0, 0, 0, 0] }; return saved.dist[c]; };
 function distHTML(round) {
   const cls = saved.cls || '21';
-  return '<div class="dist" data-round="' + round + '"><div class="dh"><b>学級の分布（' + round + '回目）</b><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === cls) + '">' + c + '組</button>').join('') + '</div></div>' +
+  return '<div class="dist" data-round="' + round + '"><div class="dh"><b>学級の分布</b><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-cls="' + c + '" aria-pressed="' + (c === cls) + '">' + c + '組</button>').join('') + '</div></div>' +
     OPS.map((t, i) => '<div class="drow"><span class="dl">' + (i + 1) + '　' + t + '</span><span class="dt"><span class="dg" id="dg' + i + '"></span><span class="df" id="df' + i + '" style="background:' + ['#e23b4e', '#f08a8f', '#c9cfd6', '#8db7e6', '#3c7fd0'][i] + '"></span></span><b class="dn" id="dn' + i + '">0</b><button type="button" data-dv="' + i + '" data-dd="-1" aria-label="' + (i + 1) + 'を1人減らす">−</button><button type="button" data-dv="' + i + '" data-dd="1" aria-label="' + (i + 1) + 'を1人増やす">＋</button></div>').join('') +
     '<p class="dsum" id="dsum"></p></div>';
 }
@@ -1333,7 +1318,7 @@ function updateDist() {
   if (!n) { el.textContent = '指の数を数えて、＋で入れていこう。'; return; }
   if (round === 1) {
     const t = tok(cur2), l = son(cur2);
-    el.innerHTML = '合計' + n + '人　得の側 ' + t + '人／まん中 ' + cur2[2] + '人／損の側 ' + l + '人<br>' + (t > l ? '得の側が多い → ゆさぶりは「地震」へ<br><button type="button" data-go="jishin">「地震」の駅へ</button>' : l > t ? '損の側が多い → ゆさぶりは「分けたら」へ<br><button type="button" data-go="bunsan">「分けたら」の駅へ</button>' : '得と損が同じくらい。どちらのゆさぶりでもよい');
+    el.innerHTML = '合計' + n + '人　得の側 ' + t + '人／まん中 ' + cur2[2] + '人／損の側 ' + l + '人<br>' + (t > l ? '得の側が多い' : l > t ? '損の側が多い' : '得と損が同じくらい') + '。理由を何人かに聞いてみよう';
   } else {
     el.innerHTML = '合計' + n + '人　（うすい棒は1回目）<br>得の側 ' + tok(d.r1) + '→' + tok(cur2) + '人／まん中 ' + d.r1[2] + '→' + cur2[2] + '人／損の側 ' + son(d.r1) + '→' + son(cur2) + '人';
   }
@@ -1453,7 +1438,7 @@ panelBody.addEventListener('input', (e) => { if (e.target.closest('#clkR')) { st
   strip.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
 })();
 $('#prev').addEventListener('click', () => go(cur - 1));
-$('#next').addEventListener('click', () => go(cur + 1));
+$('#next').addEventListener('click', () => { const n = cur + 1; go(n); if (LIVE && SENSEI && live.code && !live.all && n < STOPS.length && n > live.open) teacherSet({ open: n, all: false }); });
 window.addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 window.addEventListener('hashchange', () => { const i = STOPS.findIndex((s) => '#' + s.id === location.hash); if (i >= 0 && i !== cur) go(i, true); });
 function togglePause() { paused = !paused; $('#pause').textContent = paused ? '再生' : '一時停止'; $('#pause').setAttribute('aria-pressed', String(paused)); }
@@ -2309,7 +2294,7 @@ function poll() {
   const next = () => { pollT = setTimeout(poll, 3500 + Math.random() * 1500); };
   if (SENSEI) {
     if (!live.code) return;
-    call('tourStat', { code: live.code, key: live.key }).then((r) => { live.stat = r; liveCache = { r1: r.r1 || r.votes || [0, 0, 0, 0, 0], r2: r.r2 || [0, 0, 0, 0, 0], mv: r.mv }; applyState(r); teacherRender(); if ($('#lvBody')) renderLive(); else renderBig(); }).catch(() => { const t = $('#tst'); if (t) t.textContent = 'つながりません。少し待つと、もう一度ためします。'; }).finally(next);
+    call('tourStat', { code: live.code, key: live.key }).then((r) => { live.stat = r; liveCache = { r1: r.r1 || r.votes || [0, 0, 0, 0, 0], r2: r.r2 || [0, 0, 0, 0, 0], mv: r.mv }; applyState(r); teacherRender(); if ($('#lvBody')) renderLive(); else renderBig(); }).catch(() => { const t = $('#tst'); if (t) t.textContent = 'つながりません。少し待つと、もう一度ためします。'; const lb = $('#lbadge'); if (lb && live.code) lb.textContent = live.cls + '組　' + live.code + '　⚠ つながりません（自動でためし直します）'; }).finally(next);
   } else {
     call('tourPoll', { code: live.code, id: vid(), at: cur }).then(applyState).catch(() => { /* try again soon */ }).finally(next);
   }
@@ -2321,14 +2306,25 @@ function teacherRender() {
     const old = (saved.tcodes || []).slice(-6).reverse();
     el.innerHTML = '<p class="th">組をえらんで、クラスコードを発行</p><div class="cls" role="group" aria-label="組">' + CLASSES.map((c) => '<button type="button" data-newcode="' + c + '">' + c + '組</button>').join('') + '</div>' +
       (old.length ? '<p class="old">前のコードを使う：' + old.map((x) => '<button type="button" data-oldcode="' + esc(x.code) + '">' + esc(x.cls) + '組 ' + esc(x.code) + '</button>').join('') + '</p>' : '') + '<p class="tst" id="tst"></p>';
-    return;
+    tNavUI(); return;
   }
   const st = live.stat, n = st ? st.n : 0;
-  el.innerHTML = '<p class="th"><span>' + esc(live.cls) + '組</span><big>' + esc(live.code) + '</big><span>参加 ' + n + '人・ひらいた駅：' + (live.all ? '全部' : (live.open + 1) + '駅目まで') + '</span></p>' +
-    '<div class="tb"><button type="button" class="pri" data-tc="here">この駅までひらく</button><button type="button" class="pri" data-tc="next">次へ進めてひらく ▶</button>' +
-    '<button type="button" data-tc="all" aria-pressed="' + live.all + '">' + (live.all ? '全部ひらいています（復習）' : '全部ひらく（復習）') + '</button><button type="button" data-tc="big">コードを大きく映す</button></div>' +
-    '<p class="tst" id="tst">駅の上の数字＝その駅にいる人数。<button type="button" data-tc="other" style="min-height:28px;border-width:1px;font-size:12px">別の組のコード</button></p>';
+  el.innerHTML = '<p class="th"><span>' + esc(live.cls) + '組</span><big>' + esc(live.code) + '</big><button type="button" class="tx" data-tc="close" aria-label="メニューをとじる">×</button><span style="flex-basis:100%">参加 ' + n + '人・ひらいた駅：' + (live.all ? '全部' : (live.open + 1) + '駅目まで') + '</span></p>' +
+    '<div class="tb"><button type="button" data-tc="here">いまの駅までひらく（この先は🔒にもどす）</button>' +
+    '<button type="button" data-tc="all" aria-pressed="' + live.all + '">' + (live.all ? '全部ひらいています（復習）' : '全部ひらく（復習）') + '</button><button type="button" data-tc="big">コードを大きく映す</button><button type="button" data-tc="other">別の組のコードにする</button></div>' +
+    '<p class="tst" id="tst">駅の上の数字＝その駅にいる人数。「次へ」をおすと、次の駅も生徒にひらきます。</p>';
+  tNavUI();
 }
+function tNavUI() {
+  const nb = $('#next'), ob = $('#tOpen'), mb = $('#tMore'); if (!mb) return;
+  const on = !!(LIVE && SENSEI); mb.hidden = !on; if (!on) { ob.hidden = true; return; }
+  const has = !!live.code, n = cur + 1, el = $('#tctl');
+  mb.setAttribute('aria-expanded', String(!!el && !el.hidden));
+  ob.hidden = !(has && !live.all && cur > live.open);
+  nb.classList.remove('topen');
+  if (has && !live.all && n < STOPS.length && n > live.open) { nb.innerHTML = '次へ：' + esc(STOPS[n].short) + ' ▶<small>生徒にもひらく</small>'; nb.classList.add('topen'); }
+}
+function tMenu(open) { const el = $('#tctl'); if (!el) return; el.hidden = !open; tNavUI(); }
 function teacherSet(patch) {
   return call('tourSet', Object.assign({ code: live.code, key: live.key }, patch)).then((r) => { applyState(r); teacherRender(); SFX.pop(); }).catch(() => { toast('つながりません。もう一度おしてください'); SFX.ng(); });
 }
@@ -2339,17 +2335,20 @@ function codeBig() {
 }
 if (LIVE) {
   document.addEventListener('click', (e) => {
+    const tc = $('#tctl');
+    if (tc && !tc.hidden && live.code && e.target.closest && !e.target.closest('#tctl') && !e.target.closest('#tMore')) tMenu(false);
     const b = e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.dataset.tc === 'more') { tMenu($('#tctl').hidden); return; }
+    if (b.dataset.tc === 'close') { tMenu(false); return; }
     if (b.dataset.cbclose) { $('#codeBig').hidden = true; return; }
-    if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
-    if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); poll(); } return; }
-    if (b.dataset.tc === 'here') { teacherSet({ open: cur, all: false }); return; }
-    if (b.dataset.tc === 'next') { const n = Math.min(STOPS.length - 1, cur + 1); go(n); teacherSet({ open: n, all: false }); return; }
-    if (b.dataset.tc === 'all') { teacherSet({ all: !live.all }); return; }
-    if (b.dataset.tc === 'big') { codeBig(); return; }
-    if (b.dataset.tc === 'other') { clearTimeout(pollT); live.code = ''; live.key = ''; live.stat = null; refreshNav(); teacherRender(); return; }
+    if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); tMenu(false); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
+    if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); tMenu(false); poll(); } return; }
+    if (b.dataset.tc === 'here') { tMenu(false); teacherSet({ open: cur, all: false }); return; }
+    if (b.dataset.tc === 'all') { tMenu(false); teacherSet({ all: !live.all }); return; }
+    if (b.dataset.tc === 'big') { tMenu(false); codeBig(); return; }
+    if (b.dataset.tc === 'other') { clearTimeout(pollT); live.code = ''; live.key = ''; live.stat = null; refreshNav(); teacherRender(); tMenu(true); return; }
   });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#codeBig') && !$('#codeBig').hidden) $('#codeBig').hidden = true; });
+  window.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('#codeBig') && !$('#codeBig').hidden) { $('#codeBig').hidden = true; return; } if (live.code && !$('#tctl').hidden) tMenu(false); });
 }
 window.TOUR = { go, STOPS, cam, goal, state, get cur() { return cur; }, live };
 requestAnimationFrame(frame);
