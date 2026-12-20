@@ -2075,7 +2075,8 @@ function renderPanel() {
     h += '<div class="ctl"><div class="seg" role="group" aria-label="年">' + YEARS.map((y) => '<button type="button" data-yr="' + y + '" aria-pressed="' + (state.yr === y) + '">' + y + '年</button>').join('') + '</div><div class="meters"><div><b id="mPop"></b><span>東京圏の人口</span></div><div><b id="mShare"></b><span>日本の人口にしめる割合</span></div></div></div>';
   }
   if (s.controls === 'clock') {
-    h += '<div class="ctl"><div class="clock"><output id="clk"></output><button type="button" id="clkPlay"></button></div><input type="range" id="clkR" min="4" max="24" step="0.05" aria-label="時刻"><div class="ticks"><span>4時</span><span>8時</span><span>12時</span><span>16時</span><span>20時</span><span>24時</span></div></div><p class="hint">23区の人口は夜 約973万人、昼 約1287万人（2020年）。その間を時刻に合わせてえがいた目安です。光の点は人の動きのイメージです。</p>';
+    /* 時刻の操作は、ケンジさんのワイプ（再生・一時停止）と空の時計にまとめた */
+    h += '<p class="hint">23区の人口は夜 約973万人、昼 約1287万人（2020年）。その間を時刻に合わせてえがいた目安です。光の点は人の動きのイメージです。</p>';
   }
   if (s.controls === 'share') h += barsShare();
   if (s.bars === 'age') {
