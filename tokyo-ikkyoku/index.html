@@ -1510,10 +1510,11 @@ function kjWipeSync(s) {
   if (!show) { if (w) w.hidden = true; if ($('#skyhud')) $('#skyhud').style.left = ''; if (KW.iv) { clearInterval(KW.iv); KW.iv = 0; } KJ.play = false; return; }
   if (!w) {
     w = document.createElement('div'); w.id = 'kjWipe';
-    w.innerHTML = '<div class="kw-h"><b>藤沢市に住む ケンジさんの一日</b><span id="kwClk"></span></div><div class="kw-b"><div class="kw-pic"><svg viewBox="0 0 300 300" id="kwS" aria-hidden="true"><defs><clipPath id="kiClip"><path d="M' + [[-8, -8], [8, -8], [8, 8], [-8, 8]].map((p) => kiP(p[0], p[1], 0).join(' ')).join(' L') + 'Z M0 0 H300 V140 H0Z"/></clipPath></defs><g id="kwG"></g></svg><div id="kwL"></div></div>' +
+    w.innerHTML = '<div class="kw-h"><b>藤沢市に住む ケンジさんの一日</b><span id="kwClk"></span></div><div class="kw-b"><div class="kw-pic"><svg viewBox="10 8 284 284" id="kwS" aria-hidden="true"><defs><clipPath id="kiClip"><path d="M' + [[-8, -8], [8, -8], [8, 8], [-8, 8]].map((p) => kiP(p[0], p[1], 0).join(' ')).join(' L') + 'Z M0 0 H300 V140 H0Z"/></clipPath></defs><g id="kwG"></g></svg><div id="kwL"></div></div>' +
       '<div class="kw-f"><p><b id="kwT"></b><span id="kwC"></span></p><button type="button" id="kwP">再生</button></div></div>';
     document.getElementById('app').appendChild(w);
-    $('#kwL').innerHTML = '<span style="left:' + (34 / 3) + '%">家</span><span style="left:' + (70 / 3) + '%">藤沢</span><span style="left:' + (230 / 3) + '%">東京</span><span style="left:' + (266 / 3) + '%">会社</span>';
+    const kx = (v) => ((v - 10) / 284 * 100).toFixed(1); /* 絵は viewBox 10〜294 を見せる（少し拡大） */
+    $('#kwL').innerHTML = '<span style="left:' + kx(34) + '%">家</span><span style="left:' + kx(70) + '%">藤沢</span><span style="left:' + kx(230) + '%">東京</span><span style="left:' + kx(266) + '%">会社</span>';
     $('#kwP').addEventListener('click', () => { if (state.clock >= 23.9) state.clock = 5.3; KJ.play = !KJ.play; kjWipeDraw(); SFX.tick(); });
   }
   w.hidden = false;
@@ -1543,11 +1544,16 @@ function kwPlace() {
     if (hr.width && hr.left - app.left - 12 - L < 330) { hud.style.left = (app.width - 20 - hr.width / 2) + 'px'; hr = hud.getBoundingClientRect(); }
     if (hr.width) R = Math.min(R, hr.left - app.left - 12);
   }
-  let W = Math.max(300, Math.min(420, R - L)), H = Math.round(W * 0.6);
-  /* 新宿のラベルにかからないように、高さ（と幅）をちぢめる */
+  /* 絵（正方形＝高さ−見出し）をできるだけ大きく。右の文の列は150pxは残す */
+  const hOf = (w) => Math.round(Math.min(w * 0.7, w - 122));
+  let W = Math.max(300, Math.min(440, R - L)), H = hOf(W);
+  /* 新宿のラベルにかからないように：まず幅をちぢめ、だめなら高さをちぢめる */
   const sj = labels.find((x) => x.on && x.el.style.display !== 'none' && /新宿/.test(x.el.textContent));
-  if (sj) { const e = (sj.el.firstElementChild || sj.el).getBoundingClientRect(), lx = e.left - app.left, ly = e.top - app.top;
-    if (e.width && lx < L + W && e.right - app.left > L && ly > T) { const h2 = Math.floor(ly - T - 8); if (h2 < H) { H = Math.max(180, h2); W = Math.max(300, Math.min(W, Math.round(H / 0.6))); } } }
+  if (sj) {
+    const e = (sj.el.firstElementChild || sj.el).getBoundingClientRect(), lx = e.left - app.left, ly = e.top - app.top, lb = e.bottom - app.top;
+    const hit = () => e.width && lx < L + W + 6 && e.right - app.left > L && ly < T + H + 6 && lb > T;
+    if (hit()) { const W2 = Math.floor(lx - L - 8); if (W2 >= 320) { W = W2; H = hOf(W); } else { const H2 = Math.floor(ly - T - 8); if (H2 >= 180) H = Math.min(H, H2); } }
+  }
   w.style.left = L + 'px'; w.style.top = T + 'px'; w.style.width = W + 'px'; w.style.height = H + 'px';
   w.classList.toggle('sm', W < 320); w.classList.toggle('lg', W >= 380);
 }
