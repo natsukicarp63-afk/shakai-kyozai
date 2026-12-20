@@ -413,6 +413,14 @@ body.big .zk-in { font-size: 115%; }
 
 /* ---- ステップ画面 ---- */
 #scr { position: absolute; left: 470px; right: 20px; top: 76px; bottom: 112px; z-index: 4; overflow: auto; padding: 26px 30px; background: #fbfcfd; background-image: linear-gradient(#eef2f6 1px, transparent 1px), linear-gradient(90deg, #eef2f6 1px, transparent 1px); background-size: 32px 32px; border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 10px 40px rgba(27, 36, 48, .14); }
+body.scrbig #scr { position: fixed; left: 10px; right: 10px; top: 10px; bottom: 10px; z-index: 70; padding-top: 70px; }
+body.scrbig .tmb2 { left: 24px; top: 20px; }
+#scrBar { position: fixed; top: 86px; right: 34px; z-index: 75; display: flex; gap: 8px; }
+body.scrbig #scrBar { top: 20px; right: 24px; }
+#scrBar button { min-height: 44px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 4px 12px rgba(27, 36, 48, .15); }
+#scrBar button.pri { background: var(--ink); color: #fff; }
+#scrBar button.op { background: var(--l3); border-color: var(--l3); color: #fff; }
+#scrBar button:disabled { opacity: .35; }
 #scr.enter { animation: scrIn .45s cubic-bezier(.2, .9, .3, 1.1) both; }
 @keyframes scrIn { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
 body.scron #labels, body.scron #tip { display: none; }
@@ -513,6 +521,73 @@ body.scron #labels, body.scron #tip { display: none; }
 .an-flow li { display: flex; align-items: center; gap: 6px; animation: popIn .35s calc(var(--i) * 90ms) ease both; }
 .an-flow li b { display: block; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-size: 16px; }
 .an-flow li:not(:last-child)::after { content: "→"; font-weight: 800; color: var(--soft); }
+.tmp[hidden], .tmb2[hidden], .tmbig[hidden], #scrBar[hidden] { display: none !important; }
+#tTimer { background: #e23b4e; border-color: #e23b4e; color: #fff; font-weight: 900; }
+.tmp { position: fixed; top: 70px; right: 20px; z-index: 95; width: 340px; padding: 14px 16px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 0 14px 36px rgba(27, 36, 48, .28); }
+.tmp-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; font-weight: 800; }
+.tmp-h button { min-width: 34px; min-height: 30px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; font-size: 16px; }
+.tmp-t { margin: 0 0 8px; font-size: 54px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 1.1; }
+.tmp-t.run { color: #e23b4e; }
+.tmp-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.tmp-row button { min-height: 38px; min-width: 52px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 800; font-size: 14px; }
+.tmp-row button.pr { border-color: #c9cfd6; }
+.tmp-row button.go { flex: 1; background: #e23b4e; border-color: #e23b4e; color: #fff; font-size: 16px; }
+.tmp-row button.wide { flex: 1; }
+.tmp-n { margin: 2px 0 0; font-size: 12px; color: var(--soft); text-align: center; }
+.tmb2 { position: fixed; top: 18px; left: 470px; z-index: 96; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: #1b2430; color: #fff; box-shadow: 0 6px 18px rgba(27, 36, 48, .3); pointer-events: none; }
+.tmb2 b { font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: .03em; } .tmb2 small { font-size: 13px; font-weight: 700; opacity: .85; } .tmb-i { font-size: 20px; }
+.tmb2.warn { background: #e08a00; } .tmb2.end { background: #e23b4e; animation: tmBlink 1s steps(2) infinite; } .tmb2.pz { background: #5b6470; }
+@keyframes tmBlink { 50% { opacity: .55; } }
+.tmbig { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(15, 20, 28, .94); color: #fff; }
+.tmbig-in { width: min(90vw, 1100px); text-align: center; }
+.tmbig-k { margin: 0; font-size: clamp(18px, 2.6vw, 34px); font-weight: 800; opacity: .8; }
+.tmbig b { display: block; font-size: clamp(120px, 26vw, 360px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.tmbig.warn b { color: #ffb347; } .tmbig.end b { color: #ff5a6e; animation: tmBlink 1s steps(2) infinite; }
+.tmbig-bar { height: 22px; margin: 3vh 0; border-radius: 999px; background: rgba(255, 255, 255, .15); overflow: hidden; } .tmbig-bar i { display: block; height: 100%; background: #ffd45c; transition: width .25s linear; }
+.tmbig-ctl { display: flex; gap: 12px; justify-content: center; } .tmbig-ctl button { min-height: 54px; min-width: 130px; padding: 6px 18px; border: 2px solid #fff; border-radius: 12px; background: transparent; color: #fff; font-size: 20px; font-weight: 800; }
+.tmbig-ctl button.go { background: #e23b4e; border-color: #e23b4e; }
+@media (max-width: 860px) { .tmb2 { left: 50%; transform: translateX(-50%); top: 8px; } .tmp { right: 10px; left: 10px; width: auto; } }
+.trev { display: block; width: 100%; min-height: 48px; margin: 12px 0 4px; padding: 8px 12px; border: 3px solid #e23b4e; border-radius: 10px; background: #fff; color: #b3172f; font-weight: 900; font-size: 16px; }
+.trev.done { border-color: #2e7d32; color: #2e7d32; text-align: center; font-size: 14px; padding: 10px; }
+.qwait { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-weight: 700; line-height: 1.6; }
+.choices button.pk { border-color: var(--l3); background: #fff4e0; box-shadow: inset 0 0 0 2px var(--l3); }
+.lab span.ph { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding-right: 3px; }
+.lab span.ph span { position: static; padding: 0; border: 0; background: none; box-shadow: none; transform: none; font: inherit; }
+.lab-th { height: 22px; width: auto; max-width: 40px; object-fit: cover; border-radius: 3px; border: 1px solid #fff; background: #fff; }
+#phBox { position: fixed; inset: 0; z-index: 92; display: grid; place-items: center; background: rgba(15, 20, 28, .82); cursor: zoom-out; } #phBox[hidden] { display: none; }
+#phBox figure { margin: 0; text-align: center; } #phBox img { display: block; max-width: 86vw; max-height: 76vh; border-radius: 10px; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+#phBox figcaption { margin-top: 12px; color: #fff; font-size: clamp(18px, 2.2vw, 28px); font-weight: 900; }
+#phBox .phx { position: fixed; top: 18px; right: 22px; min-height: 46px; padding: 6px 16px; border: 2px solid #fff; border-radius: 10px; background: #1b2430; color: #fff; font-weight: 800; font-size: 16px; }
+.jk-ex { margin: 0 0 12px; } .jk-eq { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .jk-eq i { font-style: normal; font-size: 26px; font-weight: 900; color: var(--soft); }
+.jk-box { display: grid; padding: 6px 14px; border: 2px solid #1b2430; border-radius: 10px; background: #fff; } .jk-box b { font-size: 18px; } .jk-box small { font-size: 12px; color: var(--soft); font-weight: 700; } .jk-box.big { border-color: var(--l3); background: #fff7e8; }
+.jk-top { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; margin-bottom: 12px; } .jk-low { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.jk-c { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 120px; padding: 30px 10px 10px; border: 2px solid #c9cfd6; border-radius: 14px; background: #fff; text-align: center; }
+.jk-c.top { min-height: 200px; border-width: 3px; border-color: #1b2430; } .jk-c.r1 { min-height: 240px; border-color: #d4a017; background: #fffbea; } .jk-c.r2 { border-color: #9aa3ad; } .jk-c.r3 { border-color: #b87333; }
+.jk-r { position: absolute; top: 8px; left: 10px; font-size: 26px; font-weight: 900; line-height: 1; } .jk-r small { font-size: 13px; } .jk-c.r1 .jk-r { color: #b8860b; }
+.jk-c img { max-width: 78%; max-height: 74px; object-fit: contain; } .jk-c.top img { max-height: 96px; } .jk-c.r1 img { max-height: 118px; } .jk-low img { max-height: 46px; }
+.jk-q { font-size: 72px; font-weight: 900; color: #c9cfd6; line-height: 1; }
+.jk-n { margin: 4px 0 0; font-size: 14px; font-weight: 800; line-height: 1.35; } .jk-c.top .jk-n { font-size: 16px; }
+.jk-v { margin: 0; font-size: 18px; font-weight: 900; color: #1b2430; } .jk-c.r1 .jk-v { font-size: 24px; color: #b3172f; }
+.jk-hq { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--soft); } .jk-hq.tk { color: #b3172f; } .jk-hq.tk::before { content: "● "; }
+.jk-c.flip { animation: jkFlip .7s cubic-bezier(.2, .9, .3, 1.2) both; } @keyframes jkFlip { from { transform: rotateY(90deg) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.jk-ctl { margin: 12px 0 8px; } .jk-ctl .sc-exb { margin-top: 0; min-width: 200px; font-size: 18px; }
+.jk-after { padding: 10px 14px; border-left: 6px solid var(--l3); background: #fff7e8; font-weight: 700; line-height: 1.6; } .jk-after p { margin: 0 0 4px; } .jk-after b { color: #b3172f; } .jk-after[hidden] { display: none; }
+.kj { display: grid; gap: 8px; }
+.kj-route { position: relative; border: 2px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; } .kj-route svg, .kj-stage svg { display: block; width: 100%; height: auto; }
+#kjRL span { position: absolute; bottom: 1px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--soft); white-space: nowrap; } #kjRL span.b { color: #1b2430; font-size: 13px; font-weight: 900; }
+.kj-stage { position: relative; border: 3px solid #1b2430; border-radius: 12px; overflow: hidden; }
+.kj-ov { position: absolute; transform: translate(-50%, -50%); padding: 2px 10px; border-radius: 6px; background: rgba(255, 255, 255, .9); font-weight: 900; font-size: 15px; white-space: nowrap; }
+.kj-ov.big { font-size: 22px; } .kj-ov.hot { background: #e23b4e; color: #fff; font-size: 18px; } .kj-ov.sign { background: #1f5a99; color: #fff; font-size: 14px; } .kj-ov.sign2 { background: none; color: #fff; font-size: 20px; }
+.kj-clock { position: absolute; left: 12px; top: 10px; padding: 4px 12px; border-radius: 8px; background: rgba(27, 36, 48, .85); color: #fff; font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.kj-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .kj-ctl .sc-exb { margin-top: 0; min-width: 110px; } .kj-ctl input { flex: 1; min-width: 160px; }
+.kj-chips { display: flex; gap: 4px; flex-wrap: wrap; } .kj-chips button { min-height: 34px; padding: 2px 10px; border: 2px solid #c9cfd6; border-radius: 8px; background: #fff; font-weight: 800; font-size: 13px; }
+.kj-cap { padding: 8px 14px; border: 2px solid #e23b4e; border-radius: 10px; background: #fff; } .kj-ct { display: flex; gap: 12px; align-items: baseline; margin: 0 0 2px; } #kjCt { font-size: 20px; } #kjCh { font-size: 14px; color: var(--soft); font-weight: 700; } .kj-cc { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.kj-bar { position: relative; height: 18px; border-radius: 6px; background: #eee; } .kj-bar i { position: absolute; top: 0; bottom: 0; } .kj-bar i.h { background: #7aa6d6; } .kj-bar i.m { background: #e08a00; } .kj-bar i.t { background: #e23b4e; }
+#kjMk { position: absolute; top: -6px; width: 4px; height: 30px; margin-left: -2px; border-radius: 2px; background: #1b2430; }
+.kj-leg { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 0; font-size: 12.5px; font-weight: 700; } .kj-leg span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 4px; border-radius: 3px; vertical-align: -1px; } .kj-leg .h::before { background: #7aa6d6; } .kj-leg .m::before { background: #e08a00; } .kj-leg .t::before { background: #e23b4e; }
+.kj-end { padding: 10px 14px; border-left: 6px solid var(--l3); background: #fff7e8; font-weight: 800; } .kj-end p { margin: 0 0 4px; } .kj-end b { color: #e23b4e; font-size: 20px; } .kj-end[hidden] { display: none; }
+.kj-map { margin: 0; text-align: right; }
+#kjBack { position: absolute; right: 20px; top: 76px; z-index: 6; min-height: 46px; padding: 6px 16px; border: 2px solid #1b2430; border-radius: 10px; background: #fff; font-weight: 900; } #kjBack[hidden] { display: none; }
 .kt { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .kt-fig { position: relative; border: 3px solid #1b2430; border-radius: 10px; overflow: hidden; background: #e6f1fb; } .kt-fig svg { display: block; width: 100%; height: auto; }
 .kt-l { position: absolute; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,.9); font-size: 12px; font-weight: 800; white-space: nowrap; }
@@ -536,6 +611,15 @@ body.scron #labels, body.scron #tip { display: none; }
 .icb { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 5.4em; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13px; font-weight: 700; } .icb i { height: 14px; border-radius: 3px; } .icb b { text-align: right; }
 .ick { display: grid; grid-template-columns: 5.6em 1fr 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.5; } .ick.hd { padding-top: 0; font-size: 15px; } .ick-k { font-weight: 800; color: var(--soft); font-size: 12.5px; }
 .ick-bar { display: block; height: 12px; margin-bottom: 3px; border-radius: 3px; background: #e08a00; } .ick em { font-style: normal; font-weight: 900; } .ick em.dn { color: #e23b4e; } .ick em.st { color: #2e7d32; }
+.icbb { position: absolute; top: 10px; right: 10px; pointer-events: auto; min-height: 32px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 800; font-size: 12.5px; }
+#icBig { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; background: rgba(15, 20, 28, .55); }
+#icBig[hidden] { display: none; }
+#icBig .icbig-c { position: relative; width: calc(min(1100px, 92vw) / 1.6); max-height: calc(84vh / 1.6); overflow: auto; padding: 22px 26px; border-radius: 14px; background: #fff; zoom: 1.6; }
+#icBig .icbig-c .icbb { display: none; }
+#icBig .icbig-x { position: fixed; top: 18px; right: 22px; z-index: 89; min-height: 48px; padding: 6px 18px; border: 2px solid #fff; border-radius: 10px; background: #1b2430; color: #fff; font-size: 17px; font-weight: 800; }
+.ick-pie { display: inline-block; width: 34px; height: 34px; margin-right: 8px; vertical-align: middle; border-radius: 50%; background: conic-gradient(#e08a00 calc(var(--p) * 1%), #e8ecf0 0); border: 2px solid #1b2430; }
+.ick-n { font-size: 20px; vertical-align: middle; } .ick-n.r { color: #e23b4e; }
+.ick-msg { margin: 10px 0 4px; padding: 8px 12px; border-left: 5px solid var(--l3); background: #fff7e8; font-weight: 800; font-size: 14.5px; line-height: 1.6; }
 .ick-go { color: #1b2430; } .ick-q { color: #e23b4e; font-size: 15px; }
 .an-stage { position: relative; } .an-stage svg { display: block; width: 100%; height: auto; }
 .an-ttl { position: absolute; transform: translateY(-50%); font-size: 13px; font-weight: 800; color: #1b2430; white-space: nowrap; }
@@ -636,6 +720,7 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
     <div id="wipe"></div>
     <p id="nogl" hidden></p>
     <div class="tools">
+      <button type="button" id="tTimer" class="tt" hidden aria-expanded="false">⏱ タイマー</button>
       <button type="button" id="tFuri" aria-pressed="false">ふりがな</button>
       <button type="button" id="tBig" aria-pressed="false">文字を大きく</button>
       <button type="button" id="tLite" aria-pressed="false">動きを軽く</button>
@@ -645,6 +730,10 @@ body.live .plate small { display: none; } body.live .nolive { display: none; }
       <button type="button" id="reset">視点をもどす</button>
     </div>
   </div>
+  <div id="scrBar" hidden></div>
+  <div id="tmPanel" class="tmp" hidden></div>
+  <div id="tmBadge" class="tmb2" hidden aria-live="off"><span class="tmb-i">⏱</span><b id="tmBadgeT"></b><small id="tmBadgeS"></small></div>
+  <div id="tmBig" class="tmbig" hidden><div class="tmbig-in"><p class="tmbig-k">のこり時間</p><b id="tmBigT"></b><div class="tmbig-bar"><i id="tmBigBar"></i></div><div class="tmbig-ctl" id="tmBigCtl"></div></div></div>
   <nav id="line" aria-label="ツアーの駅"><div id="strip"></div></nav>
   <aside id="panel">
     <div class="plate"><span class="mk" id="mk">1</span>東京一極集中 3Dツアー<small>中学2年 地理</small><em class="lbadge" id="lbadge" hidden></em><em class="sbadge" id="sbadge" hidden>先生用</em></div>
@@ -689,7 +778,10 @@ const inPolys = (polys, x, y) => polys.some((p) => inPoly(p[0], x, y) && !p.slic
 /* ---------- sound (made with the Web Audio API, no files) ---------- */
 const SFX = (() => {
   let ac = null, on = true;
+  // 生徒用（先生用でない画面）は音を出さない
+  const STU = !(window.TOUR_BRIDGE ? window.TOUR_BRIDGE.role === 't' : /(^|[?&])sensei(=|&|$)/.test(location.search));
   try { on = (JSON.parse(localStorage.getItem('tokyo-tour-v3') || '{}').ui || {}).sound !== false; } catch (e) { on = true; }
+  if (STU) on = false;
   const ctx = () => { if (!on) return null; try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } return ac; };
   const tone = (f, t0, dur, type, vol, f2) => { const a = ctx(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05); };
   const noise = (t0, dur, vol, freq, q, sweep) => { const a = ctx(); if (!a) return; const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1); const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + t0; src.buffer = b; f.type = 'bandpass'; f.frequency.setValueAtTime(freq, t); if (sweep) f.frequency.exponentialRampToValueAtTime(sweep, t + dur); f.Q.value = q || 1; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(f).connect(g).connect(a.destination); src.start(t); };
@@ -724,6 +816,7 @@ const total = (y) => POP[y].reduce((a, b) => a + b, 0);
 const kenSum = (y) => KEN.reduce((a, i) => a + POP[y][i], 0);
 const popAt = (i, yr) => { if (yr <= 1990) return lerp(POP[1960][i], POP[1990][i], (yr - 1960) / 30); return lerp(POP[1990][i], POP[2020][i], (yr - 1990) / 30); };
 const change = (i) => POP[2020][i] / POP[1960][i] - 1;
+const UP25 = [12, 46]; // 2020→2025年に人口が増えた都県（東京都・沖縄県。令和7年国勢調査 速報）
 const DOWN = POP[2020].filter((v, i) => v < POP[1960][i]).length;
 
 /* ---------- the tour ---------- */
@@ -748,7 +841,7 @@ const STOPS = [
     pre: { focus: 'idn', move: false },
     asia: { focus: 'idn', move: true },
     body: '<div class="two"><div><b>過密</b><p>ジャカルタの都市圏には約3000万人。ジャワ島に国の人口の半分以上が集まり、渋滞がひどい。</p></div><div><b>自然の危うさ</b><p>地下水のくみ上げすぎで、地面が最大で年に約15cm沈む。市の約40%は海面より低い。</p></div></div><p class="ask" style="margin-top:0">どちらも、もとは「一か所に集まりすぎた」こと。人が多いぶん、地下水をたくさんくみ上げて、地面が沈んだ。</p><p>新しい首都は、カリマンタン島の<b class="k">ヌサンタラ</b>。ジャカルタから直線で約1200km。2028年に「政治の首都」として動かす方針ですが、正式な首都はまだジャカルタです（2026年）。</p>',
-    after: '<p class="hint">右上のボタンで、ふりがな・文字の大きさ・効果音を切りかえられます。地図が重いときは「動きを軽く」をおそう。</p>'
+    after: '<p class="hint">右上のボタンで、ふりがなや文字の大きさを切りかえられます。地図が重いときは「動きを軽く」をおそう。</p>'
   },
   {
     id: 'jinban', line: 's', short: '地盤沈下', scene: 'sink', title: '1年に15cm沈むと、まちはどうなる？',
@@ -772,7 +865,7 @@ const STOPS = [
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
     japan: { mode: 'pop', yr: 2020, color: 'ken' },
     body: '<p>地図の高さは都道府県の人口です。赤い1都3県（東京圏）の面積は日本の約3.6%なのに、人口の<b class="k">約3割</b>が住んでいます。</p>' +
-      '<p>右のカードで、ジャカルタと東京をくらべてみよう。</p>' +
+      '<p>右のカードで、ジャカルタと東京をくらべてみよう。国の人口のうち、どれくらいが集まっている？</p>' +
       '<p>同じように一か所に集まった東京。集まっていることは、日本にとって得なのか、損なのか。これまでの関東の学習をふりかえって考えよう。</p>' + ASK + '<p class="hint">得＝便利・もうかる。損＝混む・あぶない・地方から人が減る。この意味で考えよう。</p>',
     ws: 'ワークシートの「今日の問い」を確かめよう'
   },
@@ -783,7 +876,7 @@ const STOPS = [
     unlock: ['k1p', 'k1m'],
     pre: {},
     city: { toshin: true, pop: true },
-    body: '<p>国会議事堂、霞が関の省庁、皇居、大手町・丸の内の大会社の本社、テレビ局。国の政治・経済・情報の中心が、すぐ近くに集まっています。</p>',
+    body: '<p>国会議事堂、霞が関の省庁、皇居、大手町・丸の内の大会社の本社、テレビ局。国の政治・経済・情報の中心が、すぐ近くに集まっています。</p><p class="hint">地図のラベルの小さな写真をタップすると、大きく見られます。</p>',
     legend: sw('#e8b4b8', '千代田区・中央区・港区（都心3区）') + sw('#80c241', '山手線'),
     hk: 0
   },
@@ -793,9 +886,16 @@ const STOPS = [
     quiz: { q: 'プリント㉓「東京大都市圏の広がり」のふりかえり。ほかの県から東京都へ、毎日通勤・通学してくる人は？', ch: ['約34万人', '約336万人', '約3360万人'], a: 1, hint: '神奈川県からだけで、約128万人。' },
     unlock: ['k2p', 'k2m1', 'k2m2', 'k2m3'],
     pre: {},
-    city: { commute: true },
-    body: '<p>神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人（2020年）。藤沢からも小田急線や東海道線で東京へ通えます。時計を動かして、朝と夜の動きを見てみよう。</p>',
+    city: { commute: true }, screen: 'kenji',
+    body: '<p>神奈川県から約128万人、埼玉県から約108万人、千葉県から約84万人（2020年）。藤沢からも、東海道線や小田急線で東京へ通えます。</p><p>右の「ケンジさんの一日」を再生してみよう。下の時計を動かしても、同じ時刻になります。</p>',
     hk: 1
+  },
+  {
+    id: 'jika', line: 'a', short: '時価総額', scene: 'japan', title: '日本の会社の「ねだん」ランキング',
+    cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: [],
+    japan: { mode: 'low', color: 'tokyo' }, screen: 'jika',
+    body: '<p><b class="k">時価総額</b>は、「株の値段 × 株の数」。その会社をまるごと買うとしたらいくらか、という<b class="k">会社のねだん</b>です。これから伸びると期待されている会社ほど、高くなります。</p>' +
+      '<p>4〜6位は、もう出ています。1〜3位はどこだと思う？ となりの人と予想しよう。</p>'
   },
   {
     id: 'kaisha', line: 'a', short: '本社・情報', scene: 'japan', title: '答え：約5割。会社と情報は、人口以上に東京に集まる',
@@ -811,18 +911,19 @@ const STOPS = [
     id: 'shiryo', line: 'a', short: '資料', scene: 'japan', title: '資料：集まると、新しい仕事が生まれる？',
     cam: { t: [1.75, 2.8, 0.3], r: 16, th: 1.5, ph: 1.05 }, labels: [],
     japan: { mode: 'low', color: 'tokyo', vessel: 'hq' }, screen: 'anime',
-    body: '<p>プリント㉔「東京に集まる本社と情報」の資料です。東京に集まる会社や情報の仕事。集まっていると、何がよいのだろう？ 右の資料から見つけよう。</p>',
-    ws: 'わかったことを、ワークシート１の表（プリント㉔の段）に書こう'
+    body: '<p>プリント㉔「東京に集まる本社と情報」の資料です。東京に集まる会社や情報の仕事。集まっていると、何がよいのだろう？ 右の資料から見つけよう。</p>'
   },
   {
-    id: 'chiho', line: 'a', short: '山間部', scene: 'japan', title: '答え：入ってくる人のほうが、約12万人多い',
-    cam: { t: [0.8, 0, 0.8], r: 28, th: 1.45, ph: 0.75 }, labels: ['jchange'], preLabels: [],
-    quiz: { q: 'プリント㉔「東京に集まる本社と情報」のふりかえり（東京のまわりの農村と山村）。2025年の1年間で、東京圏に「引っこしてきた人」と「出ていった人」。どちらが多かった？', ch: ['出ていった人が約12万人多い', 'ほぼ同じ', '引っこしてきた人が約12万人多い'], a: 2, hint: '東京圏の人口の割合は、60年でどうなっていた？' },
+    id: 'chiho', line: 'a', short: '増えた県', scene: 'japan', title: '答え：たった2つ。東京都と沖縄県だけ',
+    cam: { t: [0.8, 0, 0.8], r: 28, th: 1.45, ph: 0.75 }, labels: ['jup25'], preLabels: [],
+    quiz: { q: 'プリント㉔「東京に集まる本社と情報」のふりかえり。日本の47都道府県のうち、2020年から2025年の5年間で、人口が増えたのはいくつ？', ch: ['2つ', '10こ', '24こ', '35こ'], a: 0, hint: '思っているより、ずっと少ない。' },
     unlock: ['k4p', 'k4m1', 'k4m2'],
     pre: { mode: 'pop', yr: 2020, color: 'ken' },
-    japan: { mode: 'pop', yr: 2020, color: 'change', flows: 'migrate' },
-    body: '<p>東京圏への転入超過は12万3534人（2025年）。その多くは20〜24歳です。色は1960年から2020年の人口の変化で、青い県は人口が減りました（47都道府県のうち' + DOWN + '県）。東京のすぐそばの山間部にも、人が減っているところがあります。</p>',
-    legend: sw('#d7263d', '人口が増えた') + sw('#2f6fb3', '人口が減った'),
+    japan: { mode: 'pop', yr: 2020, color: 'up25', flows: 'migrate' },
+    body: '<p>2025年の国勢調査（速報）で、5年前より人口が増えたのは<b class="k">東京都と沖縄県</b>だけ。のこりの45道府県は減りました。藤沢市のある神奈川県も、減っています。</p>' +
+      '<p>日本全体では、生まれる人より亡くなる人のほうが多くなっています。そのなかで東京には、ほかの道府県から人が入ってきます。2025年の1年間で、東京圏に入ってきた人は、出ていった人より<b class="k">12万3534人</b>多く、その多くは20〜24歳です。</p>' +
+      '<p>東京のすぐそばの山間部にも、人が減っているところがあります（プリント㉔）。</p><p class="hint">資料：総務省「令和7年国勢調査 人口速報集計」（2026年5月公表）、「住民基本台帳人口移動報告 2025年結果」。</p>',
+    legend: sw('#d7263d', '人口が増えた（2020→2025年）') + sw('#2f6fb3', '人口が減った'),
     hk: 2
   },
   {
@@ -917,7 +1018,7 @@ function refreshNav() {
   });
   const lb = $('#lbadge');
   if (LIVE && live.code) { lb.hidden = false; lb.classList.toggle('wait', !live.all); lb.textContent = SENSEI ? live.cls + '組　' + live.code + '　参加' + (live.stat ? live.stat.n : 0) + '人・' + (live.all ? '全部ひらいた' : (live.open + 1) + '駅目までひらいた') : live.cls + '組' + (live.all ? '　全部ひらいています（復習）' : '　🔒 先生がひらいた駅まで進めます'); } else lb.hidden = true;
-  tNavUI();
+  tNavUI(); scrBarDraw();
 }
 function voteHTML(round) {
   const v = (saved.vote || {})['r' + round], cls = saved.cls;
@@ -998,16 +1099,16 @@ function renderLive() {
 /* ---------- 画面いっぱいの「ステップ」画面（ワークシートと対応） ---------- */
 function wsMini(page, hl) {
   const B = (k, cls, inner) => '<div class="wm-b ' + cls + (hl === k ? ' hl' : '') + '">' + (hl === k ? '<span class="wm-here">いまここ</span>' : '') + inner + '</div>';
-  let h = '<div class="wm"><p class="wm-cap">プリント㉕　' + page + 'ページ目</p><div class="wm-page"><div class="wm-head"></div>';
-  if (page === 1) h += '<div class="wm-q">東京への集中は、日本にとって得か損か</div>' +
+  let h = '<div class="wm"><p class="wm-cap">プリント㉕（1枚）</p><div class="wm-page"><div class="wm-head"></div>';
+  h += '<div class="wm-q">東京への集中は、日本にとって得か損か</div>' +
     B('s1', 'wm-tab', '<b>１　＋／－表</b><span class="wm-rows"><i></i><i></i><i></i></span>') +
-    B('r1', 'wm-chart', '<b>資料１</b><span class="wm-bars"><i style="width:18%"></i><i style="width:40%"></i><i style="width:45%"></i><i style="width:80%"></i><i style="width:95%"></i></span>');
-  else h += B('s2', 'wm-nl', '<b>２　判断とまとめ</b><em>1　2　3　4　5</em><span class="wm-ck">◇１はノートへ</span>');
+    B('s2', 'wm-nl', '<b>２　判断とまとめ</b><em>1　2　3　4　5</em><span class="wm-ck">◇１はノートへ</span>');
   return h + '</div></div>';
 }
-function timerHTML(min) { return '<div class="sc-timer"><button type="button" class="tmb" data-timer="' + (min * 60) + '">タイマー ' + min + '分</button><output class="tmo"></output></div>'; }
+function timerHTML(min) { if (LIVE && !SENSEI) return ''; return '<div class="sc-timer"><button type="button" class="tmb" data-timer="' + (min * 60) + '">タイマー ' + min + '分</button><output class="tmo"></output></div>'; }
 let tmEnd = 0, tmIv = 0;
 function toggleTimer(sec) {
+  if (SENSEI && sec) { TM.set = sec * 1000; tmCmd('start', TM.set); tmOpenPanel(true); return; }
   if (tmEnd) { tmEnd = 0; clearInterval(tmIv); document.querySelectorAll('.tmo').forEach((o) => { o.textContent = ''; }); SFX.tick(); return; }
   tmEnd = Date.now() + sec * 1000; SFX.chime();
   const tick = () => {
@@ -1064,14 +1165,258 @@ function scrKaku() {
     '<p class="sc-k2">書けたら、チェックしよう</p><div class="ckl"><button type="button" data-ck="1" aria-pressed="false">プリントの具体的なことを根拠にした</button><button type="button" data-ck="2" aria-pressed="false">反対の面にもふれた</button><button type="button" data-ck="3" aria-pressed="false">考えが動いた（動かなかった）わけを書いた</button></div>' +
     (SENSEI ? '<p><button type="button" class="sc-exb" id="bigOn">分布を大きく映す</button></p>' : '') + '</div></div>';
 }
+/* ---------- 藤沢市に住むケンジさんの一日（架空の人物）。時計は state.clock を共有 ---------- */
+const KJ = { play: false, iv: 0, t: 0, map: false };
+const KJ_ST = [['藤沢', 0], ['大船', 0.09], ['戸塚', 0.2], ['横浜', 0.4], ['川崎', 0.6], ['品川', 0.8], ['新橋', 0.91], ['東京', 1]];
+const KJ_SC = [
+  [4, 5.75, 'sleep0', 'まだねている', '藤沢市の家。外はまだ暗い。'],
+  [5.75, 6.4, 'wake', '起きる・したく', 'めざましで起きて、朝ごはんを食べて、スーツに着がえる。'],
+  [6.4, 6.68, 'stationF', '藤沢駅へ', '家を出て、藤沢駅へ。ホームには、もう人がならんでいる。'],
+  [6.68, 7.58, 'train', '東海道線で東京へ', '藤沢から東京まで、東海道線で約50分。横浜・川崎で乗ってくる人も多く、車内はぎゅうぎゅう。'],
+  [7.58, 8.5, 'street', '東京駅から会社へ', '東京駅を出ると、まわりは通勤する人だらけ。歩いて丸の内の会社へ。'],
+  [8.5, 12, 'office', '仕事', '高いビルの中の会社で仕事。同じビルに、まわりの県から来た人がたくさん。'],
+  [12, 13, 'lunch', '昼休み', 'お昼の店は、どこも行列。昼の千代田区には、夜の約17倍の人がいる（プリント㉒）。'],
+  [13, 17.5, 'office', '仕事', '午後も仕事。打ち合わせの相手の会社も、歩いて行ける近くにある。'],
+  [17.5, 18, 'street', '会社を出る', '仕事が終わって、東京駅へ。帰る人で、また駅がこみはじめる。'],
+  [18, 18.95, 'train', '東海道線で藤沢へ', '帰りの電車も満員。外はもう暗い。'],
+  [18.95, 19.3, 'stationF', '藤沢駅に着く', '藤沢駅に着いて、歩いて家へ。'],
+  [19.3, 22.8, 'dinner', '家ですごす', '夕ごはんを食べて、家ですごす。東京にいたのは、1日のうち約10時間。'],
+  [22.8, 24.01, 'sleep', 'ねる', 'おやすみなさい。あしたの朝も、また東京へ。']
+];
+const kjScene = (h) => KJ_SC.find((x) => h >= x[0] && h < x[1]) || KJ_SC[0];
+function kjRoute(h) { // 0＝藤沢駅 … 1＝東京駅。家・会社は -1・2
+  if (h < 6.4 || h >= 19.3) return -1;
+  if (h < 6.68) return -1 + (h - 6.4) / 0.28;
+  if (h < 7.58) return (h - 6.68) / 0.9;
+  if (h < 8.5) return 1 + (h - 7.58) / 0.92;
+  if (h < 17.5) return 2;
+  if (h < 18) return 2 - (h - 17.5) / 0.5;
+  if (h < 18.95) return 1 - (h - 18) / 0.95;
+  return -(h - 18.95) / 0.35;
+}
+function kjSky(h) {
+  const K = [[4, '#141c33'], [5, '#2a3560'], [6, '#f2b38a'], [7.5, '#bfe3ff'], [16.5, '#bfe3ff'], [17.6, '#f2a65a'], [18.6, '#3a3f6b'], [19.5, '#141c33'], [24.1, '#141c33']];
+  let i = 0; while (i < K.length - 2 && h > K[i + 1][0]) i++;
+  const [h0, c0] = K[i], [h1, c1] = K[i + 1], f = Math.max(0, Math.min(1, (h - h0) / (h1 - h0)));
+  const p = (c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)), a = p(c0), b = p(c1);
+  return '#' + a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, '0')).join('');
+}
+// 人の形（足もとが x,y）。kj＝ケンジさん
+function kjMan(x, y, s, col, o) {
+  o = o || {};
+  const w = o.walk ? Math.sin(o.walk) * 7 : 0, c = col || '#9aa3ad';
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' +
+    '<path d="M-5 -26 L' + (-5 - w) + ' 0 M5 -26 L' + (5 + w) + ' 0" stroke="' + (o.kj ? '#1f2f4f' : c) + '" stroke-width="7" stroke-linecap="round"/>' +
+    '<path d="M-11 -54 Q0 -60 11 -54 L13 -24 L-13 -24 Z" fill="' + c + '"/>' + (o.kj ? '<path d="M0 -55 L-3 -44 L0 -32 L3 -44 Z" fill="#e23b4e"/><path d="M-5 -55 L0 -48 L5 -55" stroke="#fff" stroke-width="2.5" fill="none"/>' : '') +
+    '<circle cx="0" cy="-67" r="10" fill="' + (o.kj ? '#f5c9a0' : '#c9cfd6') + '"/>' + (o.kj ? '<path d="M-10 -69 Q-9 -80 0 -78 Q10 -79 10 -69 Q4 -73 -10 -69Z" fill="#2a1d14"/>' : '') +
+    (o.bag ? '<rect x="10" y="-30" width="12" height="16" rx="2" fill="#3a2a20"/>' : '') + '</g>';
+}
+const KJC = '#2b4c7e';
+function kjStage(h, ph) {
+  const sc = kjScene(h)[2], sky = kjSky(h), ov = [];
+  let g = '';
+  const room = (win) => '<rect width="900" height="300" fill="#efe6d4"/><rect y="236" width="900" height="64" fill="#cbb28c"/><rect x="600" y="34" width="210" height="140" fill="' + sky + '" stroke="#8c7a5e" stroke-width="8"/><path d="M705 34 V174 M600 104 H810" stroke="#8c7a5e" stroke-width="5"/>' + (win || '');
+  if (sc === 'sleep0' || sc === 'sleep') {
+    g = room(h > 19 || h < 5 ? '<circle cx="770" cy="70" r="16" fill="#f4f1c9"/>' : '') + '<rect x="90" y="176" width="330" height="62" rx="8" fill="#fff" stroke="#8c7a5e" stroke-width="3"/><rect x="90" y="150" width="70" height="40" rx="10" fill="#fff" stroke="#8c7a5e" stroke-width="3"/>' +
+      '<circle cx="138" cy="166" r="15" fill="#f5c9a0"/><path d="M150 180 Q260 150 400 182 L400 200 L150 200Z" fill="#7aa6d6"/>' +
+      '<g font-size="28" font-weight="800" fill="#5b6470" opacity="' + (0.5 + 0.5 * Math.sin(ph * 2)) + '"><text x="170" y="130">Z</text><text x="196" y="104" font-size="22">z</text><text x="216" y="84" font-size="16">z</text></g>' +
+      '<rect y="0" width="900" height="300" fill="#0b1020" opacity="' + (sc === 'sleep' ? 0.35 : 0.45) + '"/>';
+    ov.push([450, 40, sc === 'sleep' ? 'おやすみ…' : 'まだ夜明け前', 'big']);
+  } else if (sc === 'wake') {
+    const ring = h < 5.9;
+    g = room('') + '<rect x="60" y="176" width="300" height="62" rx="8" fill="#fff" stroke="#8c7a5e" stroke-width="3"/>' +
+      '<g transform="translate(400 150)' + (ring ? ' rotate(' + (Math.sin(ph * 30) * 8) + ')' : '') + '"><circle r="22" fill="#e23b4e"/><circle r="16" fill="#fff"/><path d="M0 0 V-10 M0 0 L7 4" stroke="#1b2430" stroke-width="3"/></g>' +
+      (ring ? '<g stroke="#e23b4e" stroke-width="4"><path d="M370 118 l-10 -10 M430 118 l10 -10 M400 112 v-14"/></g>' : '') +
+      '<rect x="470" y="196" width="120" height="42" fill="#a0784f"/><circle cx="510" cy="190" r="10" fill="#fff" stroke="#8c7a5e"/><rect x="535" y="182" width="26" height="14" rx="3" fill="#e2b46b"/>' +
+      kjMan(ring ? 210 : 470, 236, 1.6, KJC, { kj: true });
+    ov.push([400, 70, ring ? 'ジリリリ！' : '朝ごはん・したく', ring ? 'hot' : '']);
+  } else if (sc === 'stationF') {
+    const ar = h >= 6.55 && h < 6.68, tx = ar ? 900 - Math.min(1, (h - 6.55) / 0.1) * 640 : 980;
+    g = '<rect width="900" height="300" fill="' + sky + '"/><rect x="0" y="40" width="900" height="70" fill="#d9dde2"/><rect x="0" y="40" width="900" height="10" fill="#9aa3ad"/>' +
+      '<rect x="0" y="200" width="900" height="30" fill="#b9b4a8"/><rect x="0" y="230" width="900" height="70" fill="#7a7468"/><path d="M0 262 H900 M0 284 H900" stroke="#c9cfd6" stroke-width="4"/>' +
+      Array.from({ length: 16 }, (_, k) => kjMan(120 + k * 44 + (k % 2) * 8, 200, 0.95)).join('') +
+      kjMan(h < 19 ? 40 + Math.min(1, (h - 6.4) / 0.15) * 440 : 840 - Math.min(1, (h - 18.95) / 0.3) * 780, 200, 1.05, KJC, { kj: true, walk: ph * 8, bag: true }) +
+      '<g transform="translate(' + tx + ' 214)"><rect width="640" height="62" rx="12" fill="#fff" stroke="#1b2430" stroke-width="3"/><rect y="40" width="640" height="8" fill="#f08a24"/><rect y="48" width="640" height="6" fill="#2e8b57"/>' + Array.from({ length: 8 }, (_, k) => '<rect x="' + (20 + k * 78) + '" y="10" width="44" height="24" rx="3" fill="#9cc7ea"/>').join('') + '</g>';
+    ov.push([450, 62, '藤沢駅　東海道線　東京方面', 'sign']);
+  } else if (sc === 'train') {
+    const back = h >= 18, f = back ? 1 - (h - 18) / 0.95 : (h - 6.68) / 0.9, city = f > 0.45, sh = (ph * 260) % 300;
+    let scen = '';
+    for (let k = -1; k < 5; k++) { const x = k * 300 - sh + (back ? 0 : 0); scen += city ? '<rect x="' + (x + 20) + '" y="' + (60 - (k % 3) * 18) + '" width="60" height="' + (90 + (k % 3) * 18) + '" fill="#6f7f99"/><rect x="' + (x + 110) + '" y="40" width="80" height="110" fill="#5a6a85"/><rect x="' + (x + 210) + '" y="70" width="50" height="80" fill="#7c8ba3"/>' : '<path d="M' + (x + 10) + ' 150 l40 -30 l40 30z M' + (x + 140) + ' 150 l35 -26 l35 26z" fill="#8a6a45"/><rect x="' + (x + 20) + '" y="150" width="60" height="0" fill="#000"/><circle cx="' + (x + 250) + '" cy="130" r="20" fill="#6aa84f"/>'; }
+    const nx = KJ_ST.find((s) => (back ? s[1] < f - 0.01 : s[1] > f + 0.01)) || KJ_ST[back ? 0 : KJ_ST.length - 1];
+    const nxt = back ? KJ_ST.slice().reverse().find((s) => s[1] < f - 0.01) || KJ_ST[0] : nx;
+    g = '<defs><clipPath id="kjWin"><rect x="40" y="20" width="820" height="140"/></clipPath></defs><rect width="900" height="300" fill="#e6e9ee"/><g clip-path="url(#kjWin)"><rect x="40" y="20" width="820" height="140" fill="' + sky + '"/>' + scen + '</g>' +
+      Array.from({ length: 4 }, (_, k) => '<rect x="' + (40 + k * 205) + '" y="20" width="12" height="140" fill="#c9cfd6"/>').join('') + '<rect x="40" y="20" width="820" height="140" fill="none" stroke="#9aa3ad" stroke-width="6"/>' +
+      '<path d="M0 178 H900" stroke="#9aa3ad" stroke-width="5"/>' + Array.from({ length: 11 }, (_, k) => '<path d="M' + (50 + k * 80) + ' 178 v18" stroke="#9aa3ad" stroke-width="2"/><circle cx="' + (50 + k * 80) + '" cy="203" r="8" fill="none" stroke="#e08a00" stroke-width="3"/>').join('') +
+      '<g transform="translate(0 ' + (Math.sin(ph * 3) * 2) + ')">' + Array.from({ length: 22 }, (_, k) => kjMan(30 + (k % 11) * 82 + (k > 10 ? 40 : 0), k > 10 ? 300 : 290, k > 10 ? 1.45 : 1.25, k % 3 ? '#8f98a3' : '#6f7884')).join('') + kjMan(452, 296, 1.4, KJC, { kj: true }) + '</g>';
+    ov.push([450, 36, 'つぎは　' + nxt[0], 'sign']);
+    ov.push([452, 150, 'ぎゅうぎゅう…', 'hot']);
+  } else if (sc === 'street') {
+    const eve = h >= 17;
+    g = '<rect width="900" height="300" fill="' + sky + '"/>' + [[0, 60, 120], [130, 20, 110], [250, 80, 90], [350, 0, 140], [500, 40, 100], [610, 10, 130], [750, 50, 150]].map((b) => '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + (240 - b[1]) + '" fill="' + (eve ? '#3c4760' : '#7b8ca8') + '"/>' + Array.from({ length: 12 }, (_, k) => '<rect x="' + (b[0] + 10 + (k % 3) * (b[2] / 3)) + '" y="' + (b[1] + 14 + Math.floor(k / 3) * 30) + '" width="' + (b[2] / 3 - 16) + '" height="14" fill="' + (eve ? '#ffd45c' : '#c8dcf2') + '"/>').join('')).join('') +
+      '<rect y="240" width="900" height="60" fill="#c9c4b8"/>' +
+      Array.from({ length: 26 }, (_, k) => { const sp = (k % 2 ? 1 : -1) * (40 + (k % 5) * 9); const x = ((k * 61 + ph * sp) % 960 + 960) % 960 - 30; return kjMan(x, 262 + (k % 3) * 12, 0.8, '#7c8590', { walk: ph * 6 + k }); }).join('') +
+      kjMan(eve ? 600 - (h - 17.5) / 0.5 * 500 : 100 + (h - 7.58) / 0.92 * 650, 290, 1.05, KJC, { kj: true, walk: ph * 8, bag: true });
+    ov.push([450, 36, eve ? '東京駅へ（帰りのラッシュ）' : '丸の内　朝のラッシュ', 'sign']);
+  } else if (sc === 'office' || sc === 'lunch') {
+    if (sc === 'office') {
+      g = '<rect width="900" height="300" fill="#e9edf2"/><rect x="40" y="20" width="820" height="150" fill="' + sky + '"/>' + [[60, 70, 70], [150, 40, 60], [230, 90, 80], [330, 30, 70], [420, 60, 90], [530, 20, 60], [610, 80, 80], [710, 40, 90]].map((b) => '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + (170 - b[1]) + '" fill="#8797b0"/>').join('') +
+        '<path d="M40 20 H860 V170 H40Z M245 20 V170 M450 20 V170 M655 20 V170" stroke="#b5bcc6" stroke-width="6" fill="none"/>' +
+        [120, 450, 760].map((x, k) => '<rect x="' + (x - 90) + '" y="232" width="180" height="12" fill="#a0784f"/><rect x="' + (x - 40) + '" y="190" width="80" height="44" rx="4" fill="#1b2430"/><rect x="' + (x - 36) + '" y="194" width="72" height="34" fill="' + (k === 1 ? '#9cc7ea' : '#5f7894') + '"/>' + kjMan(x + (k === 1 ? 0 : 0), 300, 1.15, k === 1 ? KJC : '#8f98a3', { kj: k === 1 })).join('') +
+        '<g transform="translate(450 268)"><path d="M-20 0 h40" stroke="#5b6470" stroke-width="' + (3 + Math.abs(Math.sin(ph * 14)) * 2) + '"/></g>';
+      ov.push([450, 36, '丸の内のビルの中の会社', 'sign']);
+    } else {
+      g = '<rect width="900" height="300" fill="' + sky + '"/><rect x="560" y="40" width="300" height="220" fill="#f1e6d2" stroke="#8c7a5e" stroke-width="3"/><rect x="600" y="60" width="220" height="40" fill="#e23b4e"/><rect x="620" y="140" width="60" height="120" fill="#8a6a45"/>' +
+        '<rect y="250" width="900" height="50" fill="#c9c4b8"/>' + Array.from({ length: 13 }, (_, k) => kjMan(560 - k * 42, 278, 0.95, k === 6 ? KJC : '#8f98a3', { kj: k === 6, walk: k })).join('');
+      ov.push([710, 72, 'ランチ', 'sign2']); ov.push([300, 120, 'どこも行列…', 'hot']);
+    }
+  } else if (sc === 'dinner') {
+    g = room('<circle cx="770" cy="70" r="16" fill="#f4f1c9"/>') + '<rect x="200" y="186" width="300" height="14" fill="#a0784f"/><rect x="220" y="200" width="10" height="38" fill="#a0784f"/><rect x="470" y="200" width="10" height="38" fill="#a0784f"/>' +
+      '<ellipse cx="300" cy="182" rx="26" ry="7" fill="#fff" stroke="#8c7a5e"/><ellipse cx="400" cy="182" rx="22" ry="7" fill="#fff" stroke="#8c7a5e"/>' + kjMan(300, 236, 1.4, KJC, { kj: true }) + kjMan(410, 236, 1.2, '#d98aa0');
+    ov.push([450, 70, '藤沢の家で夕ごはん', '']);
+  }
+  return { g, ov };
+}
+function kjRouteSVG(h) {
+  const X0 = 150, X1 = 760, r = kjRoute(h);
+  const x = r <= -1 ? 70 : r < 0 ? 70 + (r + 1) * (X0 - 70) : r <= 1 ? X0 + r * (X1 - X0) : r < 2 ? X1 + (r - 1) * (840 - X1) : 840;
+  return '<rect width="900" height="64" fill="#fff"/><path d="M' + X0 + ' 34 H' + X1 + '" stroke="#f08a24" stroke-width="8" stroke-linecap="round"/><path d="M70 34 H' + X0 + ' M' + X1 + ' 34 H840" stroke="#c9cfd6" stroke-width="4" stroke-dasharray="6 6"/>' +
+    KJ_ST.map((s) => '<circle cx="' + (X0 + s[1] * (X1 - X0)) + '" cy="34" r="' + (s[0] === '藤沢' || s[0] === '東京' ? 9 : 6) + '" fill="#fff" stroke="#1b2430" stroke-width="3"/>').join('') +
+    '<rect x="56" y="22" width="28" height="22" fill="#fff" stroke="#1b2430" stroke-width="2.5"/><path d="M52 24 L70 10 L88 24" fill="#c9cfd6" stroke="#1b2430" stroke-width="2.5"/>' +
+    '<rect x="826" y="8" width="28" height="36" fill="#7b8ca8" stroke="#1b2430" stroke-width="2.5"/>' +
+    '<g transform="translate(' + x + ' 30)"><circle r="13" fill="' + KJC + '" stroke="#fff" stroke-width="3"/><circle cy="-3" r="5" fill="#f5c9a0"/></g>';
+}
+function scrKenji() {
+  return '<div class="sc-main"><p class="sc-k">プリント㉓「東京大都市圏の広がり」</p><h2 class="sc-h">藤沢市に住む、ケンジさんの一日</h2>' +
+    '<div class="kj"><div class="kj-route"><svg viewBox="0 0 900 64" id="kjR" aria-hidden="true"></svg><div id="kjRL"></div></div>' +
+    '<div class="kj-stage"><svg viewBox="0 0 900 300" id="kjS" aria-hidden="true"></svg><div id="kjO"></div><div class="kj-clock" id="kjClk"></div></div>' +
+    '<div class="kj-ctl"><button type="button" class="sc-exb" id="kjP">再生</button><input type="range" id="kjT" min="4" max="24" step="0.02" aria-label="時刻"><span class="kj-chips">' + [['起きる', 5.75], ['電車', 6.7], ['会社', 8.6], ['昼', 12.05], ['帰り', 18.02], ['ねる', 22.85]].map((c) => '<button type="button" data-kjgo="' + c[1] + '">' + c[0] + '</button>').join('') + '</span></div>' +
+    '<div class="kj-cap"><p class="kj-ct"><b id="kjCt"></b><span id="kjCh"></span></p><p class="kj-cc" id="kjCc"></p></div>' +
+    '<div class="kj-day"><div class="kj-bar" aria-hidden="true"><i class="h" style="left:0;width:' + (2.4 / 20 * 100) + '%"></i><i class="m" style="left:' + (2.4 / 20 * 100) + '%;width:' + (1.18 / 20 * 100) + '%"></i><i class="t" style="left:' + (3.58 / 20 * 100) + '%;width:' + (10.42 / 20 * 100) + '%"></i><i class="m" style="left:' + (14 / 20 * 100) + '%;width:' + (1.3 / 20 * 100) + '%"></i><i class="h" style="left:' + (15.3 / 20 * 100) + '%;width:' + (4.7 / 20 * 100) + '%"></i><b id="kjMk"></b></div>' +
+    '<p class="kj-leg"><span class="h">藤沢の家</span><span class="m">電車で移動（片道 約1時間）</span><span class="t">東京（約10時間）</span></p></div>' +
+    '<div class="kj-end" id="kjEnd" hidden><p>ケンジさんのように、ほかの県から東京都へ通ってくる人は、毎日<b>約336万人</b>。藤沢市の人口（約44.5万人）の<b>約7.5倍</b>です。</p><p class="hint">2020年 国勢調査。藤沢市の人口は2026年8月1日（藤沢市）。ケンジさんは架空の人物で、時刻はわかりやすくした例です。</p></div>' +
+    '<p class="kj-map"><button type="button" class="sc-hb" data-kjmap="1">3Dの地図で、みんなの動きを見る</button></p></div>';
+}
+function kjDraw() {
+  const S = $('#kjS'); if (!S) return false;
+  const h = state.clock, sc = kjScene(h), st = kjStage(h, KJ.t);
+  S.innerHTML = st.g; $('#kjR').innerHTML = kjRouteSVG(h);
+  const pc = (x, y) => 'left:' + (x / 900 * 100) + '%;top:' + (y / 300 * 100) + '%';
+  $('#kjO').innerHTML = st.ov.map((o) => '<span class="kj-ov ' + o[3] + '" style="' + pc(o[0], o[1]) + '">' + o[2] + '</span>').join('');
+  if ($('#kjRL').dataset.v !== '1') { $('#kjRL').dataset.v = '1'; $('#kjRL').innerHTML = '<span style="left:' + (70 / 9) + '%">家</span>' + KJ_ST.map((s) => '<span style="left:' + ((150 + s[1] * 610) / 9) + '%"' + (s[0] === '藤沢' || s[0] === '東京' ? ' class="b"' : '') + '>' + s[0] + '</span>').join('') + '<span style="left:' + (840 / 9) + '%">会社</span>'; }
+  const ct = clockText(h); $('#kjClk').textContent = ct;
+  if ($('#kjCt').dataset.k !== sc[2] + sc[0]) { $('#kjCt').dataset.k = sc[2] + sc[0]; $('#kjCt').textContent = sc[3]; $('#kjCc').textContent = sc[4]; }
+  $('#kjCh').textContent = ct;
+  $('#kjMk').style.left = ((Math.min(24, h) - 4) / 20 * 100) + '%';
+  const r = $('#kjT'); if (r && document.activeElement !== r) r.value = h;
+  $('#kjP').textContent = KJ.play ? '一時停止' : h >= 23.9 ? 'もう一度' : '再生';
+  $('#kjEnd').hidden = h < 22.8;
+  if (typeof updateClockUI === 'function') updateClockUI();
+  return true;
+}
+function kjRate(h) { return (h >= 8.6 && h < 11.9) || (h >= 13.1 && h < 17.4) || (h >= 19.6 && h < 22.7) ? 1.3 : 0.28; }
+function kjInit() {
+  state.clockPlay = false; if (state.clock < 4 || state.clock > 23.9) state.clock = 5.3;
+  KJ.play = !reduce; kjDraw(); clearInterval(KJ.iv);
+  let last = performance.now();
+  KJ.iv = setInterval(() => {
+    const now = performance.now(), dt = Math.min(0.2, (now - last) / 1000); last = now;
+    if (!$('#kjS')) { clearInterval(KJ.iv); KJ.iv = 0; KJ.play = false; return; }
+    KJ.t += dt;
+    if (state.clockPlay) { state.clockPlay = false; KJ.play = true; }
+    if (KJ.play && !paused) { state.clock = Math.min(24, state.clock + dt * kjRate(state.clock)); if (state.clock >= 24) KJ.play = false; }
+    kjDraw();
+  }, 80);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest && e.target.closest('#kjP,[data-kjgo],[data-kjmap],[data-kjback]'); if (!t) return;
+  if (t.id === 'kjP') { if (state.clock >= 23.9) state.clock = 5.3; KJ.play = !KJ.play; kjDraw(); SFX.tick(); return; }
+  if (t.dataset.kjgo) { state.clock = +t.dataset.kjgo; KJ.play = true; kjDraw(); SFX.tick(); return; }
+  if (t.dataset.kjmap) { KJ.map = true; KJ.play = false; state.clockPlay = true; renderScreen(STOPS[cur]); renderInfo(STOPS[cur]); kjBackBtn(); return; }
+  if (t.dataset.kjback) { KJ.map = false; renderScreen(STOPS[cur]); renderInfo(STOPS[cur]); kjBackBtn(); return; }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'kjT') { state.clock = +e.target.value; KJ.play = false; kjDraw(); } });
+function kjBackBtn() {
+  let b = $('#kjBack');
+  const show = STOPS[cur] && STOPS[cur].screen === 'kenji' && KJ.map && isOpen(STOPS[cur]);
+  if (!b) { if (!show) return; b = document.createElement('button'); b.id = 'kjBack'; b.type = 'button'; b.dataset.kjback = '1'; b.textContent = '▶ ケンジさんの一日にもどる'; document.getElementById('app').appendChild(b); }
+  b.hidden = !show;
+}
+/* ---------- 時価総額ランキング（1〜3位を予想→発表でロゴが出る） ---------- */
+const IMGB = (typeof BASE === 'string' ? BASE : '') + 'img/';
+const JK = [
+  { r: 1, n: 'トヨタ自動車', v: '約48.4兆円', hq: '愛知県豊田市（東京にも本社）', img: 'logo_toyota.png', tk: false },
+  { r: 2, n: '三菱UFJフィナンシャル・グループ', v: '約35.6兆円', hq: '東京都千代田区', img: 'logo_mufg.png', tk: true },
+  { r: 3, n: '日立製作所', v: '約25.8兆円', hq: '東京都千代田区', img: 'logo_hitachi.png', tk: true },
+  { r: 4, n: 'リクルートホールディングス', v: '約24.4兆円', hq: '東京都千代田区', img: 'logo_recruit.png', tk: true },
+  { r: 5, n: 'ソニーグループ', v: '約24.4兆円', hq: '東京都港区', img: 'logo_sony.png', tk: true },
+  { r: 6, n: 'ファーストリテイリング（ユニクロ・GU）', v: '約24.4兆円', hq: '山口県山口市（東京にも本部）', img: 'logo_fastretailing.png', tk: false }
+];
+let jkStep = 0; // 先生（と自由版）の発表：0〜3（3位→2位→1位の順）
+function jkShownN() { if (LIVE && !SENSEI) return ansShown(STOPS[cur]) ? 3 : 0; return jkStep; }
+function jkCard(x, open) {
+  return '<div class="jk-c r' + x.r + (open ? ' open' : '') + (x.r <= 3 ? ' top' : '') + '"><span class="jk-r">' + x.r + '<small>位</small></span>' +
+    (open ? '<img src="' + IMGB + x.img + '" alt="' + x.n + '"><p class="jk-n">' + x.n + '</p><p class="jk-v">' + x.v + '</p><p class="jk-hq' + (x.tk ? ' tk' : '') + '">本社：' + x.hq + '</p>' : '<span class="jk-q">？</span><p class="jk-n">どこだろう？</p>') + '</div>';
+}
+function scrJika() {
+  return '<div class="sc-main"><p class="sc-k">プリント㉔「東京に集まる本社と情報」の前に</p><h2 class="sc-h">日本の会社の時価総額ランキング</h2>' +
+    '<div class="jk-ex"><div class="jk-eq"><span class="jk-box"><b>株の値段</b><small>1株あたり</small></span><i>×</i><span class="jk-box"><b>株の数</b><small>その会社が出している数</small></span><i>＝</i><span class="jk-box big"><b>時価総額</b><small>会社をまるごと買うときのねだん</small></span></div></div>' +
+    '<div class="jk-board" id="jkB"></div><div class="jk-ctl" id="jkCtl"></div><div class="jk-after" id="jkA" hidden></div>' +
+    '<p class="hint">2026年12月ごろの値（日本の株式市場）。4〜6位はほぼ同じ金額で、日によって順位が入れかわります。資料：株価ランキングの公開データ（2026年12月）をもとに作成。</p></div>';
+}
+function jkDraw(anim) {
+  const B = $('#jkB'); if (!B) return;
+  const n = jkShownN(), open = (r) => r >= 4 || (r === 3 && n >= 1) || (r === 2 && n >= 2) || (r === 1 && n >= 3);
+  B.innerHTML = '<div class="jk-top">' + [2, 1, 3].map((r) => jkCard(JK[r - 1], open(r))).join('') + '</div><div class="jk-low">' + [4, 5, 6].map((r) => jkCard(JK[r - 1], true)).join('') + '</div>';
+  if (anim) B.querySelectorAll('.jk-c.top.open').forEach((c, k) => { c.style.animationDelay = (k * 0.35) + 's'; c.classList.add('flip'); });
+  const C = $('#jkCtl');
+  if (LIVE && !SENSEI) C.innerHTML = n >= 3 ? '' : '<p class="qwait">1〜3位はどこだと思う？ となりの人と予想しよう。先生が発表するまで待とう。</p>';
+  else C.innerHTML = n >= 3 ? '<button type="button" class="sc-hb" data-jk="reset">もう一度かくす</button>' : '<button type="button" class="sc-exb" data-jk="next">' + ['3位', '2位', '1位'][n] + 'を発表' + (n === 2 && LIVE && SENSEI && live.code ? '（生徒の画面にも出す）' : '') + '</button>';
+  const A = $('#jkA'); A.hidden = n < 3;
+  if (n >= 3) A.innerHTML = '<p>1位のトヨタの約48兆円は、日本の人口（約1億2300万人）で分けると、<b>1人あたり約39万円</b>。</p><p>6社のうち<b>4社の本社が東京都</b>（赤いしるし）。トヨタとファーストリテイリングも、東京に本社や本部を置いています。</p>';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-jk]'); if (!b) return;
+  if (b.dataset.jk === 'reset') { jkStep = 0; jkDraw(); SFX.tick(); return; }
+  jkStep = Math.min(3, jkStep + 1); jkDraw(false);
+  const c = $('#jkB .jk-c.r' + (4 - jkStep)); if (c) { c.classList.add('flip'); }
+  SFX.chime();
+  if (jkStep === 3 && LIVE && SENSEI && live.code) teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false });
+});
+/* ---------- 先生だけ：判断する・まとめるの画面を大きく映す ---------- */
+function scrBarDraw() {
+  const bar = $('#scrBar'); if (!bar) return;
+  const s = STOPS[cur], can = SENSEI && s && s.screen && !scr.hidden;
+  if (!can) { bar.hidden = true; document.body.classList.remove('scrbig'); return; }
+  const big = document.body.classList.contains('scrbig'), n = cur + 1;
+  const opn = LIVE && live.code && !live.all && n < STOPS.length && n > live.open;
+  bar.hidden = false;
+  bar.innerHTML = big ? '<button type="button" data-scb="prev"' + (cur === 0 ? ' disabled' : '') + '>← 前へ</button>' +
+      '<button type="button" data-scb="next" class="' + (opn ? 'op' : 'pri') + '"' + (n >= STOPS.length ? ' disabled' : '') + '>' + (n < STOPS.length ? '次へ：' + esc(STOPS[n].short) + (opn ? '（生徒にもひらく）' : '') + ' →' : '終点') + '</button>' +
+      '<button type="button" data-scb="timer">⏱ タイマー</button><button type="button" data-scb="small">× もとの画面にもどる</button>'
+    : '<button type="button" data-scb="big" class="pri">⛶ 大きく映す</button>';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-scb]'); if (!b) return;
+  const k = b.dataset.scb;
+  if (k === 'big') { document.body.classList.add('scrbig'); scrBarDraw(); SFX.tick(); return; }
+  if (k === 'small') { document.body.classList.remove('scrbig'); scrBarDraw(); SFX.tick(); return; }
+  if (k === 'timer') { if (typeof tmOpenPanel === 'function') tmOpenPanel($('#tmPanel').hidden); return; }
+  if (k === 'prev') { $('#prev').click(); return; }
+  if (k === 'next') { $('#next').click(); return; }
+});
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('scrbig') && $('#tmPanel').hidden && $('#tmBig').hidden) { document.body.classList.remove('scrbig'); scrBarDraw(); } });
 function renderScreen(s) {
   document.body.classList.toggle('scron', !!s.screen);
-  if (!s.screen || !isOpen(s)) { document.body.classList.remove('scron'); scr.hidden = true; scr.innerHTML = ''; return; }
-  scr.innerHTML = s.screen === 'koto' ? scrKoto() : s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : s.screen === 'anime' ? scrAnime() : scrKaku();
+  if (s.screen !== 'kenji') KJ.map = false;
+  kjBackBtn();
+  if (!s.screen || !isOpen(s) || (s.screen === 'kenji' && KJ.map)) { document.body.classList.remove('scron'); scr.hidden = true; scr.innerHTML = ''; scrBarDraw(); return; }
+  scr.innerHTML = s.screen === 'jika' ? scrJika() : s.screen === 'kenji' ? scrKenji() : s.screen === 'koto' ? scrKoto() : s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : s.screen === 'anime' ? scrAnime() : scrKaku();
   if (s.screen === 'genin') gxShow(1);
   if (s.screen === 'koto') ktInit();
+  if (s.screen === 'kenji') kjInit();
+  if (s.screen === 'jika') jkDraw(false);
   if (s.screen === 'anime') anInit();
-  scr.hidden = false; scr.scrollTop = 0;
+  scr.hidden = false; scr.scrollTop = 0; scrBarDraw();
   scr.classList.remove('enter'); void scr.offsetWidth; if (!reduce) scr.classList.add('enter');
   if (tmEnd) toggleTimer(0);
 }
@@ -1129,6 +1474,15 @@ document.addEventListener('input', (e) => { if (e.target.id === 'ktR') { ktYr = 
 const icBar = (t, v, mx, lab, c) => '<div class="icb"><span>' + t + '</span><i style="width:' + (v / mx * 100) + '%;background:' + (c || '#e08a00') + '"></i><b>' + lab + '</b></div>';
 const icCity = (half) => '<span class="iccw"><svg viewBox="0 0 40 30" class="icc' + (half ? ' half' : '') + '"><rect x="2" y="12" width="9" height="16"/><rect x="13" y="4" width="11" height="24"/><rect x="26" y="9" width="12" height="19"/></svg><small>藤沢市' + (half ? '½' : '') + '</small></span>';
 const icRoom = () => '<svg viewBox="0 0 30 26" class="icr"><rect x="1" y="1" width="28" height="24" rx="3" fill="#fff" stroke="#2f6fb3" stroke-width="2"/>' + [0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => '<rect x="' + (4 + c * 6.2) + '" y="' + (6 + r * 6.2) + '" width="4" height="3.4" fill="#2f6fb3"/>').join('')).join('') + '</svg>';
+function icBigBtn() { return SENSEI ? '<button type="button" class="icbb" data-icbig="1">⛶ 大きく映す</button>' : ''; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-icbig],[data-icbigx]'); if (!b) return;
+  let z = $('#icBig');
+  if (!z) { z = document.createElement('div'); z.id = 'icBig'; z.hidden = true; z.innerHTML = '<button type="button" class="icbig-x" data-icbigx="1">× もとの画面にもどる</button><div class="icbig-c"></div>'; document.body.appendChild(z); z.addEventListener('click', (ev) => { if (ev.target === z) z.hidden = true; }); }
+  if (b.dataset.icbigx) { z.hidden = true; return; }
+  z.querySelector('.icbig-c').innerHTML = $('#infocard').innerHTML; z.hidden = false; SFX.tick();
+});
+window.addEventListener('keydown', (e) => { const z = $('#icBig'); if (e.key === 'Escape' && z && !z.hidden) z.hidden = true; });
 function icTsukin() {
   return '<p class="ic-h">毎日、ほかの県から東京都へ通ってくる人</p><p class="ic-big">約336万人</p>' +
     '<div class="ic-cities">' + Array.from({ length: 7 }, () => icCity()).join('') + icCity(true) + '</div>' +
@@ -1139,31 +1493,31 @@ function icTsukin() {
 function icChiho() {
   return '<p class="ic-h">東京圏に入ってくる人のほうが、出ていく人より多い（2025年）</p><p class="ic-big">12万3534人<small>多い</small></p>' +
     '<p class="ic-eq">1日にすると<b>約340人</b>。35人のクラスなら、毎日<b>約10クラス分</b>の人が東京圏へ</p><div class="ic-rooms">' + Array.from({ length: 10 }, () => icRoom()).join('') + '</div>' +
-    '<p class="ic-h2">東京都に入ってくる人が多い年れい（東京都の転入超過）</p>' + AGES.map((a) => icBar(a[0], a[1], 57263, (a[1] / 1e4).toFixed(1) + '万人', a[0] === '20〜24歳' ? '#e23b4e' : '#9aa3ad')).join('') +
-    '<p class="ic-f">総務省「住民基本台帳人口移動報告 2025年結果」。1日あたりは 12万3534人÷365日 で計算。</p>';
+    '<p class="ic-f">総務省「住民基本台帳人口移動報告 2025年結果」。1日あたりは 12万3534人÷365日 で計算。その多くは20〜24歳。</p>';
 }
 function icKadai() {
   const row = (k, a, b) => '<div class="ick"><span class="ick-k">' + k + '</span><div>' + a + '</div><div>' + b + '</div></div>';
   return '<p class="ic-h">ジャカルタと東京をくらべると</p><div class="ick hd"><span></span><b>ジャカルタ</b><b>東京</b></div>' +
-    row('人の集まり', '<i class="ick-bar" style="width:' + (30 / 37 * 100) + '%"></i>都市圏に約3000万人', '<i class="ick-bar" style="width:100%"></i>東京圏に約3700万人') +
+    row('集まっている人', '<i class="ick-bar" style="width:' + (30 / 37 * 100) + '%"></i>都市圏に約3000万人', '<i class="ick-bar" style="width:100%"></i>東京圏に約3700万人') +
+    row('国の人口のうち', '<span class="ick-pie" style="--p:10"></span><b class="ick-n">約1割</b>', '<span class="ick-pie" style="--p:29"></span><b class="ick-n r">約3割</b>') +
     row('地面', '<em class="dn">↓</em> いまも沈む（最大で年に約15cm）', '<em class="st">■</em> 沈むのは止めた（1970年代半ば）') +
-    row('心配な自然', '市の約40%が海面より低い', '首都直下地震（30年以内に70%程度）') +
-    row('国が選んだ道', '<b class="ick-go">首都を移す（建設中）</b>', '<b class="ick-q">？　今日、考える</b>') +
-    '<p class="ic-f">東京圏の人口は2020年 国勢調査（1都3県）。</p>';
+    row('国が選んだ道', '<b class="ick-go">首都を移す（建設中）</b>', '<b class="ick-q">？　首都は東京のまま</b>') +
+    '<p class="ick-msg">東京は、ジャカルタよりも国の中で集まっている。それでも、首都はそのまま。集まっていることは、日本にとって得？　損？</p>' +
+    '<p class="ic-f">東京圏は2020年 国勢調査（1都3県）。ジャカルタは都市圏の人口をインドネシアの人口（約2億8000万人）でわった、おおよその割合。</p>';
 }
 /* ---------- 千代田区の昼と夜（ピクトグラム） ---------- */
 function renderInfo(s) {
   const el = $('#infocard'); if (!el) return;
-  if (!isOpen(s)) { el.hidden = true; return; }
+  if (!isOpen(s) || (s.screen && !(s.screen === 'kenji' && KJ.map))) { el.hidden = true; return; }
   const card = s.id === 'tsukin' ? icTsukin() : s.id === 'chiho' ? icChiho() : s.id === 'kadai' ? icKadai() : '';
-  if (card) { el.innerHTML = card; el.className = 'wide'; el.hidden = false; el.classList.add('wide'); void el.offsetWidth; el.classList.add('on'); return; }
+  if (card) { el.innerHTML = card + icBigBtn(); el.className = 'wide'; el.hidden = false; el.classList.add('wide'); void el.offsetWidth; el.classList.add('on'); return; }
   el.className = '';
   if (s.id !== 'chiyoda') { el.hidden = true; return; }
   const pp = (n, cls) => Array.from({ length: n }, (_, k) => '<svg style="--k:' + k + '" viewBox="-10 -30 20 31" class="' + cls + '"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg>').join('');
   el.innerHTML = '<p class="ic-h">千代田区にいる人</p>' +
     '<div class="ic-row n"><span class="ic-l">夜<small>住んでいる人</small></span><span class="ic-p">' + pp(1, 'pn') + '</span><b>約6.7万人</b></div>' +
     '<div class="ic-row d"><span class="ic-l">昼<small>働く・学ぶ人も</small></span><span class="ic-p">' + pp(17, 'pd') + '<svg style="--k:17" viewBox="-10 -30 20 31" class="pd half"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg></span><b>約117万人</b></div>' +
-    '<p class="ic-f">1人の形＝約6.7万人。昼は夜の約17倍（2020年 国勢調査）</p>';
+    '<p class="ic-f">1人の形＝約6.7万人。昼は夜の約17倍（2020年 国勢調査）</p>' + icBigBtn();
   el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
 }
 /* ---------- 空の時計（昼と夜） ---------- */
@@ -1458,7 +1812,10 @@ function updateChange() {
 }
 function quizScore() { const qs = STOPS.filter((x) => x.quiz); const done = qs.filter((x) => state.rev[x.id] && state.rev[x.id].pick >= 0); return { n: qs.length, ok: done.filter((x) => state.rev[x.id].pick === x.quiz.a).length, done: done.length }; }
 const state = { yr: 2020, share: 'hq', clock: 5, clockPlay: true, pol: { gov: false, hq: false, uni: false, tele: false }, rev: {}, world: 'kor', sinkYr: 0, sinkPlay: false };
-const isOpen = (s) => !s.quiz || !!state.rev[s.id];
+// 授業モードの生徒は、先生が「答えを発表」するまで答えが見えない（先に進んだ駅のクイズは発表ずみ）
+function ansShown2(s) { if (live.all) return true; const i = STOPS.indexOf(s); return i < live.open || (i === live.open && !!live.rv); }
+function ansShown(s) { if (!s || !LIVE || SENSEI || live.all) return true; const i = STOPS.indexOf(s); return i < live.open || (i === live.open && !!live.rv); }
+const isOpen = (s) => !s.quiz || (!!state.rev[s.id] && ansShown(s));
 let cur = 0, paused = reduce;
 
 /* ---------- panel ---------- */
@@ -1477,8 +1834,11 @@ function renderPanel() {
   let h = '<p class="kicker">' + L.name + '<span>' + k + ' / ' + n.length + (s.quiz ? '　クイズ' : '') + '</span></p>';
   if (s.quiz) {
     const r = state.rev[s.id];
-    h += '<p class="qq">Q. ' + s.quiz.q + '</p><div class="choices" role="group" aria-label="答えをえらぶ">' + s.quiz.ch.map((c, i) => { const cl = r ? (i === s.quiz.a ? 'ok' : (i === r.pick ? 'ng' : '')) : ''; return '<button type="button" data-ans="' + i + '"' + (r ? ' disabled class="' + cl + '"' : '') + '>' + (cl === 'ok' ? '○ ' : cl === 'ng' ? '× ' : '') + c + '</button>'; }).join('') + '</div>';
-    if (!r) { h += '<p class="hint">えらぶと、地図が動いて答えがわかります。<button type="button" class="linkb" data-hint="1">ヒント</button><button type="button" class="linkb" data-ans="-1">答えだけ見る</button></p><p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
+    h += '<p class="qq">Q. ' + s.quiz.q + '</p><div class="choices" role="group" aria-label="答えをえらぶ">' + s.quiz.ch.map((c, i) => { const rs = r && ansShown(s), cl = rs ? (i === s.quiz.a ? 'ok' : (i === r.pick ? 'ng' : '')) : (r && i === r.pick ? 'pk' : ''); return '<button type="button" data-ans="' + i + '"' + (r ? ' disabled class="' + cl + '"' : '') + '>' + (cl === 'ok' ? '○ ' : cl === 'ng' ? '× ' : '') + c + '</button>'; }).join('') + '</div>';
+    const tRev = LIVE && SENSEI && live.code ? (ansShown2(s) ? '<p class="trev done">✓ 生徒の画面にも答えが出ています</p>' : '<button type="button" class="trev" data-tc="reveal">答えを発表する（生徒の画面にも出す）</button>') : '';
+    if (r && !ansShown(s)) { h += '<p class="qwait">えらんだね。先生が答えを発表するまで、まわりと「なぜそう思った？」を話して待とう。</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
+    if (!r) { h += '<p class="hint">' + (LIVE && !SENSEI ? 'えらんだら、先生の発表を待とう。' : 'えらぶと、地図が動いて答えがわかります。') + '<button type="button" class="linkb" data-hint="1">ヒント</button>' + (LIVE && (!SENSEI || live.code) ? '' : '<button type="button" class="linkb" data-ans="-1">答えだけ見る</button>') + '</p>' + tRev + '<p class="qhint" id="qhint" hidden>ヒント：' + s.quiz.hint + '</p>' + tmHTML(s); panelBody.innerHTML = rubyfy(h); finishPanel(s); return; }
+    h += tRev;
     if (r.pick >= 0) h += '<p class="verdict ' + (r.pick === s.quiz.a ? 'ok' : 'ng') + '">' + (r.pick === s.quiz.a ? '正解！' : 'ざんねん！') + '</p>';
   }
   h += '<h1>' + s.title + '</h1>' + s.body;
@@ -1498,7 +1858,6 @@ function renderPanel() {
   }
   if (s.legend) h += '<ul class="legend">' + s.legend + '</ul>';
   if (s.stats) h += '<dl class="stats">' + s.stats().map((x) => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
-  if (s.hk !== undefined && state.rev[s.id]) h += '<p class="ws"><span>この時間の「良い面（得）」と「困る面（損）」は何だった？ ワークシート１の＋／－表に書こう</span></p>' + hintHTML([s.hk]);
 
   if (s.controls === 'sink') h += '<div class="ctl sinkc"><div class="clock"><output id="skY"></output><button type="button" id="skPlay"></button></div><input type="range" id="skR" min="0" max="25" step="0.1" aria-label="年数"><div class="ticks"><span>いま</span><span>5年後</span><span>10年後</span><span>15年後</span><span>20年後</span><span>25年後</span></div><div class="meters"><div><b id="skD"></b><span>沈んだ深さ</span></div><div><b id="skH"></b><span>海面とくらべた地面の高さ</span></div></div></div>';
   if (s.zk === 'anime' && isOpen(s)) h += '<button type="button" class="zkb" data-zk="anime"><span>図解</span><em>集まると、新しい仕事が生まれる？ ― アニメができるまで</em></button>';
@@ -1612,7 +1971,6 @@ function onUI(e) {
   if (an && !an.disabled) {
     const s = STOPS[cur], pick = +an.dataset.ans; state.rev[s.id] = { pick }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal();
     if (pick < 0) SFX.chime(); else if (pick === s.quiz.a) SFX.ok(); else SFX.ng();
-    if (s.hk !== undefined) setTimeout(() => { SFX.pop(); toast('ワークシート１の＋／－表に書きこもう'); }, 650);
     return;
   }
   const dv = e.target.closest('[data-dv]');
@@ -1692,14 +2050,93 @@ window.addEventListener('hashchange', () => { const i = STOPS.findIndex((s) => '
 function togglePause() { paused = !paused; $('#pause').textContent = paused ? '再生' : '一時停止'; $('#pause').setAttribute('aria-pressed', String(paused)); }
 $('#pause').addEventListener('click', togglePause);
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.closest('.choices') && !b.closest('.drow') && !b.closest('.cls') && !b.closest('[data-view]')) SFX.tick(); }, true);
-function setSound(v) { SFX.set(v); $('#tSound').setAttribute('aria-pressed', String(v)); $('#tSound').textContent = v ? '音' : '音なし'; saved.ui.sound = v; persist(); }
+/* ---------- 先生のタイマー（授業モードでは生徒の画面にも同じ時間が出る） ---------- */
+const TM = { dur: 0, end: 0, left: 0, off: 0, set: 180000, rang: false, iv: 0 };
+function tmLeft() { return TM.end ? Math.max(0, TM.end - (Date.now() + TM.off)) : (TM.left || 0); }
+function tmFmt(ms) { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+function tmState() { if (!TM.dur) return 'off'; const l = tmLeft(); if (TM.end) return l > 0 ? 'run' : 'end'; return l > 0 ? (l < TM.dur ? 'pause' : 'ready') : 'end'; }
+function tmApply(t, now) {
+  const prev = TM.end + ':' + TM.left + ':' + TM.dur;
+  if (now) TM.off = now - Date.now();
+  TM.dur = (t && t.dur) || 0; TM.end = (t && t.end) || 0; TM.left = (t && t.left) || 0;
+  if (prev !== TM.end + ':' + TM.left + ':' + TM.dur) TM.rang = tmState() === 'end';
+  if (TM.dur && !SENSEI && !TM.end && !TM.left) TM.rang = true;
+  tmLoop(); tmDraw();
+}
+function tmLocal(c, ms) {
+  const now = Date.now() + TM.off;
+  if (c === 'start') { if (ms !== undefined) TM.dur = ms; const go = ms !== undefined ? ms : (TM.left || TM.dur); TM.end = now + go; TM.left = 0; }
+  else if (c === 'pause') { if (TM.end) { TM.left = Math.max(0, TM.end - now); TM.end = 0; } }
+  else if (c === 'reset') { if (ms !== undefined) TM.dur = ms; TM.end = 0; TM.left = TM.dur; }
+  else if (c === 'off') { TM.dur = 0; TM.end = 0; TM.left = 0; }
+  TM.rang = false;
+}
+function tmCmd(c, ms) {
+  tmLocal(c, ms); tmLoop(); tmDraw(); SFX.tick();
+  if (LIVE && SENSEI && live.code) {
+    const arg = { code: live.code, key: live.key, tm: c }; if (ms !== undefined) arg.ms = ms;
+    call('tourSet', arg).then((r) => { if (r && r.ok === false) throw new Error(r.err); applyState(r); }).catch(() => toast('タイマーを生徒に送れませんでした。もう一度おしてください'));
+  }
+}
+function tmLoop() { if (TM.iv) return; TM.iv = setInterval(() => { tmDraw(); if (tmState() === 'end' && !TM.rang) { TM.rang = true; if (SENSEI) SFX.chime(); } if (tmState() === 'off' && $('#tmPanel').hidden && $('#tmBig').hidden) { clearInterval(TM.iv); TM.iv = 0; } }, 250); }
+function tmPanelHTML() {
+  const st = tmState(), run = st === 'run', l = st === 'off' ? TM.set : tmLeft();
+  const pr = [1, 3, 5, 10, 15].map((m) => '<button type="button" class="pr" data-tmset="' + m * 60000 + '">' + m + '分</button>').join('');
+  return '<p class="tmp-h"><span>タイマー' + (LIVE && live.code ? '（生徒の画面にも出ます）' : '') + '</span><button type="button" data-tmx="1" aria-label="とじる">×</button></p>' +
+    '<p class="tmp-t' + (run ? ' run' : '') + '" id="tmPanelT">' + tmFmt(l) + '</p>' +
+    (run ? '' : '<div class="tmp-row">' + pr + '</div><div class="tmp-row"><button type="button" data-tmadd="-60000">−1分</button><button type="button" data-tmadd="-10000">−10秒</button><button type="button" data-tmadd="10000">＋10秒</button><button type="button" data-tmadd="60000">＋1分</button></div>') +
+    '<div class="tmp-row">' + (run ? '<button type="button" class="go" data-tmc="pause">一時停止</button>' : st === 'pause' ? '<button type="button" class="go" data-tmc="resume">つづける</button>' : '<button type="button" class="go" data-tmc="start">スタート</button>') +
+    (st !== 'off' ? '<button type="button" data-tmc="reset">リセット</button>' : '') + '</div>' +
+    '<div class="tmp-row"><button type="button" class="wide" data-tmbig="1">大きく映す</button>' + (st !== 'off' ? '<button type="button" class="wide" data-tmc="off">タイマーを消す</button>' : '') + '</div>' +
+    '<p class="tmp-n">時間を決めて「スタート」。動いている間は、画面の左上にのこり時間が出ます。</p>';
+}
+let tmPanelSig = '';
+function tmDraw() {
+  const st = tmState(), l = tmLeft(), txt = tmFmt(st === 'off' ? TM.set : l);
+  const bd = $('#tmBadge');
+  if (bd) {
+    bd.hidden = st === 'off' || st === 'ready';
+    bd.className = 'tmb2' + (st === 'end' ? ' end' : st === 'pause' ? ' pz' : l <= 60000 ? ' warn' : '');
+    $('#tmBadgeT').textContent = st === 'end' ? '時間です！' : txt; $('#tmBadgeS').textContent = st === 'pause' ? '一時停止中' : st === 'end' ? '' : 'のこり';
+  }
+  const pn = $('#tmPanel');
+  if (pn && !pn.hidden) { const sig = st + ':' + (st === 'off' ? TM.set : ''); if (sig !== tmPanelSig) { pn.innerHTML = tmPanelHTML(); tmPanelSig = sig; } const t = $('#tmPanelT'); if (t) t.textContent = st === 'end' ? '0:00' : txt; }
+  const bg = $('#tmBig');
+  if (bg && !bg.hidden) {
+    bg.className = 'tmbig' + (st === 'end' ? ' end' : l <= 60000 && st === 'run' ? ' warn' : '');
+    $('#tmBigT').textContent = st === 'end' ? '0:00' : txt;
+    $('#tmBigBar').style.width = (TM.dur ? Math.max(0, Math.min(1, l / TM.dur)) * 100 : (st === 'off' ? 100 : 0)) + '%';
+    const c = st === 'run' ? '<button type="button" class="go" data-tmc="pause">一時停止</button>' : st === 'pause' ? '<button type="button" class="go" data-tmc="resume">つづける</button>' : st === 'end' ? '<button type="button" data-tmc="reset">リセット</button>' : '<button type="button" class="go" data-tmc="start">スタート</button>';
+    const ctl = $('#tmBigCtl'), sig = 'b' + st; if (ctl.dataset.sig !== sig) { ctl.innerHTML = c + '<button type="button" data-tmbigx="1">× もどる</button>'; ctl.dataset.sig = sig; }
+  }
+}
+function tmOpenPanel(v) { const pn = $('#tmPanel'); pn.hidden = !v; $('#tTimer').setAttribute('aria-expanded', String(v)); tmPanelSig = ''; tmLoop(); tmDraw(); }
+if (SENSEI) {
+  $('#tTimer').hidden = false;
+  $('#tTimer').addEventListener('click', () => tmOpenPanel($('#tmPanel').hidden));
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-tmset],[data-tmadd],[data-tmc],[data-tmx],[data-tmbig],[data-tmbigx]'); if (!b) return;
+    if (b.dataset.tmx) { tmOpenPanel(false); return; }
+    if (b.dataset.tmbig) { $('#tmBig').hidden = false; $('#tmBig').querySelector('#tmBigCtl').dataset.sig = ''; tmOpenPanel(false); tmLoop(); tmDraw(); return; }
+    if (b.dataset.tmbigx) { $('#tmBig').hidden = true; return; }
+    if (b.dataset.tmset) { TM.set = +b.dataset.tmset; if (tmState() !== 'off') tmCmd('reset', TM.set); tmPanelSig = ''; tmDraw(); SFX.tick(); return; }
+    if (b.dataset.tmadd) { const st = tmState(); const base = st === 'off' ? TM.set : (tmLeft() || TM.dur); TM.set = Math.max(10000, Math.min(5400000, base + (+b.dataset.tmadd))); if (st !== 'off') tmCmd('reset', TM.set); tmPanelSig = ''; tmDraw(); SFX.tick(); return; }
+    const c = b.dataset.tmc;
+    if (c === 'start') { const st = tmState(); tmCmd('start', st === 'off' ? TM.set : (TM.left || TM.dur || TM.set)); }
+    else if (c === 'resume') tmCmd('start');
+    else if (c === 'pause' || c === 'reset' || c === 'off') tmCmd(c, c === 'reset' ? (TM.dur || TM.set) : undefined);
+    tmPanelSig = ''; tmDraw();
+  });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#tmBig').hidden) $('#tmBig').hidden = true; else if (!$('#tmPanel').hidden) tmOpenPanel(false); } });
+}
+function setSound(v) { if (!SENSEI) v = false; SFX.set(v); $('#tSound').setAttribute('aria-pressed', String(v)); $('#tSound').textContent = v ? '音' : '音なし'; saved.ui.sound = v; persist(); }
 $('#tSound').addEventListener('click', () => setSound(!SFX.on));
 $('#tFull').addEventListener('click', () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { toast('この画面では全画面にできません'); } });
-function setTool(id, cls, on) { document.body.classList.toggle(cls, on); $(id).setAttribute('aria-pressed', String(on)); saved.ui[cls] = on; persist(); }
+function setTool(id, cls, on) { document.body.classList.toggle(cls, on); $(id).setAttribute('aria-pressed', String(on)); saved.ui[cls === 'furi' && SENSEI ? 'furiT' : cls] = on; persist(); }
 $('#tFuri').addEventListener('click', () => setTool('#tFuri', 'furi', !document.body.classList.contains('furi')));
 $('#tBig').addEventListener('click', () => setTool('#tBig', 'big', !document.body.classList.contains('big')));
 $('#tLite').addEventListener('click', () => { setTool('#tLite', 'lite', !document.body.classList.contains('lite')); applyLite(); });
-['furi', 'big'].forEach((c) => { if (c === 'furi' ? saved.ui.furi !== false : saved.ui[c]) { document.body.classList.add(c); $('#t' + { furi: 'Furi', big: 'Big' }[c]).setAttribute('aria-pressed', 'true'); } });
+['furi', 'big'].forEach((c) => { if (c === 'furi' ? (SENSEI ? saved.ui.furiT === true : saved.ui.furi !== false) : saved.ui[c]) { document.body.classList.add(c); $('#t' + { furi: 'Furi', big: 'Big' }[c]).setAttribute('aria-pressed', 'true'); } });
 FURIGANA.start();
 if (SENSEI) { document.body.classList.add('sensei'); $('#sbadge').hidden = false; }
 if (LIVE) document.body.classList.add('live');
@@ -1717,12 +2154,32 @@ if (paused) { $('#pause').textContent = '再生'; $('#pause').setAttribute('aria
 const COL = { sky: 0xdfe7ec, sea: 0x86b3c9, land: 0xf2efe6, land2: 0xe4e0d4, ken: 0xf08a7e, tokyo: 0xd7263d, up: 0xd7263d, down: 0x2f6fb3, park: 0xa9cf8f, river: 0x7fb3cc, edge: 0x5b6470 };
 let renderer = null, camera = null, japan = null, city = null, active = null;
 const labels = [];
+// 千代田区の駅：地図のラベルに小さな写真。タップすると大きく
+const PHOTOS = {
+  '東京駅': [['ph_tokyo_st.jpg', '東京駅（千代田区）']],
+  '皇居': [['ph_kokyo.jpg', '皇居（千代田区）']],
+  '国会議事堂': [['ph_kokkai.jpg', '国会議事堂（千代田区）']],
+  '大手町・丸の内（大会社の本社）': [['ph_otemachi.jpg', '大手町のビル街（千代田区）'], ['ph_marunouchi_air.jpg', '丸の内・大手町を空から（千代田区）']],
+  'テレビ局（汐留）': [['logo_ntv.png', '日本テレビ（港区汐留）']],
+  'テレビ局（赤坂）': [['logo_tbs.png', 'TBS（港区赤坂）']],
+  'テレビ局（六本木）': [['ph_tvasahi.jpg', 'テレビ朝日（港区六本木）']],
+  '東京都庁': [['ph_tocho.jpg', '東京都庁（新宿区）']]
+};
+function phOpen(src, cap) {
+  let z = $('#phBox');
+  if (!z) { z = document.createElement('div'); z.id = 'phBox'; z.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="phx">× とじる</button>'; document.body.appendChild(z); z.addEventListener('click', () => { z.hidden = true; }); }
+  z.querySelector('img').src = IMGB + src; z.querySelector('img').alt = cap; z.querySelector('figcaption').textContent = cap; z.hidden = false; SFX.pop();
+}
+document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-ph]'); if (!t) return; e.stopPropagation(); phOpen(t.dataset.ph, t.dataset.cap); }, true);
+window.addEventListener('keydown', (e) => { const z = $('#phBox'); if (e.key === 'Escape' && z && !z.hidden) z.hidden = true; });
 function label(scene, set, text, getPos, dx, dy, cls) {
   const el = document.createElement('div'); el.className = 'lab' + (cls ? ' ' + cls : '');
   dx = dx === undefined ? 30 : dx; dy = dy === undefined ? -28 : dy;
   if (window.innerWidth < 700) { dx = Math.round(dx * 0.55); dy = Math.round(dy * 0.6); }
   el.innerHTML = '<svg width="2" height="2"><line x1="0" y1="0" x2="' + dx + '" y2="' + dy + '"/></svg><i></i><span></span>';
   const chip = el.querySelector('span'); chip.textContent = text;
+  const ph = scene === 'city' && set === 'toshin' && PHOTOS[text];
+  if (ph) { chip.classList.add('ph'); chip.dataset.ph = ph[0][0]; chip.dataset.cap = ph[0][1]; chip.insertAdjacentHTML('beforeend', ph.map((x) => '<img class="lab-th" data-ph="' + x[0] + '" data-cap="' + x[1] + '" src="' + IMGB + x[0] + '" alt="' + x[1] + '">').join('')); }
   chip.style.left = dx + 'px'; chip.style.top = dy + 'px';
   chip.style.transform = 'translate(' + (dx < 0 ? '-100%' : '0') + ',' + (dy < 0 ? '-100%' : '0') + ')';
   document.getElementById('labels').appendChild(el);
@@ -1890,6 +2347,7 @@ function buildJapan() {
   tl('jtop', TOKYO, '東京都', 46, -46, 'hot big'); tl('jtop', 13, '神奈川県', -10, 56); tl('jtop', 10, '埼玉県', -66, -40); tl('jtop', 11, '千葉県', 60, 10);
   tl('jtop', 26, '大阪府', -50, -50); tl('jtop', 22, '愛知県', -40, 50); tl('jtop', 0, '北海道', 40, -30); tl('jtop', 39, '福岡県', -40, -40);
   tl('tokyoTop', TOKYO, '東京圏へ', 50, -50, 'hot big');
+  tl('jup25', TOKYO, '東京都　増えた', 70, 20, 'hot'); tl('jup25', 46, '沖縄県　増えた', 60, -30, 'hot'); tl('jup25', 13, '神奈川県　減った', 60, 40); tl('jup25', 26, '大阪府　減った', -60, -50); tl('jup25', 0, '北海道　減った', 50, -40);
   tl('jchange', 10, '埼玉県 ' + '+' + pct(change(10), 0), -90, -60, 'hot'); tl('jchange', TOKYO, '東京都 +' + pct(change(12), 0), 70, 20);
   tl('jchange', 4, '秋田県 ' + pct(change(4), 0), 50, -70); tl('jchange', 31, '島根県 ' + pct(change(31), 0), -50, -40); tl('jchange', 41, '長崎県 ' + pct(change(41), 0), -50, 30);
 
@@ -1901,6 +2359,7 @@ function buildJapan() {
       let c = COL.land;
       if (cfg.color === 'ken' && KEN.indexOf(p.i) >= 0) c = p.i === TOKYO ? COL.tokyo : COL.ken;
       if (cfg.color === 'tokyo' && p.i === TOKYO) c = COL.tokyo;
+      if (cfg.color === 'up25') c = UP25.indexOf(p.i) >= 0 ? COL.up : COL.down;
       p.colT.copy(lin(c));
       if (cfg.color === 'change') { const ch = change(p.i); p.colT.copy(lin(COL.land)).lerp(lin(ch < 0 ? COL.down : COL.up), ch < 0 ? 0.6 + 0.4 * Math.min(1, -ch / 0.25) : 0.2 + 0.8 * Math.min(1, ch / 1.6)); }
     });
@@ -1950,6 +2409,7 @@ function buildJapan() {
     },
     pick(ray) { const hit = ray.intersectObjects(prefs.map((p) => p.mesh), false)[0]; if (!hit) return null; const p = prefs[hit.object.userData.pref]; const s = STOPS[cur];
       let line2 = '人口 ' + man(popAt(p.i, cfg.mode === 'pop' ? yrNow : 2020)) + '人（' + Math.round(cfg.mode === 'pop' ? yrNow : 2020) + '年）';
+      if (cfg.color === 'up25') line2 = '2020年→2025年 ' + (UP25.indexOf(p.i) >= 0 ? '増えた' : '減った');
       if (cfg.color === 'change') line2 = '1960年→2020年 ' + (change(p.i) >= 0 ? '+' : '') + pct(change(p.i), 1);
       return { point: hit.point, html: '<b>' + p.name + '</b>' + line2 }; }
   };
@@ -2145,9 +2605,9 @@ function buildCity() {
   L('term', '池袋', 139.7109, 35.7295, 0.4, -40, -36); L('term', '東京スカイツリー', 139.8107, 35.7101, 2.9, 30, -20); L('term', '東京タワー', 139.7454, 35.6586, 1.5, 40, 30);
   L('edge', '神奈川県から（藤沢・横浜方面）', 139.62, 35.6, 0.15, -30, 40, 'hot'); L('edge', '埼玉県から', 139.70, 35.80, 0.15, -30, -34, 'hot'); L('edge', '千葉県から', 139.91, 35.70, 0.15, 30, -30, 'hot');
   L('toshin', '皇居', 139.7530, 35.6855, 0.12, -54, -30); L('toshin', '国会議事堂', 139.7449, 35.6759, 0.25, -90, -14, 'hot'); L('toshin', '霞が関（国の役所）', 139.7510, 35.6735, 0.4, -30, 76, 'hot');
-  L('toshin', '大手町・丸の内（大会社の本社）', 139.7655, 35.6860, 0.6, 40, -60, 'hot'); L('toshin', '東京駅', 139.7671, 35.6812, 0.2, 60, 10);
+  L('toshin', '大手町・丸の内（大会社の本社）', 139.7655, 35.6860, 0.6, 40, -60, 'hot'); L('toshin', '東京駅', 139.7671, 35.6812, 0.2, 120, -40);
   L('toshin', 'テレビ局（お台場）', 139.7745, 35.6268, 0.4, 40, 20); L('toshin', 'テレビ局（汐留）', 139.7600, 35.6646, 0.5, 60, 30); L('toshin', 'テレビ局（赤坂）', 139.7362, 35.6721, 0.5, -40, -66); L('toshin', 'テレビ局（六本木）', 139.7290, 35.6590, 0.5, -70, 40);
-  L('toshin', '東京都庁', 139.6917, 35.6896, 1.2, -40, -40);
+  L('toshin', '東京都庁', 139.6917, 35.6896, 1.2, -40, -40); L('toshin', 'テレビ局（六本木）', 139.7290, 35.6590, 0.4, -60, 30);
   L('quake', '首都直下地震（イメージ）', 139.75, 35.63, 0.6, 50, -60, 'hot big');
   L('quake', '大手町・丸の内', 139.7655, 35.6860, 0.6, 40, -40);
   L('quake', '霞が関・国会', 139.7480, 35.6745, 0.3, -60, -30);
@@ -2492,7 +2952,8 @@ function frame(now) {
 cur = Math.max(0, STOPS.findIndex((s) => '#' + s.id === location.hash));
 if (STOPS[cur].controls === 'year') state.yr = 1960;
 renderPanel();
-if (saved.ui.sound === false) setSound(false);
+if (saved.ui.sound === false || !SENSEI) setSound(false);
+if (!SENSEI) $('#tSound').hidden = true;
 const lprog = $('#lprog'), lmsg = $('#lmsg'), lstart = $('#lstart');
 lprog.style.width = '30%';
 setTimeout(() => {
@@ -2507,11 +2968,15 @@ lstart.addEventListener('click', () => { SFX.unlock(); SFX.chime(); $('#loader')
 let pollT = 0;
 const call = (fn, arg) => LIVE.call(fn, arg).then((r) => { if (!r || !r.ok) throw new Error((r && r.err) || 'ng'); return r; });
 function applyState(r) {
-  const prevOpen = live.open, prevAll = live.all;
-  live.open = Math.max(0, Math.min(STOPS.length - 1, +r.open || 0)); live.all = !!r.all;
+  const prevOpen = live.open, prevAll = live.all, wasShown = ansShown(STOPS[cur]);
+  const raw = Math.max(0, Math.floor(+r.open || 0));
+  live.open = Math.min(STOPS.length - 1, Math.floor(raw / 2)); live.rv = raw % 2 === 1; live.all = !!r.all;
+  if ('tm' in r) tmApply(r.tm, r.now);
   if (!SENSEI) {
     if (live.all && !prevAll) { toast('全部の駅がひらきました。自由に見なおそう'); SFX.chime(); }
     else if (!live.all && live.open > prevOpen && cur >= prevOpen && cur < live.open) { SFX.chime(); go(live.open); toast('つぎの駅がひらいた！'); }
+    else if (!wasShown && ansShown(STOPS[cur]) && STOPS[cur].screen === 'jika') { jkDraw(true); SFX.chime(); toast('1〜3位が発表されたよ！'); }
+    else if (!wasShown && ansShown(STOPS[cur]) && STOPS[cur].quiz) { const s = STOPS[cur]; if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); SFX.chime(); toast('答えが発表されたよ！'); }
   }
   refreshNav();
 }
@@ -2574,6 +3039,7 @@ function tNavUI() {
 }
 function tMenu(open) { const el = $('#tctl'); if (!el) return; el.hidden = !open; tNavUI(); }
 function teacherSet(patch) {
+  if (patch.open !== undefined) { patch.open = patch.open * 2 + (patch.rv ? 1 : 0); delete patch.rv; }
   return call('tourSet', Object.assign({ code: live.code, key: live.key }, patch)).then((r) => { applyState(r); teacherRender(); SFX.pop(); }).catch(() => { toast('つながりません。もう一度おしてください'); SFX.ng(); });
 }
 function codeBig() {
@@ -2591,6 +3057,7 @@ if (LIVE) {
     if (b.dataset.cbclose) { $('#codeBig').hidden = true; return; }
     if (b.dataset.newcode) { b.disabled = true; call('tourNew', { cls: b.dataset.newcode }).then((r) => { live.code = r.code; live.key = r.key; live.cls = r.cls; saved.tcodes = (saved.tcodes || []).concat([{ code: r.code, key: r.key, cls: r.cls, t: Date.now() }]); persist(); applyState(r); teacherRender(); tMenu(false); poll(); codeBig(); }).catch(() => { toast('コードを発行できませんでした。もう一度おしてください'); b.disabled = false; }); return; }
     if (b.dataset.oldcode) { const x = (saved.tcodes || []).find((y) => y.code === b.dataset.oldcode); if (x) { live.code = x.code; live.key = x.key; live.cls = x.cls; teacherRender(); tMenu(false); poll(); } return; }
+    if (b.dataset.tc === 'reveal') { const s = STOPS[cur]; if (!state.rev[s.id]) state.rev[s.id] = { pick: -1 }; renderPanel(); panelBody.scrollTop = 0; applyStop(s, false); if (s.onReveal) s.onReveal(); teacherSet({ open: Math.max(cur, live.open), rv: cur >= live.open, all: false }); return; }
     if (b.dataset.tc === 'here') { tMenu(false); teacherSet({ open: cur, all: false }); return; }
     if (b.dataset.tc === 'all') { tMenu(false); teacherSet({ all: !live.all }); return; }
     if (b.dataset.tc === 'big') { tMenu(false); codeBig(); return; }
