@@ -513,6 +513,30 @@ body.scron #labels, body.scron #tip { display: none; }
 .an-flow li { display: flex; align-items: center; gap: 6px; animation: popIn .35s calc(var(--i) * 90ms) ease both; }
 .an-flow li b { display: block; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-size: 16px; }
 .an-flow li:not(:last-child)::after { content: "→"; font-weight: 800; color: var(--soft); }
+.kt { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.kt-fig { position: relative; border: 3px solid #1b2430; border-radius: 10px; overflow: hidden; background: #e6f1fb; } .kt-fig svg { display: block; width: 100%; height: auto; }
+.kt-l { position: absolute; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,.9); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.kt-l.r { background: #e23b4e; color: #fff; font-size: 14px; } .kt-l.b { background: #1f5a99; color: #fff; } .kt-l.w { background: #2f6fb3; color: #fff; } .kt-l.o { background: #e08a00; color: #fff; font-size: 14px; }
+.kt-tl { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.kt-tl li { padding: 8px 12px; border-left: 5px solid #c9cfd6; background: #fff; border-radius: 6px; font-size: 14px; line-height: 1.55; opacity: .45; transition: opacity .4s, border-color .4s; }
+.kt-tl li.on { opacity: 1; border-color: var(--l3); } .kt-tl b { display: block; font-size: 16px; } .kt-tl em { font-style: normal; font-weight: 800; color: #e23b4e; font-size: 18px; }
+.kt-ctl { display: flex; align-items: center; gap: 12px; margin: 12px 0 10px; } .kt-ctl .sc-exb { margin-top: 0; min-width: 110px; } .kt-ctl input { flex: 1; } .kt-ctl output { min-width: 4.5em; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kt-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .kt-vs div { padding: 10px 12px; border: 2px solid var(--rule); border-radius: 10px; background: #fff; font-size: 15px; font-weight: 700; line-height: 1.55; } .kt-vs b { display: block; font-size: 13px; color: var(--soft); }
+.gx-box { grid-template-columns: auto 1fr; align-items: center; gap: 14px; text-align: left; place-content: stretch; }
+.gx-ic { width: 54px; height: 54px; }
+.gx-ctl.top { margin: 0 0 14px; }
+.gx-join { margin: 6px 0 0; text-align: center; } .gx-join svg { display: block; width: 100%; height: 40px; } .gx-join p { margin: 0 !important; font-weight: 800; color: #a35f00; font-size: 16px; }
+#infocard.wide { width: min(560px, calc(100% - 500px)); max-height: calc(100% - 200px); overflow: hidden; }
+.ic-big { margin: 0 0 6px; font-size: 34px; font-weight: 900; line-height: 1.1; color: #e23b4e; } .ic-big small { margin-left: 6px; font-size: 16px; color: #1b2430; }
+.ic-cities { display: flex; gap: 4px; margin-bottom: 4px; } .iccw { display: grid; justify-items: center; } .iccw small { font-size: 10px; font-weight: 700; color: var(--soft); }
+.icc { width: 44px; height: 33px; fill: #e08a00; animation: popIn .3s ease both; } .icc.half { clip-path: inset(0 50% 0 0); }
+.ic-eq { margin: 0 0 8px; font-size: 14px; font-weight: 700; line-height: 1.55; } .ic-eq b { color: #e23b4e; font-size: 17px; }
+.ic-rooms { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; } .icr { width: 38px; height: 33px; animation: popIn .3s ease both; }
+.ic-h2 { margin: 4px 0 4px; font-size: 13px; font-weight: 800; color: var(--soft); }
+.icb { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 5.4em; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13px; font-weight: 700; } .icb i { height: 14px; border-radius: 3px; } .icb b { text-align: right; }
+.ick { display: grid; grid-template-columns: 5.6em 1fr 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.5; } .ick.hd { padding-top: 0; font-size: 15px; } .ick-k { font-weight: 800; color: var(--soft); font-size: 12.5px; }
+.ick-bar { display: block; height: 12px; margin-bottom: 3px; border-radius: 3px; background: #e08a00; } .ick em { font-style: normal; font-weight: 900; } .ick em.dn { color: #e23b4e; } .ick em.st { color: #2e7d32; }
+.ick-go { color: #1b2430; } .ick-q { color: #e23b4e; font-size: 15px; }
 .an-stage { position: relative; } .an-stage svg { display: block; width: 100%; height: auto; }
 .an-ttl { position: absolute; transform: translateY(-50%); font-size: 13px; font-weight: 800; color: #1b2430; white-space: nowrap; }
 .an-bl { position: absolute; transform: translateX(-50%); padding: 1px 6px; border-radius: 4px; background: #fff; border: 1px solid #9aa3ad; font-size: 11.5px; font-weight: 700; white-space: nowrap; transition: background .3s, color .3s; }
@@ -736,12 +760,11 @@ const STOPS = [
   {
     id: 'koto', line: 's', short: '東京も沈んだ', scene: 'city', title: '答え：約4.5m。東京も、地下水のくみ上げすぎで沈んだ',
     cam: { t: [-0.5, 0, 0.5], r: 27, th: 1.6, ph: 0.8 }, labels: [],
-    quiz: { q: 'じつは東京でも、地面が沈んだことがある。東京湾に近い江東区南砂。1918年から、地面は何m沈んだ？', ch: ['約45cm', '約1.5m', '約4.5m', '約15m'], a: 2, hint: '学校の1階から、2階のゆかよりも高いくらい。' },
+    quiz: { q: 'じつは東京でも、地面が沈んだことがある。東京湾に近い江東区南砂。1918年から、地面は何m沈んだ？', ch: ['約45cm', '約1.5m', '約4.5m', '約15m'], a: 2, hint: '大人の背の高さより、ずっと大きい。' },
     pre: { overview: true },
-    city: { overview: true },
+    city: { overview: true }, screen: 'koto',
     body: '<p>ジャカルタと同じ理由です。東京の東側（江東区など）に工場や建物が集まり、<b class="k">地下水をくみ上げすぎた</b>ため、地面が沈みました。</p>' +
       '<p>そこで1960年代から、法律や都の条例で地下水のくみ上げを規制しました。1970年代の半ばから、沈むのはほぼ止まっています。</p>',
-    stats: () => [['約4.5m', '江東区南砂で沈んだ深さ（1918年から）'], ['約20%', '満潮のとき、海面より低い土地（23区の面積のうち）'], ['1960年代〜', '地下水のくみ上げを規制'], ['ほぼ止まった', '1970年代の半ばから']],
     after: '<p class="hint">資料：江東区「地盤沈下」、環境省「関東平野南部 地盤環境情報（東京都）」。</p>'
   },
   {
@@ -749,8 +772,7 @@ const STOPS = [
     cam: { t: [0.6, 0, 1.2], r: 31, th: 1.42, ph: 0.78 }, labels: ['jtop'],
     japan: { mode: 'pop', yr: 2020, color: 'ken' },
     body: '<p>地図の高さは都道府県の人口です。赤い1都3県（東京圏）の面積は日本の約3.6%なのに、人口の<b class="k">約3割</b>が住んでいます。</p>' +
-      '<div class="two"><div><b>ジャカルタ</b><p>都市圏に約3000万人</p><p>地面はいまも沈む（最大で年に約15cm）</p><p>→ 首都を移す</p></div>' +
-      '<div><b>東京</b><p>東京圏に約3700万人</p><p>沈むのは止めた。でも首都直下地震が心配</p><p>→ ？</p></div></div>' +
+      '<p>右のカードで、ジャカルタと東京をくらべてみよう。</p>' +
       '<p>同じように一か所に集まった東京。集まっていることは、日本にとって得なのか、損なのか。これまでの関東の学習をふりかえって考えよう。</p>' + ASK + '<p class="hint">得＝便利・もうかる。損＝混む・あぶない・地方から人が減る。この意味で考えよう。</p>',
     ws: 'ワークシートの「今日の問い」を確かめよう'
   },
@@ -1008,22 +1030,32 @@ function scrVote(round) {
   const head = '<div class="sc-vhead"><p class="sc-k">ワークシート２</p><h2 class="sc-h">判断' + (SENSEI ? '（先生用）' : '') + '</h2></div>';
   return '<div class="sc-vgrid"><div class="sc-vmain">' + head + (SENSEI ? teacherHTML(round) : voteHTML(round)) + '</div><div class="sc-side sm">' + wsMini(2, 's2') + '</div></div>';
 }
+const GXI = {
+  idea: '<circle cx="24" cy="20" r="12" fill="#ffd45c" stroke="#1b2430" stroke-width="2.5"/><rect x="18" y="32" width="12" height="8" fill="#c9cfd6" stroke="#1b2430" stroke-width="2"/><path d="M24 2v-0M8 8l3 3M40 8l-3 3M2 20h4M42 20h4" stroke="#e08a00" stroke-width="3" stroke-linecap="round"/>',
+  team: '<circle cx="10" cy="14" r="6" fill="#e23b4e"/><circle cx="38" cy="14" r="6" fill="#2f6fb3"/><circle cx="24" cy="34" r="6" fill="#e08a00"/><path d="M16 14h16M14 20l6 9M34 20l-6 9" stroke="#1b2430" stroke-width="2.5" stroke-linecap="round"/>',
+  train: '<rect x="4" y="8" width="40" height="28" rx="6" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>' + [10, 18, 26, 34].map((x) => '<circle cx="' + x + '" cy="20" r="3.5" fill="#5b6470"/><rect x="' + (x - 3) + '" y="24" width="6" height="8" fill="#5b6470"/>').join('') + '<circle cx="12" cy="40" r="3" fill="#1b2430"/><circle cx="36" cy="40" r="3" fill="#1b2430"/>',
+  city: '<rect x="4" y="18" width="12" height="26" fill="#c9cfd6" stroke="#1b2430" stroke-width="2"/><rect x="18" y="6" width="14" height="38" fill="#fff" stroke="#1b2430" stroke-width="2"/><rect x="34" y="14" width="10" height="30" fill="#c9cfd6" stroke="#1b2430" stroke-width="2"/><path d="M2 44h44" stroke="#1b2430" stroke-width="2.5"/>',
+  pin: '<path d="M24 4c-8 0-14 6-14 14 0 10 14 26 14 26s14-16 14-26c0-8-6-14-14-14z" fill="#e08a00" stroke="#1b2430" stroke-width="2.5"/><circle cx="24" cy="18" r="5" fill="#fff"/>'
+};
 function scrGenin() {
-  const bx = (n, t, src) => '<div class="gx-box st" data-st="' + n + '">' + t + (src ? '<small>' + src + '</small>' : '') + '</div>';
+  const ic = (k) => '<svg class="gx-ic" viewBox="0 0 48 48" aria-hidden="true">' + GXI[k] + '</svg>';
+  const bx = (n, k, t, src) => '<div class="gx-box st" data-st="' + n + '">' + ic(k) + '<span>' + t + (src ? '<small>' + src + '</small>' : '') + '</span></div>';
   const ar = (n, t, c) => '<p class="gx-a st' + (c ? ' c' : '') + '" data-st="' + n + '">' + t + '</p>';
   return '<div class="sc-main"><p class="sc-k">解説（書かなくてよい）</p><h2 class="sc-h">得も損も、もとをたどると……</h2>' +
-    '<div class="gx"><div class="gx-col p"><p class="gd-t">＋　得</p>' + bx(1, '新しい仕事やアイデアが生まれる', '資料：新しい発明の届け出の55%が東京都から（人口は約11%）') + ar(2, '↓ それは、なぜ？') + bx(2, '人や情報・会社が近くに集まり、仕事を回し合える', '資料：アニメの会社の分業。杉並区だけで149社') + '</div>' +
-    '<div class="gx-col m"><p class="gd-t">－　損</p>' + bx(3, '毎朝の通勤ラッシュ。家賃や土地が高い', '資料：まわりの県から毎日約336万人が東京へ') + ar(4, '↓ それは、なぜ？') + bx(4, '仕事や学校が東京に集まり、みんなが東京へ通う', '資料：上場企業の本社の約55%が東京都') + '</div></div>' +
-    ar(5, '↓　もとをたどると　↓', true) + '<div class="gx-box last st" data-st="5">人・会社・情報が、東京の一か所に集まっていること</div>' +
-    '<p class="gx-q st" data-st="5">便利さ（得）と困りごと（損）は、同じ原因から生まれている。だから、どちらか一方だけを取り出すことはむずかしい。ジャカルタの地盤沈下も、昔の東京の地盤沈下も、もとは「集まりすぎ」だった。</p>' +
-    '<div class="gx-ctl"><button type="button" class="sc-exb" data-gx="1">次へ</button><button type="button" class="sc-hb" data-gx="all">ぜんぶ見る</button><span class="gx-n" id="gxN">0 / 5</span></div></div>';
+    '<div class="gx-ctl top"><button type="button" class="sc-exb" data-gx="1">次へ</button><button type="button" class="sc-hb" data-gx="all">ぜんぶ見る</button><span class="gx-n" id="gxN">1 / 3</span></div>' +
+    '<div class="gx"><div class="gx-col p"><p class="gd-t">＋　得</p>' + bx(1, 'idea', '新しい仕事やアイデアが生まれる', '資料：新しい発明の届け出の55%が東京都から（人口は約11%）') + ar(2, '↓ それは、なぜ？') + bx(2, 'team', '人や情報・会社が近くに集まり、仕事を回し合える', '資料：アニメの会社の分業。杉並区だけで149社') + '</div>' +
+    '<div class="gx-col m"><p class="gd-t">－　損</p>' + bx(1, 'train', '毎朝の通勤ラッシュ。家賃や土地が高い', '資料：まわりの県から毎日約336万人が東京都へ') + ar(2, '↓ それは、なぜ？') + bx(2, 'city', '仕事や学校が東京に集まり、みんなが東京へ通う', '資料：上場企業の本社の約55%が東京都') + '</div></div>' +
+    '<div class="gx-join st" data-st="3"><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 Q150 30 300 34 Q450 30 450 0" fill="none" stroke="#e08a00" stroke-width="4"/><path d="M290 26 L300 38 L310 26" fill="none" stroke="#e08a00" stroke-width="4"/></svg><p>もとをたどると</p></div>' +
+    '<div class="gx-box last st" data-st="3">' + ic('pin') + '<span>人・会社・情報が、東京の一か所に集まっていること</span></div>' +
+    '<p class="gx-q st" data-st="3">便利さ（得）と困りごと（損）は、同じ原因から生まれている。だから、どちらか一方だけを取り出すことはむずかしい。ジャカルタの地盤沈下も、昔の東京の地盤沈下も、もとは「集まりすぎ」だった。</p>' +
+    '</div>';
 }
 function scrAnime() { return '<div class="zk-in flat"><p class="sc-k">資料　プリント㉔「東京に集まる本社と情報」</p>' + animeBody(false) + '</div>'; }
 let gxStep = 0;
 function gxShow(n) {
-  gxStep = Math.max(0, Math.min(5, n));
+  gxStep = Math.max(1, Math.min(3, n));
   scr.querySelectorAll('[data-st]').forEach((e) => e.classList.toggle('show', +e.dataset.st <= gxStep));
-  const c = $('#gxN'); if (c) c.textContent = gxStep + ' / 5';
+  const c = $('#gxN'); if (c) c.textContent = gxStep + ' / 3';
 }
 function scrKaku() {
   return '<div class="sc-grid"><div class="sc-side"><div class="wm"><p class="wm-cap">ノート</p><div class="nb-page"><span class="wm-here">ここに書く</span><b>◇１　東京への集中は、日本にとって得か損か</b><i></i><i></i><i></i><i></i><i></i><i></i></div></div>' + timerHTML(15) + '</div>' +
@@ -1034,18 +1066,99 @@ function scrKaku() {
 }
 function renderScreen(s) {
   document.body.classList.toggle('scron', !!s.screen);
-  if (!s.screen) { scr.hidden = true; scr.innerHTML = ''; return; }
-  scr.innerHTML = s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : s.screen === 'anime' ? scrAnime() : scrKaku();
-  if (s.screen === 'genin') gxShow(0);
+  if (!s.screen || !isOpen(s)) { document.body.classList.remove('scron'); scr.hidden = true; scr.innerHTML = ''; return; }
+  scr.innerHTML = s.screen === 'koto' ? scrKoto() : s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : s.screen === 'anime' ? scrAnime() : scrKaku();
+  if (s.screen === 'genin') gxShow(1);
+  if (s.screen === 'koto') ktInit();
   if (s.screen === 'anime') anInit();
   scr.hidden = false; scr.scrollTop = 0;
   scr.classList.remove('enter'); void scr.offsetWidth; if (!reduce) scr.classList.add('enter');
   if (tmEnd) toggleTimer(0);
 }
+/* ---------- 東京の地盤沈下（江東区南砂）の断面 ---------- */
+// 合計（1918年から約4.5m）と、止まった時期（1970年代半ば）は実際の値。途中の沈み方はまっすぐ沈むとしたイメージ。
+let ktYr = 1918, ktPlay = false, ktIv = 0;
+const ktSink = (y) => (y <= 1918 ? 0 : y >= 1975 ? 4.5 : 4.5 * (y - 1918) / (1975 - 1918));
+function ktSVG() {
+  const S = 40, y0 = 110, d = ktSink(ktYr), g = y0 + d * S, pump = ktYr < 1972, tide = y0 + 1.6 * S, low = g > tide;
+  const man = (x, y, c, o) => '<g transform="translate(' + x + ' ' + y + ')" opacity="' + (o || 1) + '"><circle cx="0" cy="-56" r="8" fill="' + c + '"/><path d="M-9 -46 h18 l-2 24 h-14 z" fill="' + c + '"/><path d="M-6 -22 l-2 22 M6 -22 l2 22" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/></g>';
+  const house = (x) => '<g transform="translate(' + x + ' ' + g + ')"><rect x="-26" y="-40" width="52" height="40" fill="#fff" stroke="#1b2430" stroke-width="2"/><path d="M-31 -38 L0 -58 L31 -38Z" fill="#c9cfd6" stroke="#1b2430" stroke-width="2"/><rect x="-16" y="-30" width="11" height="10" fill="#9cc7ea"/><rect x="5" y="-30" width="11" height="10" fill="#9cc7ea"/></g>';
+  let h = '<rect width="640" height="380" fill="#e6f1fb"/>' +
+    '<rect x="470" y="' + tide + '" width="170" height="' + (380 - tide) + '" fill="#7fb3e0"/>' +
+    '<rect x="0" y="' + g + '" width="470" height="' + (380 - g) + '" fill="#cdb48e"/><rect x="0" y="' + (g + 10) + '" width="470" height="' + (380 - g - 10) + '" fill="#b89a70"/>' +
+    '<rect x="0" y="330" width="470" height="22" fill="#6fa8dc" opacity="' + (pump ? .9 : .55) + '"/>' +
+    '<rect x="452" y="' + Math.min(g, 70) + '" width="18" height="' + (380 - Math.min(g, 70)) + '" fill="#9aa3ad" stroke="#5b6470" stroke-width="2"/>' +
+    house(320) + house(410) +
+    '<rect x="401" y="' + g + '" width="6" height="' + (336 - g) + '" fill="#5b6470"/>';
+  if (pump) for (let k = 0; k < 4; k++) { const t = ((anPh * 0.25 + k / 4) % 1); h += '<circle cx="404" cy="' + (336 - t * (336 - g)) + '" r="4" fill="#2f6fb3"/>'; }
+  h += '<line x1="0" y1="' + y0 + '" x2="470" y2="' + y0 + '" stroke="#1b2430" stroke-width="2" stroke-dasharray="7 6"/>' +
+    '<line x1="470" y1="' + tide + '" x2="640" y2="' + tide + '" stroke="#1f5a99" stroke-width="2.5"/>' +
+    (d > 0.05 ? '<path d="M40 ' + (y0 + 3) + ' V' + (g - 3) + ' M32 ' + (y0 + 12) + ' L40 ' + (y0 + 3) + ' L48 ' + (y0 + 12) + ' M32 ' + (g - 12) + ' L40 ' + (g - 3) + ' L48 ' + (g - 12) + '" stroke="#e23b4e" stroke-width="3" fill="none"/>' : '') +
+    man(230, g, '#1b2430');
+  if (d >= 4.49) for (let k = 0; k < 3; k++) h += man(200, g - k * 64 * 0.94, '#e08a00', 0.55);
+  return h;
+}
+function ktUI() {
+  const d = ktSink(ktYr), S = 40, y0 = 110, g = y0 + d * S, tide = y0 + 1.6 * S;
+  const f = $('#ktF'); if (!f) return;
+  f.innerHTML = ktSVG();
+  const pc = (x, y) => 'left:' + (x / 640 * 100) + '%;top:' + (y / 380 * 100) + '%';
+  $('#ktL').innerHTML = '<span class="kt-l" style="' + pc(56, y0 - 26) + '">1918年の地面の高さ</span>' +
+    (d > 0.3 ? '<span class="kt-l r" style="' + pc(50, (y0 + g) / 2 - 10) + '">' + d.toFixed(1) + 'm 沈んだ</span>' : '') +
+    '<span class="kt-l b" style="' + pc(478, tide - 24) + '">満潮のときの海面</span>' +
+    '<span class="kt-l w" style="' + pc(10, 334) + '">地下水の層' + (ktYr < 1972 ? '（くみ上げ中）' : '') + '</span>' +
+    '<span class="kt-l" style="' + pc(200, g + 6) + '">身長160cmの人</span>' +
+    (d >= 4.49 ? '<span class="kt-l o" style="' + pc(256, g - 130) + '">160cmの人、約3人分</span>' : '') +
+    (g > tide ? '<span class="kt-l r" style="' + pc(290, g + 30) + '">海面より低い土地に</span>' : '');
+  $('#ktY').textContent = ktYr + '年'; $('#ktR').value = ktYr;
+  $('#ktP').textContent = ktPlay ? '止める' : ktYr >= 2020 ? 'もう一度' : '動かす';
+  scr.querySelectorAll('.kt-tl li').forEach((li) => li.classList.toggle('on', ktYr >= +li.dataset.y));
+}
+function scrKoto() {
+  return '<div class="sc-main"><p class="sc-k">資料　東京の地盤沈下（江東区南砂）</p><h2 class="sc-h">東京も、地下水のくみ上げすぎで沈んだ</h2>' +
+    '<div class="kt"><div class="kt-fig"><svg viewBox="0 0 640 380" id="ktF" aria-hidden="true"></svg><div id="ktL"></div></div>' +
+    '<ol class="kt-tl"><li data-y="1918"><b>1918年</b>記録のはじめ。工場や建物が地下水をくみ上げ、少しずつ沈む</li><li data-y="1961"><b>1960年代</b>法律や都の条例で、地下水のくみ上げを規制する</li><li data-y="1975"><b>1970年代の半ば</b>沈むのが、ほぼ止まる。合計で<em>約4.5m</em></li><li data-y="2020"><b>いま</b>23区の約20%が、満潮のときの海面より低い土地</li></ol></div>' +
+    '<div class="kt-ctl"><button type="button" class="sc-exb" id="ktP">動かす</button><input type="range" id="ktR" min="1918" max="2020" step="1" aria-label="年"><output id="ktY"></output></div>' +
+    '<div class="kt-vs"><div><b>ジャカルタ</b>いまも沈み続けている（最大で年に約15cm）</div><div><b>東京</b>くみ上げを規制して、沈むのを止めた</div></div>' +
+    '<p class="hint">合計の約4.5mと、止まった時期は実際の値。途中の沈み方や、地面・海面の高さはわかりやすくしたイメージです。資料：江東区「地盤沈下」、環境省「関東平野南部 地盤環境情報（東京都）」</p></div>';
+}
+function ktInit() { ktYr = 1918; ktPlay = !reduce; ktUI(); clearInterval(ktIv); ktIv = setInterval(() => { if (!$('#ktF')) { clearInterval(ktIv); ktIv = 0; return; } if (ktPlay && !paused) { ktYr = Math.min(2020, ktYr + 1); if (ktYr >= 2020) ktPlay = false; } anPh += 0.5; ktUI(); }, 120); }
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#ktP')) { if (ktYr >= 2020) ktYr = 1918; ktPlay = !ktPlay; ktUI(); SFX.tick(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'ktR') { ktYr = +e.target.value; ktPlay = false; ktUI(); } });
+/* ---------- 地図の上のカード（大きな数字を身近な大きさで） ---------- */
+const icBar = (t, v, mx, lab, c) => '<div class="icb"><span>' + t + '</span><i style="width:' + (v / mx * 100) + '%;background:' + (c || '#e08a00') + '"></i><b>' + lab + '</b></div>';
+const icCity = (half) => '<span class="iccw"><svg viewBox="0 0 40 30" class="icc' + (half ? ' half' : '') + '"><rect x="2" y="12" width="9" height="16"/><rect x="13" y="4" width="11" height="24"/><rect x="26" y="9" width="12" height="19"/></svg><small>藤沢市' + (half ? '½' : '') + '</small></span>';
+const icRoom = () => '<svg viewBox="0 0 30 26" class="icr"><rect x="1" y="1" width="28" height="24" rx="3" fill="#fff" stroke="#2f6fb3" stroke-width="2"/>' + [0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => '<rect x="' + (4 + c * 6.2) + '" y="' + (6 + r * 6.2) + '" width="4" height="3.4" fill="#2f6fb3"/>').join('')).join('') + '</svg>';
+function icTsukin() {
+  return '<p class="ic-h">毎日、ほかの県から東京都へ通ってくる人</p><p class="ic-big">約336万人</p>' +
+    '<div class="ic-cities">' + Array.from({ length: 7 }, () => icCity()).join('') + icCity(true) + '</div>' +
+    '<p class="ic-eq">＝ 藤沢市の人口（約44.5万人）の<b>約7.5倍</b>。藤沢市7つ半ぶんの人が、毎日東京都へ通ってくる</p>' +
+    icBar('神奈川県から', 128, 128, '約128万人') + icBar('埼玉県から', 108, 128, '約108万人') + icBar('千葉県から', 84, 128, '約84万人') +
+    '<p class="ic-f">2020年 国勢調査。藤沢市の人口は2026年8月1日（藤沢市）。</p>';
+}
+function icChiho() {
+  return '<p class="ic-h">東京圏に入ってくる人のほうが、出ていく人より多い（2025年）</p><p class="ic-big">12万3534人<small>多い</small></p>' +
+    '<p class="ic-eq">1日にすると<b>約340人</b>。35人のクラスなら、毎日<b>約10クラス分</b>の人が東京圏へ</p><div class="ic-rooms">' + Array.from({ length: 10 }, () => icRoom()).join('') + '</div>' +
+    '<p class="ic-h2">東京都に入ってくる人が多い年れい（東京都の転入超過）</p>' + AGES.map((a) => icBar(a[0], a[1], 57263, (a[1] / 1e4).toFixed(1) + '万人', a[0] === '20〜24歳' ? '#e23b4e' : '#9aa3ad')).join('') +
+    '<p class="ic-f">総務省「住民基本台帳人口移動報告 2025年結果」。1日あたりは 12万3534人÷365日 で計算。</p>';
+}
+function icKadai() {
+  const row = (k, a, b) => '<div class="ick"><span class="ick-k">' + k + '</span><div>' + a + '</div><div>' + b + '</div></div>';
+  return '<p class="ic-h">ジャカルタと東京をくらべると</p><div class="ick hd"><span></span><b>ジャカルタ</b><b>東京</b></div>' +
+    row('人の集まり', '<i class="ick-bar" style="width:' + (30 / 37 * 100) + '%"></i>都市圏に約3000万人', '<i class="ick-bar" style="width:100%"></i>東京圏に約3700万人') +
+    row('地面', '<em class="dn">↓</em> いまも沈む（最大で年に約15cm）', '<em class="st">■</em> 沈むのは止めた（1970年代半ば）') +
+    row('心配な自然', '市の約40%が海面より低い', '首都直下地震（30年以内に70%程度）') +
+    row('国が選んだ道', '<b class="ick-go">首都を移す（建設中）</b>', '<b class="ick-q">？　今日、考える</b>') +
+    '<p class="ic-f">東京圏の人口は2020年 国勢調査（1都3県）。</p>';
+}
 /* ---------- 千代田区の昼と夜（ピクトグラム） ---------- */
 function renderInfo(s) {
   const el = $('#infocard'); if (!el) return;
-  if (s.id !== 'chiyoda' || !isOpen(s)) { el.hidden = true; return; }
+  if (!isOpen(s)) { el.hidden = true; return; }
+  const card = s.id === 'tsukin' ? icTsukin() : s.id === 'chiho' ? icChiho() : s.id === 'kadai' ? icKadai() : '';
+  if (card) { el.innerHTML = card; el.className = 'wide'; el.hidden = false; el.classList.add('wide'); void el.offsetWidth; el.classList.add('on'); return; }
+  el.className = '';
+  if (s.id !== 'chiyoda') { el.hidden = true; return; }
   const pp = (n, cls) => Array.from({ length: n }, (_, k) => '<svg style="--k:' + k + '" viewBox="-10 -30 20 31" class="' + cls + '"><circle cx="0" cy="-22" r="7"/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z"/></svg>').join('');
   el.innerHTML = '<p class="ic-h">千代田区にいる人</p>' +
     '<div class="ic-row n"><span class="ic-l">夜<small>住んでいる人</small></span><span class="ic-p">' + pp(1, 'pn') + '</span><b>約6.7万人</b></div>' +
@@ -1510,7 +1623,7 @@ function onUI(e) {
   if (gt) { const i = STOPS.findIndex((x) => x.id === gt.dataset.go); if (i >= 0) { go(i); if (LIVE && SENSEI && live.code) teacherSet({ open: i, all: false }); } return; }
   if (e.target.closest('[data-ex]')) { scr.querySelectorAll('.gd-ex').forEach((x, i) => setTimeout(() => x.classList.add('show'), i * 350)); SFX.pop(); return; }
   const gx = e.target.closest('[data-gx]');
-  if (gx) { gxShow(gx.dataset.gx === 'all' ? 5 : gxStep + 1); SFX.pop(); return; }
+  if (gx) { gxShow(gx.dataset.gx === 'all' ? 3 : gxStep + 1); SFX.pop(); return; }
   const hq = e.target.closest('[data-hq]');
   if (hq) { const u = $('#hqc-' + hq.dataset.hq); if (u) { u.hidden = !u.hidden; hq.textContent = u.hidden ? 'ヒント' : 'とじる'; if (!u.hidden) SFX.pop(); } return; }
   const tm = e.target.closest('[data-timer]');
