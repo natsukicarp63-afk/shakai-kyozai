@@ -527,7 +527,8 @@ body.scron #labels, body.scron #tip { display: none; }
 .an-flow li b { display: block; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-size: 16px; }
 .an-flow li:not(:last-child)::after { content: "→"; font-weight: 800; color: var(--soft); }
 .tmp[hidden], .tmb2[hidden], .tmbig[hidden], #scrBar[hidden] { display: none !important; }
-#tTimer { background: #e23b4e; border-color: #e23b4e; color: #fff; font-weight: 900; }
+#tTimer { background: #e23b4e; border-color: #e23b4e; color: #fff; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 120px; }
+#tTimer.end { animation: tmBlink 1s steps(2) infinite; }
 .tmp { position: fixed; top: 70px; right: 20px; z-index: 95; width: 340px; padding: 14px 16px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 0 14px 36px rgba(27, 36, 48, .28); }
 .tmp-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; font-weight: 800; }
 .tmp-h button { min-width: 34px; min-height: 30px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; font-size: 16px; }
@@ -2330,17 +2331,21 @@ function tmPanelHTML() {
     '<div class="tmp-row">' + (run ? '<button type="button" class="go" data-tmc="pause">一時停止</button>' : st === 'pause' ? '<button type="button" class="go" data-tmc="resume">つづける</button>' : '<button type="button" class="go" data-tmc="start">スタート</button>') +
     (st !== 'off' ? '<button type="button" data-tmc="reset">リセット</button>' : '') + '</div>' +
     '<div class="tmp-row"><button type="button" class="wide" data-tmbig="1">大きく映す</button>' + (st !== 'off' ? '<button type="button" class="wide" data-tmc="off">タイマーを消す</button>' : '') + '</div>' +
-    '<p class="tmp-n">時間を決めて「スタート」。動いている間は、画面の左上にのこり時間が出ます。</p>';
+    '<p class="tmp-n">時間を決めて「スタート」。動いている間は、このボタンと生徒の画面の左上に、のこり時間が出ます。</p>';
 }
 let tmPanelSig = '';
 function tmDraw() {
   const st = tmState(), l = tmLeft(), txt = tmFmt(st === 'off' ? TM.set : l);
   const bd = $('#tmBadge');
   if (bd) {
-    bd.hidden = st === 'off' || st === 'ready';
+    /* 先生の画面：ふだんは右上の「⏱」ボタンにのこり時間を出す（バッジがボタンにかぶらないように）。全画面のときだけバッジ */
+    const big = document.body.classList.contains('scrbig') || ($('#qzBig') && !$('#qzBig').hidden) || ($('#icBig') && !$('#icBig').hidden);
+    bd.hidden = st === 'off' || st === 'ready' || (SENSEI && !big);
     bd.className = 'tmb2' + (st === 'end' ? ' end' : st === 'pause' ? ' pz' : l <= 60000 ? ' warn' : '');
     $('#tmBadgeT').textContent = st === 'end' ? '時間です！' : txt; $('#tmBadgeS').textContent = st === 'pause' ? '一時停止中' : st === 'end' ? '' : 'のこり';
   }
+  const tb = $('#tTimer');
+  if (tb && SENSEI) { const t2 = st === 'end' ? '⏱ 時間です！' : st === 'run' ? '⏱ ' + txt : st === 'pause' ? '⏱ ' + txt + ' 停止中' : '⏱ タイマー'; if (tb.textContent !== t2) tb.textContent = t2; tb.classList.toggle('end', st === 'end'); }
   const pn = $('#tmPanel');
   if (pn && !pn.hidden) { const sig = st + ':' + (st === 'off' ? TM.set : ''); if (sig !== tmPanelSig) { pn.innerHTML = tmPanelHTML(); tmPanelSig = sig; } const t = $('#tmPanelT'); if (t) t.textContent = st === 'end' ? '0:00' : txt; }
   const bg = $('#tmBig');
@@ -3232,7 +3237,7 @@ function joinShow() {
     document.body.appendChild(d);
     d.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); joinGo(); });
   }
-  d.hidden = false; const inp = $('#joinC'); inp.value = saved.liveCode || ''; inp.focus();
+  d.hidden = false; const inp = $('#joinC'); inp.value = ''; inp.focus(); /* 前のコードは入れておかない（そのままEnterで入ってしまうため） */
 }
 function joinGo() {
   const code = $('#joinC').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), m = $('#joinM'), b = $('#joinB');

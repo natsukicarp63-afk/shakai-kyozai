@@ -1379,7 +1379,7 @@ function joinShow() {
     document.body.appendChild(d);
     d.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); joinGo(); });
   }
-  d.hidden = false; const inp = $('#joinC'); inp.value = saved.liveCode || ''; inp.focus();
+  d.hidden = false; const inp = $('#joinC'); inp.value = ''; inp.focus(); /* 前のコードは入れておかない（そのままEnterで入ってしまうため） */
 }
 function joinGo() {
   const code = $('#joinC').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), m = $('#joinM'), b = $('#joinB');
