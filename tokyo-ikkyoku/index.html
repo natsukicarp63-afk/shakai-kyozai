@@ -513,6 +513,25 @@ body.scron #labels, body.scron #tip { display: none; }
 .an-flow li { display: flex; align-items: center; gap: 6px; animation: popIn .35s calc(var(--i) * 90ms) ease both; }
 .an-flow li b { display: block; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 2px solid var(--l3); font-size: 16px; }
 .an-flow li:not(:last-child)::after { content: "→"; font-weight: 800; color: var(--soft); }
+.an-stage { position: relative; } .an-stage svg { display: block; width: 100%; height: auto; }
+.an-ttl { position: absolute; transform: translateY(-50%); font-size: 13px; font-weight: 800; color: #1b2430; white-space: nowrap; }
+.an-bl { position: absolute; transform: translateX(-50%); padding: 1px 6px; border-radius: 4px; background: #fff; border: 1px solid #9aa3ad; font-size: 11.5px; font-weight: 700; white-space: nowrap; transition: background .3s, color .3s; }
+.an-bl.on { background: #e08a00; border-color: #e08a00; color: #fff; }
+.an-b.on > rect:first-child { stroke: #e08a00; stroke-width: 4; }
+.an-car, .an-bub { transition: transform .9s cubic-bezier(.4,.1,.2,1); }
+.an-pen { transform-box: fill-box; transform-origin: 0% 50%; animation: anPen .45s ease-in-out infinite alternate; } @keyframes anPen { to { transform: rotate(-12deg); } }
+.an-ok { position: absolute; left: 23%; top: 16%; transform: translateX(-50%) rotate(-6deg); padding: 4px 16px; border-radius: 8px; background: #e23b4e; color: #fff; font-size: 24px; font-weight: 900; }
+.an-steps { display: flex; gap: 4px; margin: 10px 0 8px; padding: 0; list-style: none; } .an-steps li { flex: 1 1 0; min-width: 0; }
+.an-steps button { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 38px; padding: 4px 4px; white-space: nowrap; border: 2px solid #c9cfd6; border-radius: 8px; background: #fff; font-weight: 700; font-size: 13px; }
+.an-steps button i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e8ecf0; font-style: normal; font-size: 12px; }
+.an-steps button[aria-current="step"] { border-color: var(--l3); background: #fff4e0; } .an-steps button[aria-current="step"] i { background: var(--l3); color: #fff; }
+.an-nb, .an-pl { min-height: 36px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 800; }
+.an-nb:disabled { opacity: .35; } .an-pl[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.an-cap { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid var(--l3); border-radius: 10px; background: #fff4e0; }
+.an-ct { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; } .an-cn { font-size: 20px; } .an-cw { font-size: 13px; font-weight: 700; color: #a35f00; }
+.an-cap > div:first-child { flex: 1; } .an-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 220px; }
+.an-cc { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.an-foot { margin: 6px 0 0; font-size: 12px; color: var(--soft); }
 .an-note { margin: 0 0 12px; font-size: 15px; font-weight: 700; line-height: 1.7; }
 .an-mini { padding: 10px 12px; border-radius: 10px; background: #f5f7f9; } .an-mini .tfr div { grid-template-columns: 10.5em 1fr 3.6em; }
 .an-stat { padding: 10px 12px; border-radius: 10px; background: #f5f7f9; margin-bottom: 10px; }
@@ -1018,6 +1037,7 @@ function renderScreen(s) {
   if (!s.screen) { scr.hidden = true; scr.innerHTML = ''; return; }
   scr.innerHTML = s.screen === 'hyou' ? scrHyou() : s.screen === 'vote' ? scrVote(s.dist) : s.screen === 'genin' ? scrGenin() : s.screen === 'anime' ? scrAnime() : scrKaku();
   if (s.screen === 'genin') gxShow(0);
+  if (s.screen === 'anime') anInit();
   scr.hidden = false; scr.scrollTop = 0;
   scr.classList.remove('enter'); void scr.offsetWidth; if (!reduce) scr.classList.add('enter');
   if (tmEnd) toggleTimer(0);
@@ -1107,25 +1127,140 @@ function zukaiKor() {
     '</div><p class="zk-src">資料：韓国 行政安全部の住民登録人口（2025年1月）、国家データ処の地域所得（2024年・暫定）と出生統計（2025年）、THE FACT（大きな会社100社の本社）、ソウル新聞（2024年11月、道の上の課長）、世界日報（2026年12月）。地図の首都圏の形は、おおよそのイメージです。</p></div>';
 }
 
+/* ---------- アニメができるまで（工程を絵で見る） ---------- */
+const AN = [
+  { t: '企画・脚本', who: '制作会社', b: 0, c: 'どんなお話にするか決めて、セリフや場面を文章にする。' },
+  { t: '絵コンテ', who: '制作会社（演出の人）', b: 0, c: '場面ごとに、画面の大きさや動き・時間を、まんがのような絵で決める。' },
+  { t: '原画', who: 'アニメーター', b: 1, c: '動きの大事なポーズ（はじめと終わり）を、線でかく。' },
+  { t: '動画', who: '動画の会社', b: 2, c: '原画と原画のあいだの絵をかき足して、なめらかに動くようにする。1秒動かすのに、何枚もの絵がいる。' },
+  { t: '色をぬる', who: '仕上げの会社', b: 3, c: '線の絵をパソコンに取りこんで、色をぬる。' },
+  { t: '背景', who: '美術の会社', b: 4, c: '人物のうしろの景色は、別の会社がかく。' },
+  { t: '撮影', who: '撮影の会社', b: 5, c: '人物と背景を重ねて、光や動きをつけ、1つの画面にする。' },
+  { t: '音', who: '音響の会社', b: 6, c: '声優の声・効果音・音楽を合わせて、完成！' }
+];
+const AN_B = [{ n: '制作会社', x: 470, y: 92 }, { n: 'アニメーター', x: 590, y: 92 }, { n: '動画の会社', x: 710, y: 92 }, { n: '仕上げの会社', x: 830, y: 92 }, { n: '美術の会社', x: 770, y: 252 }, { n: '撮影の会社', x: 650, y: 252 }, { n: '音響の会社', x: 530, y: 252 }];
+let anI = 0, anPh = 0, anIv = 0, anAuto = 0;
+const anPt = (x, y, a, l) => { const r = a * Math.PI / 180; return [x + l * Math.sin(r), y + l * Math.cos(r)]; };
+// 走る中学生（オリジナルの絵）。p: 0〜1 のポーズ、mode: line（線画）／ghost（うすい線）／color（色つき）
+function anFig(x, y, p, mode, sc) {
+  const L = (a, b) => a + (b - a) * p, s = sc || 1;
+  const A = { ft: L(35, -30), fs: L(10, -75), bt: L(-30, 35), bs: L(-75, 10), fa: L(-50, 50), ff: L(-20, 110), ba: L(50, -50), bf: L(110, -20) };
+  const hy = -Math.sin(p * Math.PI) * 5;
+  const C = mode === 'color' ? { o: '#1b2430', sk: '#f5c9a0', sh: '#ffffff', pa: '#2b3a67', ha: '#3a2a20', sho: '#e23b4e', w: 1 } : mode === 'ghost' ? { o: '#9fb3c8', sk: 'none', sh: 'none', pa: 'none', ha: 'none', sho: 'none', w: 0 } : { o: '#1b2430', sk: '#fff', sh: '#fff', pa: '#fff', ha: '#fff', sho: '#fff', w: 1 };
+  const seg = (pts, col, wd) => { const d = 'M' + pts.map((q) => q.join(' ')).join(' L'); return (mode === 'ghost' ? '' : '<path d="' + d + '" fill="none" stroke="' + C.o + '" stroke-width="' + (wd + 3) + '" stroke-linecap="round" stroke-linejoin="round"/>') + '<path d="' + d + '" fill="none" stroke="' + (mode === 'ghost' ? C.o : col) + '" stroke-width="' + (mode === 'ghost' ? 1.6 : wd) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+  const hip = [0, hy], neck = [3, hy - 36], sh = [3, hy - 32];
+  const leg = (t, sn, col) => { const k = anPt(hip[0], hip[1], t, 22), f = anPt(k[0], k[1], sn, 22); return seg([hip, k, f], col, 7) + seg([f, [f[0] + 7, f[1]]], C.sho, 6); };
+  const arm = (a, fo) => { const e = anPt(sh[0], sh[1], a, 15), h = anPt(e[0], e[1], fo, 14); return seg([sh, e, h], C.sh, 5) + (mode === 'ghost' ? '' : '<circle cx="' + h[0] + '" cy="' + h[1] + '" r="3.2" fill="' + C.sk + '" stroke="' + C.o + '" stroke-width="1.5"/>'); };
+  const hx = 5, hyy = hy - 50;
+  const head = '<circle cx="' + hx + '" cy="' + hyy + '" r="12" fill="' + C.sk + '" stroke="' + C.o + '" stroke-width="' + (mode === 'ghost' ? 1.6 : 2.5) + '"/>' +
+    '<path d="M' + (hx - 12) + ' ' + (hyy - 1) + ' Q' + (hx - 11) + ' ' + (hyy - 15) + ' ' + hx + ' ' + (hyy - 13) + ' Q' + (hx + 12) + ' ' + (hyy - 12) + ' ' + (hx + 11) + ' ' + (hyy - 4) + ' Q' + (hx + 2) + ' ' + (hyy - 8) + ' ' + (hx - 12) + ' ' + (hyy - 1) + 'Z" fill="' + C.ha + '" stroke="' + C.o + '" stroke-width="' + (mode === 'ghost' ? 1.2 : 2) + '"/>' +
+    (mode === 'ghost' ? '' : '<circle cx="' + (hx + 6) + '" cy="' + (hyy + 1) + '" r="1.8" fill="' + C.o + '"/>');
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + arm(A.ba, A.bf) + leg(A.bt, A.bs, C.pa) + seg([hip, neck], C.sh, 12) + leg(A.ft, A.fs, C.pa) + arm(A.fa, A.ff) + head + '</g>';
+}
+function anBg() {
+  return '<rect width="370" height="260" fill="#cfe6fb"/><circle cx="320" cy="42" r="18" fill="#ffd45c"/>' +
+    '<g fill="#fff"><ellipse cx="80" cy="44" rx="30" ry="11"/><ellipse cx="105" cy="38" rx="20" ry="10"/><ellipse cx="230" cy="60" rx="24" ry="8"/></g>' +
+    '<rect x="150" y="92" width="200" height="118" fill="#f1e6d2" stroke="#8c7a5e" stroke-width="2"/><rect x="225" y="70" width="50" height="26" fill="#f1e6d2" stroke="#8c7a5e" stroke-width="2"/><circle cx="250" cy="83" r="8" fill="#fff" stroke="#8c7a5e" stroke-width="2"/>' +
+    Array.from({ length: 12 }, (_, k) => '<rect x="' + (162 + (k % 6) * 31) + '" y="' + (104 + Math.floor(k / 6) * 44) + '" width="20" height="26" fill="#9cc7ea" stroke="#8c7a5e"/>').join('') +
+    '<rect y="210" width="370" height="50" fill="#b9cf8f"/><rect y="222" width="370" height="20" fill="#d9d2c2"/>' +
+    '<rect x="128" y="150" width="10" height="62" fill="#9aa3ad"/><rect x="144" y="150" width="10" height="62" fill="#9aa3ad"/>' +
+    '<rect x="52" y="160" width="10" height="52" fill="#8a6a45"/><circle cx="57" cy="146" r="30" fill="#6aa84f"/><circle cx="40" cy="160" r="18" fill="#6aa84f"/>';
+}
+function anFrame(i) {
+  const run = (x, p) => anFig(x, 186, p, 'color');
+  if (i === 0) return '<rect width="370" height="260" fill="#f4f1ea"/><g transform="rotate(-3 185 130)"><rect x="92" y="18" width="186" height="224" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><rect x="112" y="38" width="96" height="10" fill="#1b2430"/>' +
+    [64, 82, 100, 126, 144, 170, 188, 206].map((y, k) => '<rect x="' + (k === 2 || k === 5 ? 140 : 112) + '" y="' + y + '" width="' + [146, 120, 100, 146, 90, 146, 110, 70][k] + '" height="6" rx="3" fill="#c9cfd6"/>').join('') + '</g>';
+  if (i === 1) return '<rect width="370" height="260" fill="#fff"/>' + [0, 1, 2].map((k) => '<rect x="26" y="' + (14 + k * 80) + '" width="190" height="70" fill="#fff" stroke="#1b2430" stroke-width="2"/><g>' + anFig(70 + k * 50, 50 + k * 80, k / 2, 'line', 0.55) + '</g><text x="20" y="' + (30 + k * 80) + '" font-size="11" font-weight="700" fill="#5b6470" text-anchor="end">' + (k + 1) + '</text>' +
+    '<rect x="232" y="' + (26 + k * 80) + '" width="110" height="6" rx="3" fill="#c9cfd6"/><rect x="232" y="' + (42 + k * 80) + '" width="80" height="6" rx="3" fill="#c9cfd6"/><rect x="232" y="' + (58 + k * 80) + '" width="40" height="6" rx="3" fill="#e08a00"/>').join('') +
+    '<path d="M150 49 l30 0 m-8 -6 l8 6 l-8 6" stroke="#e23b4e" stroke-width="2.5" fill="none"/>';
+  if (i === 2) return '<rect width="370" height="260" fill="#fff"/><line x1="20" y1="230" x2="350" y2="230" stroke="#c9cfd6" stroke-width="2"/>' + anFig(100, 186, 0, 'line') + anFig(270, 186, 1, 'line') +
+    '<g font-weight="800" font-size="16" text-anchor="middle"><circle cx="100" cy="92" r="13" fill="#e08a00"/><text x="100" y="98" fill="#fff">A</text><circle cx="270" cy="92" r="13" fill="#e08a00"/><text x="270" y="98" fill="#fff">B</text></g>';
+  if (i === 3) {
+    const n = 5, on = Math.floor(anPh) % n;
+    return '<rect width="370" height="260" fill="#fff"/><line x1="20" y1="230" x2="350" y2="230" stroke="#c9cfd6" stroke-width="2"/>' +
+      Array.from({ length: n }, (_, k) => anFig(80 + k * 50, 186, k / (n - 1), k === on ? 'line' : 'ghost')).join('') +
+      '<g font-weight="800" font-size="14" text-anchor="middle"><circle cx="80" cy="92" r="11" fill="#e08a00"/><text x="80" y="97" fill="#fff">A</text><circle cx="280" cy="92" r="11" fill="#e08a00"/><text x="280" y="97" fill="#fff">B</text></g>';
+  }
+  if (i === 4) return '<rect width="370" height="260" fill="#fff"/><line x1="20" y1="230" x2="350" y2="230" stroke="#c9cfd6" stroke-width="2"/>' + anFig(170, 186, 0.5, 'color', 1.15) +
+    '<g transform="translate(290 60)"><rect x="-8" y="-40" width="16" height="44" rx="4" fill="#8a6a45"/><path d="M-10 4 L10 4 L6 22 Q0 30 -6 22 Z" fill="#e23b4e"/></g>' + ['#e23b4e', '#2b3a67', '#f5c9a0', '#3a2a20'].map((c, k) => '<circle cx="' + (270 + (k % 2) * 30) + '" cy="' + (130 + Math.floor(k / 2) * 30) + '" r="11" fill="' + c + '" stroke="#1b2430" stroke-width="1.5"/>').join('');
+  if (i === 5) return anBg();
+  const t = (anPh * 0.06) % 1, x = 30 + t * 320, p = (Math.sin(anPh * 1.3) + 1) / 2;
+  let h = anBg() + run(x, p);
+  if (i === 7) h += '<g font-size="26" font-weight="800" fill="#1b2430"><text x="60" y="80">♪</text><text x="120" y="56" font-size="20">♫</text></g><g transform="translate(330 120)"><path d="M-14 -8 h8 l10 -10 v36 l-10 -10 h-8 z" fill="#1b2430"/><path d="M8 -6 q6 6 0 12 M12 -11 q11 11 0 22" stroke="#1b2430" stroke-width="2.5" fill="none"/></g>';
+  return h;
+}
+function anWorker() {
+  return '<rect x="-60" y="-34" width="120" height="68" rx="12" fill="#fff" stroke="#e08a00" stroke-width="2.5"/>' +
+    '<rect x="-10" y="6" width="56" height="5" fill="#8a6a45"/><rect x="0" y="-2" width="34" height="8" fill="#fff" stroke="#9aa3ad" transform="rotate(-8 17 2)"/>' +
+    '<circle cx="-30" cy="-12" r="9" fill="#f5c9a0" stroke="#1b2430" stroke-width="2"/><path d="M-30 -2 q-12 4 -12 26 h24 q0 -20 -12 -26z" fill="#5b8fd6" stroke="#1b2430" stroke-width="2"/>' +
+    '<g class="an-pen"><path d="M-22 6 L8 0" stroke="#1b2430" stroke-width="3" stroke-linecap="round"/><path d="M8 0 l8 -4" stroke="#e08a00" stroke-width="3" stroke-linecap="round"/></g>';
+}
+function anWidget() {
+  const pc = (x, y) => 'left:' + (x / 880 * 100) + '%;top:' + (y / 320 * 100) + '%';
+  const bld = AN_B.map((b, k) => '<g class="an-b" data-b="' + k + '" transform="translate(' + b.x + ' ' + b.y + ')"><rect x="-28" y="-38" width="56" height="38" fill="#fff" stroke="#1b2430" stroke-width="2"/><path d="M-33 -36 L0 -54 L33 -36 Z" fill="#c9cfd6" stroke="#1b2430" stroke-width="2"/><rect x="-18" y="-28" width="12" height="10" fill="#9cc7ea"/><rect x="6" y="-28" width="12" height="10" fill="#9cc7ea"/><rect x="-6" y="-14" width="12" height="14" fill="#8a6a45"/></g>').join('');
+  return '<div class="an-w"><div class="an-stage"><svg viewBox="0 0 880 320" aria-hidden="true">' +
+    '<defs><clipPath id="anClip"><rect x="0" y="0" width="370" height="260" rx="8"/></clipPath></defs>' +
+    '<g transform="translate(20 40)"><g clip-path="url(#anClip)" class="an-frame"></g><rect width="370" height="260" rx="8" fill="none" stroke="#1b2430" stroke-width="4"/></g>' +
+    '<rect x="420" y="30" width="450" height="280" rx="12" fill="#eef2e6"/>' +
+    '<g stroke="#c9cfd6" stroke-width="14" fill="none" stroke-linecap="round"><path d="M430 104 H860 M430 264 H860 M440 104 V264 M860 104 V264 M650 104 V264"/></g>' +
+    '<g fill="#a9cf8b"><circle cx="540" cy="180" r="16"/><circle cx="560" cy="196" r="12"/><circle cx="760" cy="176" r="14"/></g>' + bld +
+    '<g class="an-bub" transform="translate(470 160)">' + anWorker() + '</g>' +
+    '<g class="an-car" transform="translate(470 104)"><g transform="translate(-14 -8)"><circle cx="0" cy="8" r="6" fill="#fff" stroke="#1b2430" stroke-width="2.5"/><circle cx="26" cy="8" r="6" fill="#fff" stroke="#1b2430" stroke-width="2.5"/><path d="M0 8 L10 -6 L22 -6 L26 8 M10 -6 L14 8" stroke="#1b2430" stroke-width="2.5" fill="none"/><rect x="-6" y="-16" width="16" height="12" fill="#ffd45c" stroke="#1b2430" stroke-width="2"/><circle cx="20" cy="-22" r="6" fill="#f5c9a0" stroke="#1b2430" stroke-width="2"/><path d="M20 -16 L16 -4" stroke="#1b2430" stroke-width="4"/></g></g></svg>' +
+    '<span class="an-ttl" style="' + pc(20, 16) + '">作品の1場面が、できていくようす</span>' +
+    '<span class="an-ttl" style="' + pc(420, 16) + '">杉並区のあたり（イメージ）</span>' +
+    AN_B.map((b, k) => '<span class="an-bl" data-b="' + k + '" style="' + pc(b.x, b.y + 16) + '">' + b.n + '</span>').join('') +
+    '<span class="an-ok" hidden>完成！</span></div>' +
+    '<ol class="an-steps">' + AN.map((a, k) => '<li><button type="button" data-anstep="' + k + '"><i>' + (k + 1) + '</i>' + a.t + '</button></li>').join('') + '</ol>' +
+    '<div class="an-cap"><div><p class="an-ct"><b class="an-cn"></b><span class="an-cw"></span></p><p class="an-cc"></p></div><div class="an-btns"><button type="button" class="an-nb" data-anprev="1" aria-label="前の工程">◀</button><button type="button" class="an-nb" data-annext="1">次へ ▶</button><button type="button" class="an-pl" data-anplay="1" aria-pressed="false">自動で見る</button></div></div>' +
+    '<p class="an-foot">会社の位置はイメージです。いまはデータをインターネットで送ることも多いけれど、絵を受け取ってとどけて回る「制作進行」という仕事の人もいます。</p></div>';
+}
+function anShow(i) {
+  anI = Math.max(0, Math.min(AN.length - 1, i));
+  const a = AN[anI], b = AN_B[a.b];
+  document.querySelectorAll('.an-w').forEach((w) => {
+    w.querySelector('.an-frame').innerHTML = anFrame(anI);
+    w.querySelectorAll('.an-b').forEach((g) => g.classList.toggle('on', +g.dataset.b === a.b));
+    w.querySelectorAll('.an-bl').forEach((g) => g.classList.toggle('on', +g.dataset.b === a.b));
+    w.querySelector('.an-car').style.transform = 'translate(' + b.x + 'px,' + (b.y < 200 ? 104 : 264) + 'px)';
+    w.querySelector('.an-bub').style.transform = 'translate(' + Math.max(492, Math.min(800, b.x)) + 'px,162px)';
+    w.querySelector('.an-ok').hidden = anI !== AN.length - 1;
+    w.querySelectorAll('[data-anstep]').forEach((x) => x.setAttribute('aria-current', +x.dataset.anstep === anI ? 'step' : 'false'));
+    w.querySelector('.an-cn').textContent = (anI + 1) + '　' + a.t; w.querySelector('.an-cw').textContent = a.who; w.querySelector('.an-cc').textContent = a.c;
+    w.querySelector('[data-anprev]').disabled = anI === 0; w.querySelector('[data-annext]').disabled = anI === AN.length - 1;
+    w.querySelector('[data-anplay]').setAttribute('aria-pressed', String(!!anAuto));
+  });
+}
+function anTick() {
+  if (!document.querySelector('.an-w')) { clearInterval(anIv); anIv = 0; clearInterval(anAuto); anAuto = 0; return; }
+  if (paused || reduce) return;
+  anPh += 0.5;
+  if (anI === 3 || anI >= 6) document.querySelectorAll('.an-w .an-frame').forEach((f) => { f.innerHTML = anFrame(anI); });
+}
+function anInit() { anPh = 0; clearInterval(anAuto); anAuto = 0; anShow(0); if (!anIv) anIv = setInterval(anTick, 110); }
+function anStopAuto() { clearInterval(anAuto); anAuto = 0; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-anstep],[data-annext],[data-anprev],[data-anplay]'); if (!b) return;
+  if (b.dataset.anplay) { if (anAuto) anStopAuto(); else { if (anI === AN.length - 1) anShow(0); anAuto = setInterval(() => { if (anI >= AN.length - 1) { anStopAuto(); anShow(anI); return; } anShow(anI + 1); SFX.tick(); }, 3600); } anShow(anI); return; }
+  anStopAuto();
+  if (b.dataset.anstep) anShow(+b.dataset.anstep); else if (b.dataset.annext) anShow(anI + 1); else anShow(anI - 1);
+  SFX.tick();
+});
 function animeBody(modal) {
-  const steps = ['企画', '脚本', '絵コンテ', '原画', '動画', '色をぬる', '背景', '撮影', '音・編集'];
   const dots = Array.from({ length: 811 }, (_, i) => '<i' + (i < 149 ? ' class="on"' : '') + '></i>').join('');
   return (modal ? '<p class="zk-k">図解　プリント㉔「東京に集まる本社と情報」</p><h2 id="zkT">集まると、新しい仕事が生まれる？ ― アニメができるまで</h2>' : '<h2 class="sc-h">集まると、新しい仕事が生まれる？ ― アニメができるまで</h2>') +
-    '<div class="zk-g">' +
-    '<section><h3><span>1</span><em>アニメ1本は、たくさんの会社や人の分業でできる</em></h3>' +
-    '<ol class="an-flow">' + steps.map((t, i) => '<li style="--i:' + i + '"><b>' + t + '</b></li>').join('') + '</ol>' +
-    '<p class="an-note">それぞれ、とくいな会社や人が分担して、仕事を次へ回していくことが多い。1つの作品に、何十もの会社がかかわる。</p>' +
-    '<div class="an-mini"><p class="zl"><b>人や情報が集まる東京では、ほかにも</b></p><div class="tfr"><div><span>人口</span><i class="g" style="width:' + (11.1 / 60 * 100) + '%"></i><b>11.1%</b></div><div><span>新しい発明の届け出</span><i style="width:' + (55.3 / 60 * 100) + '%"></i><b>55.3%</b></div></div><p class="zc">東京都が全国にしめる割合。発明の届け出（特許）は2024年、特許庁。会社の本社の住所で数えるので、本社が多いことも関係する</p></div></section>' +
+    '<section class="an-sec"><h3><span>1</span><em>アニメ1本は、たくさんの会社の分業でできる。のぞいてみよう</em></h3>' + anWidget() + '</section>' +
+    '<div class="zk-g" style="margin-top:16px">' +
     '<section><h3><span>2</span><em>アニメをつくる会社は、どこに集まっている？</em></h3>' +
     '<div class="an-stat"><p class="zl">全国のアニメ制作会社 <b>811社</b> のうち</p><p class="zn r">149<small>社</small></p><p class="zl">が、東京都<b>杉並区</b>だけにある（全国の市区町村でいちばん多い）</p></div>' +
     '<div class="an-dots" aria-hidden="true">' + dots + '</div><p class="zc">赤い点が杉並区の会社（1つの点＝1社）。資料：日本動画協会「アニメ産業レポート2021」（杉並区のホームページより）</p></section>' +
+    '<section><h3><span>3</span><em>人や情報が集まる東京では、ほかにも</em></h3><div class="an-mini"><div class="tfr"><div><span>人口</span><i class="g" style="width:' + (11.1 / 60 * 100) + '%"></i><b>11.1%</b></div><div><span>新しい発明の届け出</span><i style="width:' + (55.3 / 60 * 100) + '%"></i><b>55.3%</b></div></div><p class="zc">東京都が全国にしめる割合。発明の届け出（特許）は2024年、特許庁。会社の本社の住所で数えるので、本社が多いことも関係する</p></div></section>' +
     '</div><div class="zk-q"><p class="yt">考えてみよう</p><p>仕事を回し合う会社どうしが、近くに集まっていると、何がよい？</p><p>それを東京全体で考えると、東京に人や会社が集まることには、どんな「得」がある？</p></div>';
 }
 function zukaiAnime() { return '<div class="zk-in" role="dialog" aria-modal="true" aria-labelledby="zkT"><button type="button" class="zk-x" data-zkclose="1" aria-label="とじる">×</button>' + animeBody(true) + '</div>'; }
 function openZukai(kind) {
   let z = $('#zukai');
   if (!z) { z = document.createElement('div'); z.id = 'zukai'; z.className = 'zk'; document.body.appendChild(z); z.addEventListener('click', (e) => { if (e.target === z || e.target.closest('[data-zkclose]')) closeZukai(); }); }
-  z.innerHTML = kind === 'anime' ? zukaiAnime() : zukaiKor(); z.hidden = false; requestAnimationFrame(() => z.classList.add('on')); SFX.whoosh(); z.querySelector('.zk-x').focus();
+  z.innerHTML = kind === 'anime' ? zukaiAnime() : zukaiKor(); if (kind === 'anime') anInit(); z.hidden = false; requestAnimationFrame(() => z.classList.add('on')); SFX.whoosh(); z.querySelector('.zk-x').focus();
 }
 function closeZukai() { const z = $('#zukai'); if (!z) return; z.classList.remove('on'); setTimeout(() => { z.hidden = true; }, 250); const b = panelBody.querySelector('[data-zk]'); if (b) b.focus(); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zukai') && !$('#zukai').hidden) closeZukai(); });
